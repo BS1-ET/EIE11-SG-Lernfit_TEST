@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESTVERSION Lernfit SG – EIE 11</title>
+<style>
+:root{--rot:#C62828;--rot-hell:#fdecea;--grau:#5f6368;--linie:#dadce0;--bg:#f7f7f8;--gruen:#2e7d32;--gruen-hell:#e8f5e9;--gelb:#f9a825;--gelb-hell:#fff8e1;--blau:#1565c0;--blau-hell:#e3f2fd}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#202124;line-height:1.45}
+header{background:#fff;border-bottom:3px solid var(--rot);padding:10px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+header .logo{border-right:1px solid var(--linie);padding-right:14px;display:flex}
+header h1{font-size:19px;margin:0}
+header .ober{font-size:11px;color:var(--rot);font-weight:bold}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linie)}
+nav button{border:1px solid var(--linie);background:#fff;border-radius:18px;padding:6px 13px;cursor:pointer;font-size:14px}
+nav button.aktiv{background:var(--rot);color:#fff;border-color:var(--rot)}
+main{max-width:1080px;margin:0 auto;padding:18px}
+h2{color:var(--rot);margin:6px 0 12px;font-size:21px}
+h3{margin:14px 0 8px;font-size:17px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:16px;margin-bottom:14px}
+.hinweis{background:var(--gelb-hell);border-left:4px solid var(--gelb);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
+.achtung{background:var(--rot-hell);border-left:4px solid var(--rot);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
+.merke{background:#f1f3f4;border-left:4px solid var(--grau);padding:10px 12px;border-radius:6px;margin:10px 0}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.station{background:#fff;border:2px solid var(--linie);border-radius:12px;padding:14px;cursor:pointer;position:relative;transition:transform .1s}
+.station:hover{transform:translateY(-2px);border-color:var(--rot)}
+.station.zu{cursor:default;opacity:.55;background:#fafafa}
+.station.zu:hover{transform:none;border-color:var(--linie)}
+.station .icon{font-size:30px}
+.station h3{margin:6px 0 4px}
+.station p{margin:0;font-size:13px;color:var(--grau)}
+.station .nr{font-size:12px;color:var(--rot);font-weight:bold}
+.balken{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
+.balken div{height:100%;background:var(--gruen)}
+.status{font-size:12px;margin-top:6px;color:var(--grau)}
+.badge{position:absolute;top:10px;right:10px;font-size:11px;padding:2px 8px;border-radius:10px;background:#eee}
+.badge.ok{background:var(--gruen);color:#fff}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap;border-bottom:1px solid var(--linie)}
+.tabs button{border:none;border-bottom:3px solid transparent;background:none;padding:8px 10px;cursor:pointer;font-size:15px}
+.tabs button.aktiv{border-color:var(--rot);font-weight:bold}
+.btn{background:var(--rot);color:#fff;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;font-size:15px;margin:2px 0}
+.btn.zweit{background:#fff;color:var(--rot);border:1px solid var(--rot)}
+.btn.gruen{background:var(--gruen)}
+.btn.klein{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.flip{perspective:1000px;height:220px;margin:10px 0}
+.flip .innen{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flip.um .innen{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:2px solid var(--linie);background:#fff;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-size:18px}
+.seite.rueck{transform:rotateY(180deg);background:var(--gruen-hell);border-color:var(--gruen);font-size:16px}
+.fach{display:flex;gap:8px;margin:8px 0;font-size:13px;flex-wrap:wrap}
+.fach span{padding:3px 10px;border-radius:10px;background:#eee}
+.frage{font-size:17px;margin:6px 0 10px}
+.optionen label{display:block;border:1px solid var(--linie);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;background:#fff}
+.optionen label:hover{background:#fafafa}
+.optionen label.richtig{background:var(--gruen-hell);border-color:var(--gruen)}
+.optionen label.falsch{background:var(--rot-hell);border-color:var(--rot)}
+input[type=text],select{font-size:16px;padding:7px 9px;border:1px solid #bbb;border-radius:6px}
+input.ok{background:var(--gruen-hell);border-color:var(--gruen)}
+input.nein{background:var(--rot-hell);border-color:var(--rot)}
+#eing,#treing{width:150px}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:15px}
+.feedback.ok{background:var(--gruen-hell);border-left:4px solid var(--gruen)}
+.feedback.nein{background:var(--rot-hell);border-left:4px solid var(--rot)}
+.zuord{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;max-width:680px}
+.fortschritt{font-size:13px;color:var(--grau);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--linie);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f3f4}
+.ergebnis{font-size:22px;font-weight:bold}
+.klein{font-size:13px;color:var(--grau)}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid var(--linie);display:flex;justify-content:space-between;font-size:11px;color:var(--grau)}
+.formel{font-family:"Cambria Math",Georgia,serif;font-size:17px;background:#fff;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;display:inline-block;margin:2px 0}
+svg text{font-family:Arial,sans-serif}
+.zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pfad{display:flex;flex-direction:column;gap:10px}
+.pfad .station{display:flex;gap:14px;align-items:center}
+.pfad .station .icon{min-width:44px;text-align:center}
+.regler{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0;font-size:14px}
+.regler label{display:flex;align-items:center;gap:6px}
+.regler input[type=range]{width:150px}
+.anzeige{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.anzeige div{background:#f1f3f4;border-radius:8px;padding:6px 10px;font-size:14px}
+.anzeige b{font-size:17px}
+.szene{background:#fff;border:1px solid var(--linie);border-radius:10px;width:100%;height:auto;display:block}
+.matrix td:nth-child(n+3){text-align:center;width:70px}
+.matrix input{transform:scale(1.25)}
+.schritt{counter-reset:s;list-style:none;padding:0}
+.schritt li{counter-increment:s;margin:6px 0;padding-left:34px;position:relative}
+.schritt li:before{content:counter(s);position:absolute;left:0;top:0;background:var(--rot);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:bold;font-size:14px;line-height:24px}
+.ozfeld td{border:none;padding:4px 6px}
+@media(max-width:780px){.zwei{grid-template-columns:1fr}header h1{font-size:16px}.zuord{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="data:image/jpeg;base64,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" alt="Staatliche Berufsschule 1 Bayreuth" height="44"></div>
+  <div>
+    <div class="ober">EIE 11 · Informationselektroniker · System- und Gerätetechnik · LF 6</div>
+    <h1>Lernfit SG – deine Lernlandkarte fürs Schuljahr <span style="font-size:12px;background:var(--gelb);color:#000;border-radius:10px;padding:2px 8px;vertical-align:middle">TESTVERSION</span></h1>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer><span>System- und Gerätetechnik · LF 6 Elektronische Bauelemente und Baugruppen analysieren und prüfen · EIE 11</span><span>index.html</span></footer>
+
+<script>
+/* =========================================================
+   Lernfit SG EIE 11 – BS1 Bayreuth
+   Speicherung nur lokal im Browser (keine personenbezogenen Daten)
+   ========================================================= */
+
+/* ---------- Schuljahr: alle Themen SG 11 ---------- */
+const THEMEN = [
+ {id:"ws", nr:1, icon:"〰️", titel:"Wechselspannung", text:"Spannungsarten, Kenngrößen, Oszilloskop ablesen, Zeiger- und Liniendiagramm, Augenblickswert", aktiv:true},
+ {id:"hl", nr:2, icon:"🔬", titel:"Halbleiter und Diode", text:"Dotierung, PN-Übergang, Kennlinie, Durchlass- und Sperrrichtung, LED"},
+ {id:"nt", nr:3, icon:"🔋", titel:"Netzteil", text:"Transformator, Gleichrichterschaltungen, Glättung mit Kondensator, Restwelligkeit"},
+ {id:"oszlab", nr:4, icon:"📺", titel:"Oszilloskop im Labor", text:"Bedienung, Tastkopf, Trigger, Messungen am Netzteil"},
+ {id:"stab", nr:5, icon:"🎚️", titel:"Spannungsstabilisierung", text:"Z-Diode, Vorwiderstand, Festspannungsregler 78xx/79xx"},
+ {id:"rlc", nr:6, icon:"🧲", titel:"R, L und C an Wechselspannung", text:"Blindwiderstände, Frequenzabhängigkeit, Phasenverschiebung"},
+ {id:"tr", nr:7, icon:"🔀", titel:"Bipolartransistor", text:"Transistor als Schalter, Arbeitspunkt, Kennlinien"},
+ {id:"snt", nr:8, icon:"⚙️", titel:"Schaltnetzteil", text:"Aufbau, Funktionsprinzip, Vergleich mit dem linearen Netzteil"},
+ {id:"pl", nr:9, icon:"🛠️", titel:"Platinenaufbau und Inbetriebnahme", text:"Bestücken, Löten, Prüfen, Fehlersuche an der Baugruppe"},
+ {id:"wdh", nr:10, icon:"🎯", titel:"Jahreswiederholung SG 11", text:"Gemischte Aufgaben aus allen Themen"}
+];
+
+/* ---------- Thema Wechselspannung: Stationen ---------- */
+const STATIONEN = [
+ {id:"s1", icon:"⚡", titel:"Strom- und Spannungsarten", text:"Gleich-, Wechsel-, Misch- und Drehspannung unterscheiden"},
+ {id:"s2", icon:"📏", titel:"Kenngrößen der Wechselspannung", text:"T, f, û, U<sub>SS</sub>, Effektivwert, Crestfaktor", trainer:"kenn"},
+ {id:"s3", icon:"📺", titel:"Oszilloskop ablesen", text:"Mit V/Div und s/Div Spannung und Zeit bestimmen", oszi:true},
+ {id:"s4", icon:"🔄", titel:"Zeigerdiagramm", text:"Wie aus dem drehenden Zeiger die Sinuskurve entsteht", zeiger:true},
+ {id:"s5", icon:"📍", titel:"Augenblickswert", text:"u = û · sin α – vom Zeitpunkt t zum Winkel α", trainer:"augen", init:"augenExplorer"},
+ {id:"s6", icon:"📐", titel:"Gradmaß und Bogenmaß", text:"Winkel in ° und in rad, warum 360° = 2π", trainer:"bogen", init:"bogenExplorer"},
+ {id:"s7", icon:"🌀", titel:"Kreisfrequenz", text:"ω = 2π · f – wie schnell sich der Zeiger dreht", trainer:"omega", init:"omegaExplorer"},
+ {id:"s8", icon:"📡", titel:"Wellenlänge", text:"λ = c / f – vom Netz bis zur Sat-Antenne", trainer:"welle", init:"wellenExplorer"},
+ {id:"test", icon:"🏁", titel:"Abschlusstest Wechselspannung", text:"12 gemischte Fragen – bestanden ab 80 %"}
+];
+
+/* ---------- Lernziele (Handlungskompetenzmatrix) ---------- */
+const ZIELE = [
+ ["IA1","nennen die Spannungsarten und die Kenngrößen einer Wechselspannung mit Formelzeichen und Einheit."],
+ ["IA2","erklären, wie aus dem drehenden Zeiger das Liniendiagramm entsteht und was Vor- und Nacheilen bedeutet."],
+ ["IA3","berechnen Frequenz, Periodendauer, Effektivwert, Augenblickswerte, Phasenverschiebungswinkel, Bogenmaß, Kreisfrequenz und Wellenlänge."],
+ ["IB2","werten Oszilloskopbilder mit V/Div und s/Div sicher aus."],
+ ["IC2","beachten beim Messen mit dem Oszilloskop die Sicherheitsregeln (Netzspannung, Tastkopfmasse)."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+];
+const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (Oszilloskop auswerten)",IC2:"Sicher und verantwortungsvoll handeln"};
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = s => document.querySelector(s);
+const zahl = s => parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const de = (x,n=2) => Number(x).toLocaleString("de-DE",{maximumFractionDigits:n});
+const mischen = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const wahl = a => a[Math.floor(Math.random()*a.length)];
+const zufall = (a,b,schritt=1) => Math.round((a+Math.random()*(b-a))/schritt)*schritt;
+const RAD = Math.PI/180;
+function spg(v){const a=Math.abs(v); if(a<1&&a>0) return de(v*1000,1)+" mV"; return de(v,2)+" V";}
+function zeit(s){const a=Math.abs(s); if(a<1e-3) return de(s*1e6,1)+" µs"; if(a<1) return de(s*1000,2)+" ms"; return de(s,2)+" s";}
+function freq(f){return f>=1000? de(f/1000,3)+" kHz" : de(f,2)+" Hz";}
+
+/* ---------- Speicher (nur lokal) ---------- */
+const SPEICHER = "lernfit_eie11_sg_test";
+let stand = {quiz:{}, fach:{}, matrix:{}, trainer:{}};
+function laden(){try{const s=JSON.parse(localStorage.getItem(SPEICHER));if(s)stand=Object.assign(stand,s);}catch(e){}}
+function sichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(stand));}catch(e){}}
+laden();
+/* Lehrermodus: ?lehrer=1 schaltet alles frei (bleibt gespeichert), ?lehrer=0 beendet ihn */
+(function(){const p=new URLSearchParams(location.search).get("lehrer");
+ if(p==="1"){stand.lehrer=true;sichern();} else if(p==="0"){delete stand.lehrer;sichern();}})();
+function frei(id){
+ if(stand.lehrer) return true;
+ const i=STATIONEN.findIndex(s=>s.id===id);
+ if(i<=0) return true;
+ return (stand.quiz[STATIONEN[i-1].id]||0)>=80;
+}
+function naechste(id){const i=STATIONEN.findIndex(s=>s.id===id);return STATIONEN[i+1];}
+
+/* =========================================================
+   GRAFIKEN
+   ========================================================= */
+/* Oszilloskop-Schirmbild: 10 Div × 8 Div, 50 px je Div */
+function kurve(form,ph){ // ph in Perioden
+ const s=Math.sin(2*Math.PI*ph);
+ if(form==="rechteck") return (((ph%1)+1)%1)<0.5?1:-1;
+ if(form==="dreieck") return 2/Math.PI*Math.asin(s);
+ return s;
+}
+function osziSVG(o){
+ // o = {vd, td, ch:[{form,A(div),T(div),dx(div),off(div)}], titel}
+ const W=500,H=400,D=50;
+ let g=`<svg class="szene" viewBox="0 0 ${W+20} ${H+56}" style="max-width:520px;background:#111" aria-label="Schirmbild Oszilloskop">`;
+ g+=`<rect x="10" y="10" width="${W}" height="${H}" fill="#0b1a0b" stroke="#555"/>`;
+ for(let i=1;i<10;i++) g+=`<line x1="${10+i*D}" y1="10" x2="${10+i*D}" y2="${10+H}" stroke="#2f4f2f" stroke-dasharray="${i===5?'':'2 4'}" stroke-width="1"/>`;
+ for(let j=1;j<8;j++) g+=`<line x1="10" y1="${10+j*D}" x2="${10+W}" y2="${10+j*D}" stroke="#2f4f2f" stroke-dasharray="${j===4?'':'2 4'}" stroke-width="1"/>`;
+ for(let k=0;k<50;k++){const x=10+k*10;g+=`<line x1="${x}" y1="${10+H/2-4}" x2="${x}" y2="${10+H/2+4}" stroke="#4f7f4f"/>`;}
+ for(let k=0;k<40;k++){const y=10+k*10;g+=`<line x1="${10+W/2-4}" y1="${y}" x2="${10+W/2+4}" y2="${y}" stroke="#4f7f4f"/>`;}
+ const farben=["#ffeb3b","#4fc3f7"];
+ o.ch.forEach((c,n)=>{
+  let p="";
+  for(let x=0;x<=W;x+=1){
+   const ph=(x/D - (c.dx||0))/c.T;
+   let v=c.A*kurve(c.form,ph)+(c.off||0);
+   v=Math.max(-4.05,Math.min(4.05,v));
+   p+=(x?"L":"M")+(10+x)+" "+(10+H/2-v*D).toFixed(1);
+  }
+  g+=`<path d="${p}" fill="none" stroke="${farben[n]}" stroke-width="2.2"/>`;
+  g+=`<text x="2" y="${10+H/2-(c.off||0)*D+4}" fill="${farben[n]}" font-size="12" font-weight="bold">${n+1}▸</text>`;
+ });
+ const vd=Array.isArray(o.vd)?o.vd:[o.vd,o.vd];
+ g+=`<text x="12" y="${H+32}" fill="#ffeb3b" font-size="15" font-weight="bold">CH1 ${spg(vd[0])}/Div</text>`;
+ if(o.ch.length>1) g+=`<text x="170" y="${H+32}" fill="#4fc3f7" font-size="15" font-weight="bold">CH2 ${spg(vd[1])}/Div</text>`;
+ g+=`<text x="${W+8}" y="${H+32}" fill="#eee" font-size="15" font-weight="bold" text-anchor="end">M ${zeit(o.td)}/Div</text>`;
+ g+=`<text x="12" y="${H+50}" fill="#999" font-size="11">Tastkopf 1:1 · Kopplung DC · Nulllinie = Mittellinie (Pfeil links)</text>`;
+ return g+"</svg>";
+}
+
+/* Liniendiagramm zweier Spannungen (für Quiz) */
+function linienSVG(phi,a2=0.7){
+ const x0=40,w=420,y0=90,r=65;
+ let g=`<svg class="szene" viewBox="0 0 490 190" style="max-width:490px">`;
+ g+=`<line x1="${x0}" y1="${y0}" x2="${x0+w+15}" y2="${y0}" stroke="#000"/><line x1="${x0}" y1="15" x2="${x0}" y2="175" stroke="#000"/>`;
+ [90,180,270,360].forEach(a=>{const x=x0+a/360*w;g+=`<line x1="${x}" y1="${y0-4}" x2="${x}" y2="${y0+4}" stroke="#000"/><text x="${x}" y="${y0+18}" font-size="11" text-anchor="middle">${a}°</text><line x1="${x}" y1="15" x2="${x}" y2="175" stroke="#ddd" stroke-dasharray="3 3"/>`;});
+ let p1="",p2="";
+ for(let a=0;a<=360;a+=2){const x=x0+a/360*w;p1+=(a?"L":"M")+x+" "+(y0-r*Math.sin(a*RAD));p2+=(a?"L":"M")+x+" "+(y0-r*a2*Math.sin((a+phi)*RAD));}
+ g+=`<path d="${p1}" fill="none" stroke="#1565c0" stroke-width="2.5"/><path d="${p2}" fill="none" stroke="#C62828" stroke-width="2.5"/>`;
+ g+=`<text x="${x0+w+18}" y="${y0+4}" font-size="12">α</text><text x="${x0+5}" y="22" font-size="12" fill="#1565c0">u₁</text><text x="${x0+30}" y="22" font-size="12" fill="#C62828">u₂</text>`;
+ return g+"</svg>";
+}
+
+/* Spannungsarten (Infoseite) */
+function artSVG(typ){
+ const w=200,h=110,y0=60;let p="";
+ for(let x=0;x<=170;x+=2){
+  const t=x/170*2*Math.PI*2; let v;
+  if(typ==="dc") v=30;
+  else if(typ==="ac") v=35*Math.sin(t);
+  else if(typ==="misch") v=25+15*Math.sin(t);
+  p+=(x?"L":"M")+(20+x)+" "+(y0-v);
+ }
+ let extra="";
+ if(typ==="dreh"){
+  ["#8d6e63","#212121","#9e9e9e"].forEach((c,i)=>{let q="";for(let x=0;x<=170;x+=2){const t=x/170*2*Math.PI*2-i*2*Math.PI/3;q+=(x?"L":"M")+(20+x)+" "+(y0-35*Math.sin(t));}extra+=`<path d="${q}" fill="none" stroke="${c}" stroke-width="2"/>`;});
+ }
+ return `<svg viewBox="0 0 ${w} ${h}" width="200" height="110"><line x1="20" y1="${y0}" x2="195" y2="${y0}" stroke="#000"/><line x1="20" y1="8" x2="20" y2="105" stroke="#000"/><text x="187" y="${y0+13}" font-size="11">t</text><text x="24" y="16" font-size="11">u</text>${typ==="dreh"?extra:`<path d="${p}" fill="none" stroke="#C62828" stroke-width="2.4"/>`}${typ==="misch"?`<line x1="20" y1="${y0-25}" x2="190" y2="${y0-25}" stroke="#1565c0" stroke-dasharray="4 3"/><text x="150" y="${y0-29}" font-size="10" fill="#1565c0">Gleichanteil</text>`:""}</svg>`;
+}
+
+/* Kenngrößen-Bild */
+function kennSVG(){
+ const x0=50,w=400,y0=130,r=90;let p="";
+ for(let a=0;a<=450;a+=2){const x=x0+a/360*w*0.85;p+=(a?"L":"M")+x+" "+(y0-r*Math.sin(a*RAD));}
+ const X=a=>x0+a/360*w*0.85, U=r/Math.SQRT2;
+ return `<svg class="szene" viewBox="0 0 520 260" style="max-width:520px">
+ <defs><marker id="pf" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" fill="#000"/></marker></defs>
+ <line x1="${x0}" y1="${y0}" x2="490" y2="${y0}" stroke="#000"/><line x1="${x0}" y1="20" x2="${x0}" y2="245" stroke="#000"/>
+ <text x="480" y="${y0+16}" font-size="13">t</text><text x="${x0+6}" y="28" font-size="13">u</text>
+ <path d="${p}" fill="none" stroke="#C62828" stroke-width="3"/>
+ <line x1="${x0}" y1="${y0-U}" x2="${X(450)}" y2="${y0-U}" stroke="#2e7d32" stroke-dasharray="6 4" stroke-width="2"/>
+ <text x="${X(450)+4}" y="${y0-U+4}" font-size="13" fill="#2e7d32">U (Effektivwert)</text>
+ <line x1="${X(90)}" y1="${y0}" x2="${X(90)}" y2="${y0-r}" stroke="#000" marker-end="url(#pf)"/><text x="${X(90)+5}" y="${y0-r/2}" font-size="14" font-weight="bold">û</text>
+ <line x1="${X(255)}" y1="${y0-r}" x2="${X(255)}" y2="${y0+r}" stroke="#1565c0" marker-start="url(#pf)" marker-end="url(#pf)"/><text x="${X(255)+5}" y="${y0+r-10}" font-size="14" font-weight="bold" fill="#1565c0">U<tspan font-size="10" dy="3">SS</tspan></text>
+ <line x1="${X(270)}" y1="${y0+r}" x2="${X(255)}" y2="${y0+r}" stroke="#1565c0" stroke-dasharray="2 2"/><line x1="${X(90)}" y1="${y0-r}" x2="${X(255)}" y2="${y0-r}" stroke="#1565c0" stroke-dasharray="2 2"/>
+ <line x1="${x0}" y1="240" x2="${X(360)}" y2="240" stroke="#000" marker-start="url(#pf)" marker-end="url(#pf)"/><text x="${X(180)}" y="235" font-size="14" font-weight="bold" text-anchor="middle">T (eine Periode)</text>
+ <line x1="${X(360)}" y1="${y0}" x2="${X(360)}" y2="245" stroke="#999" stroke-dasharray="3 3"/>
+ <circle cx="${X(40)}" cy="${y0-r*Math.sin(40*RAD)}" r="4" fill="#000"/><text x="${X(40)-18}" y="${y0-r*Math.sin(40*RAD)-8}" font-size="13">u</text>
+ </svg>`;
+}
+
+/* =========================================================
+   INHALTE: Erklärungen
+   ========================================================= */
+const INFO = {
+s1:()=>`
+ <p><b>Situation:</b> Du sollst im Betrieb ein Steckernetzteil prüfen. Auf dem Typenschild steht <i>Input: 100–240 V ~ 50/60 Hz</i> und <i>Output: 12 V ⎓ 1,5 A</i>. Das Zeichen ~ steht für Wechselspannung, ⎓ für Gleichspannung. Welche Spannungsarten gibt es also?</p>
+ <table><tr><th>Art</th><th>Liniendiagramm</th><th>Merkmal</th><th>Beispiele</th></tr>
+ <tr><td><b>Gleichspannung</b> (DC, ⎓)</td><td>${artSVG("dc")}</td><td>Hat zu jedem Zeitpunkt den gleichen Wert und die gleiche Polarität.</td><td>Batterie, Akku, Ausgang eines Netzteils</td></tr>
+ <tr><td><b>Wechselspannung</b> (AC, ~)</td><td>${artSVG("ac")}</td><td>Ändert periodisch ihren Wert und ihre Polarität. Die Flächen über und unter der Nulllinie sind gleich groß.</td><td>Steckdose 230 V / 50 Hz, Signalgenerator, Audiosignal</td></tr>
+ <tr><td><b>Mischspannung</b></td><td>${artSVG("misch")}</td><td>Entsteht durch Überlagerung (Addition) einer Gleichspannung und einer Wechselspannung.</td><td>Netzteil mit Restwelligkeit, Verstärkerstufe mit Signal</td></tr>
+ <tr><td><b>Drehstrom</b> (3~)</td><td>${artSVG("dreh")}</td><td>Drei Wechselspannungen, jeweils um 120° gegeneinander verschoben.</td><td>Hausanschluss L1, L2, L3 (400 V / 230 V)</td></tr></table>
+ <div class="merke"><b>Merke:</b> Eine reine Wechselgröße liegt vor, wenn während einer Periode die Flächen im positiven und negativen Bereich gleich groß sind. Ihr Mittelwert ist dann null.</div>`,
+s2:()=>`
+ <p>Die Begriffe gelten für Spannung <b>und</b> Strom (u, û, U bzw. i, î, I). Hier am Beispiel der sinusförmigen Wechselspannung:</p>
+ <div class="zwei"><div>${kennSVG()}</div><div>
+ <table><tr><th>Größe</th><th>Zeichen</th><th>Einheit</th></tr>
+ <tr><td>Periodendauer – Dauer einer vollständigen Schwingung</td><td>T</td><td>s</td></tr>
+ <tr><td>Frequenz – Anzahl der Perioden pro Sekunde</td><td>f</td><td>Hz = 1/s</td></tr>
+ <tr><td>Spitzenwert (Scheitelwert, Amplitude)</td><td>û</td><td>V</td></tr>
+ <tr><td>Spitze-Spitze-Wert</td><td>U<sub>SS</sub> (auch ûû)</td><td>V</td></tr>
+ <tr><td>Augenblickswert (Momentanwert)</td><td>u</td><td>V</td></tr>
+ <tr><td>Effektivwert</td><td>U</td><td>V</td></tr></table></div></div>
+ <h3>Formeln</h3>
+ <p><span class="formel">f = 1 / T</span> &nbsp; <span class="formel">T = 1 / f</span> &nbsp; <span class="formel">U<sub>SS</sub> = 2 · û</span> (symmetrische Wechselgröße) &nbsp; <span class="formel">U = û / k</span> &nbsp; <span class="formel">k = û / U</span></p>
+ <p><b>Effektivwert:</b> Der Effektivwert ist so groß wie eine Gleichspannung, die an einem Widerstand die <b>gleiche Wärmewirkung</b> erzeugt. Multimeter zeigen den Effektivwert an – genau richtig aber nur bei Sinus oder mit True-RMS-Messgerät.</p>
+ <table style="max-width:560px"><tr><th>Kurvenform</th><th>Crestfaktor k</th><th>Effektivwert</th></tr>
+ <tr><td>Sinus</td><td>√2 ≈ 1,414</td><td>U = û / √2 ≈ 0,707 · û</td></tr>
+ <tr><td>Rechteck (symmetrisch)</td><td>1</td><td>U = û</td></tr>
+ <tr><td>Dreieck</td><td>√3 ≈ 1,732</td><td>U = û / √3 ≈ 0,577 · û</td></tr></table>
+ <div class="merke"><b>Musterbeispiel:</b> Sinus mit û = 17 V und T = 2,5 ms<br>
+ U<sub>SS</sub> = 2 · 17 V = <b>34 V</b> · U = 17 V / 1,414 = <b>12,02 V</b> · f = 1 / 0,0025 s = <b>400 Hz</b></div>
+ <div class="hinweis"><b>Netzspannung:</b> U = 230 V, f = 50 Hz → û = 230 V · √2 = 325,3 V, U<sub>SS</sub> = 650,5 V, T = 20 ms.</div>
+ <p class="klein">Nachschlagen: Tabellenbuch Elektrotechnik, Auflage ____, Seite ____ (Wechselgrößen) · Fachkunde, Kapitel „Wechselstromtechnik“.</p>`,
+s3:()=>`
+ <p>Das Oszilloskop zeigt den <b>zeitlichen Verlauf</b> einer Spannung. Spitzenwert, Spitze-Spitze-Wert und Periodendauer kannst du direkt ablesen – das Multimeter kann das nicht.</p>
+ <div class="zwei"><div>${osziSVG({vd:2,td:0.0005,ch:[{form:"sin",A:3,T:4}]})}</div><div>
+ <p><b>Das Raster:</b> 10 Kästchen (Div = Division) waagrecht, 8 Kästchen senkrecht.</p>
+ <p><b>V/Div</b> (Vertical Scale, Ablenkkoeffizient): Spannung je Kästchen nach oben/unten.<br><span class="formel">U = Anzahl Div · V/Div</span></p>
+ <p><b>s/Div</b> (Horizontal Scale, Zeitbasis): Zeit je Kästchen nach rechts.<br><span class="formel">t = Anzahl Div · s/Div</span></p>
+ </div></div>
+ <h3>So wertest du ein Schirmbild aus</h3>
+ <ol class="schritt">
+  <li>Einstellungen unten am Bildschirm ablesen: hier 2 V/Div und 0,5 ms/Div.</li>
+  <li>Nulllinie suchen (Pfeil am linken Rand, meist die Mittellinie).</li>
+  <li>Senkrecht von der unteren bis zur oberen Spitze zählen: 6 Div → U<sub>SS</sub> = 6 Div · 2 V/Div = <b>12 V</b> → û = <b>6 V</b> → U = 6 V / 1,414 = <b>4,24 V</b></li>
+  <li>Waagrecht eine ganze Periode zählen, z. B. von Nulldurchgang (steigend) bis zum nächsten Nulldurchgang (steigend): 4 Div → T = 4 Div · 0,5 ms/Div = <b>2 ms</b></li>
+  <li>Frequenz berechnen: f = 1 / T = 1 / 2 ms = <b>500 Hz</b></li>
+ </ol>
+ <div class="merke"><b>Tipps für gute Messwerte:</b> Signal möglichst groß darstellen, aber nicht abschneiden. Mindestens eine ganze Periode muss sichtbar sein. Kleine Teilstriche auf den Mittellinien = 0,2 Div.</div>
+ <div class="hinweis"><b>Tastkopf 10:1:</b> Der Tastkopf teilt die Spannung durch 10. Am Oszilloskop muss dann „10x“ eingestellt sein, sonst sind alle Spannungswerte zehnmal zu klein.</div>
+ <div class="achtung"><b>Sicherheit:</b> Die Masse des Tastkopfs ist über das Gerät mit dem Schutzleiter verbunden. Klemmst du sie an einen Außenleiter, entsteht ein Kurzschluss. Netzspannung misst du nur mit Differenztastkopf oder über einen Trenntransformator – und nur unter Aufsicht der Lehrkraft.</div>
+ <p><button class="btn" onclick="stationTab('s3','trainer')">📺 Zum Oszi-Trainer</button></p>`,
+s4:()=>`
+ <p>Eine sinusförmige Wechselspannung kannst du dir als <b>Zeiger</b> vorstellen, der sich gleichmäßig dreht. Die Länge des Zeigers ist der Spitzenwert û. Die <b>Höhe der Zeigerspitze</b> über der waagrechten Achse ist in jedem Moment der Augenblickswert u.</p>
+ <div class="hinweis"><b>Probier es aus:</b> Starte die Animation. Mit „+30°“ konstruierst du die Sinuskurve Schritt für Schritt wie auf deinem Arbeitsblatt.</div>
+ <div id="zl"></div>
+ <h3>So entsteht das Liniendiagramm</h3>
+ <ol class="schritt">
+  <li>Der Zeiger startet waagrecht nach rechts (0°) und dreht sich <b>gegen den Uhrzeigersinn</b>.</li>
+  <li>Von der Zeigerspitze ziehst du eine waagrechte Hilfslinie ins Liniendiagramm.</li>
+  <li>Sie trifft die senkrechte Linie beim gleichen Winkel α. Der Schnittpunkt ist der Augenblickswert u = û · sin α.</li>
+  <li>Alle Punkte verbinden – nach einer Umdrehung (360°) ist eine Periode T fertig.</li>
+ </ol>
+ <table style="max-width:640px"><tr><th>α</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+ <tr><th>sin α</th><td>0</td><td>0,5</td><td>0,707</td><td>0,866</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr></table>
+ <h3>Phasenverschiebung</h3>
+ <p>Schalte im Labor auf <b>zwei Zeiger</b>. Zwischen den Zeigern liegt der Phasenverschiebungswinkel φ. Der Zeiger, der in Drehrichtung <b>vorne</b> liegt, <b>eilt vor</b>: Seine Kurve erreicht Nulldurchgang und Spitze früher, also weiter links im Liniendiagramm.</p>
+ <p><span class="formel">φ = Δt / T · 360°</span> &nbsp; Δt = zeitlicher Abstand gleicher Punkte (z. B. Nulldurchgänge) beider Kurven</p>
+ <div class="merke"><b>Merke:</b> Beim drehenden Zeiger ist die Länge der Spitzenwert û. In ruhenden Zeigerdiagrammen (später bei R, L und C) zeichnet man oft den Effektivwert. Schreibe immer dazu, was der Zeiger darstellt. Der Bezugszeiger liegt waagrecht nach rechts.</div>`,
+s5:()=>`
+ <p>Der <b>Augenblickswert</b> (Momentanwert) u ist der Wert, den die Spannung genau in <b>einem</b> Moment hat – so, als würdest du die Kurve fotografieren. Er ändert sich ständig.</p>
+ <div class="hinweis"><b>Probier es aus:</b> Schiebe den Zeitpunkt t. Achte auf die gelbe Fläche: Der Anteil der Periode, der schon vorbei ist, ist genau der Anteil von 360°, den der Zeiger gedreht hat.</div>
+ <div id="viz"></div>
+ <h3>Rechnen in drei Schritten</h3>
+ <ol class="schritt">
+  <li><b>Periodendauer:</b> T = 1 / f</li>
+  <li><b>Winkel:</b> Welcher Anteil der Periode ist vorbei? α = t / T · 360°</li>
+  <li><b>Augenblickswert:</b> u = û · sin α (Taschenrechner auf <b>DEG</b>)</li>
+ </ol>
+ <table style="max-width:640px"><tr><th>t</th><td>0</td><td>T/8</td><td>T/4</td><td>T/2</td><td>3T/4</td><td>T</td></tr>
+ <tr><th>α</th><td>0°</td><td>45°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+ <tr><th>u</th><td>0</td><td>0,707 · û</td><td>û</td><td>0</td><td>−û</td><td>0</td></tr></table>
+ <div class="merke"><b>Musterbeispiel:</b> Netzspannung 230 V / 50 Hz – Augenblickswert nach t = 2 ms?<br>
+ ① û = 230 V · √2 = 325,27 V · T = 1 / 50 Hz = 20 ms<br>
+ ② α = 2 ms / 20 ms · 360° = 0,1 · 360° = 36°<br>
+ ③ u = 325,27 V · sin 36° = 325,27 V · 0,5878 = <b>191,19 V</b></div>
+ <div class="achtung"><b>Typischer Fehler:</b> Zwischen 180° und 360° ist sin α negativ – dann ist auch u negativ. Das Minus gehört zum Ergebnis!</div>
+ <p class="klein"><b>Erweiterung:</b> Wann erreicht die Spannung zum ersten Mal einen bestimmten Wert? α = arcsin(u / û), dann t = α / 360° · T.</p>`,
+s6:()=>`
+ <p>Einen Winkel kannst du auf zwei Arten angeben: im <b>Gradmaß</b> (°) – eine Umdrehung hat 360° – oder im <b>Bogenmaß</b> (rad).</p>
+ <p><b>Bogenmaß</b> heißt: Wie viele <b>Radien</b> lang ist der Kreisbogen? Stell dir vor, du legst ein Seil von der Länge des Radius auf den Kreis. Bei einem Kreis mit r = 1 ist das Bogenmaß einfach die Länge des grünen Bogens.</p>
+ <div class="hinweis"><b>Probier es aus:</b> Schiebe den Winkel. Rechts siehst du den Bogen „abgewickelt“ als gerade Strecke. Eine ganze Umdrehung ist 2π ≈ 6,28 Radien lang – das ist der Kreisumfang U = 2 · π · r.</div>
+ <div id="viz"></div>
+ <h3>Umrechnen</h3>
+ <p><span class="formel">α<sub>rad</sub> = α° · π / 180°</span> &nbsp; <span class="formel">α° = α<sub>rad</sub> · 180° / π</span> &nbsp; Merke: <b>360° = 2π</b> und <b>180° = π</b></p>
+ <table style="max-width:680px"><tr><th>Grad</th><td>30°</td><td>45°</td><td>57,3°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+ <tr><th>Bogenmaß</th><td>π/6 ≈ 0,524</td><td>π/4 ≈ 0,785</td><td>1</td><td>π/2 ≈ 1,571</td><td>π ≈ 3,142</td><td>3π/2 ≈ 4,712</td><td>2π ≈ 6,283</td></tr></table>
+ <div class="merke"><b>Musterbeispiel:</b> 120° ins Bogenmaß: α = 120° · π / 180° = 2,094 rad<br>0,5 rad ins Gradmaß: α = 0,5 · 180° / π = 28,65°</div>
+ <div class="achtung"><b>Taschenrechner:</b> DEG = Gradmaß, RAD = Bogenmaß. Teste: sin 90 muss 1 ergeben (DEG). Kommt 0,894 heraus, steht der Rechner auf RAD.</div>`,
+s7:()=>`
+ <p>Die Frequenz f sagt, wie viele <b>Umdrehungen</b> der Zeiger pro Sekunde macht. Die <b>Kreisfrequenz ω</b> (Omega) sagt, welchen <b>Winkel im Bogenmaß</b> der Zeiger pro Sekunde überstreicht.</p>
+ <div class="hinweis"><b>Probier es aus:</b> Der Zeiger dreht sich hier in Zeitlupe. Drücke „1 Sekunde laufen lassen“ und zähle die Umdrehungen. Eine Umdrehung = 2π rad. Also ist der Winkel nach 1 s: ω = 2π · f.</div>
+ <div id="viz"></div>
+ <p><span class="formel">ω = 2 · π · f</span> &nbsp; Einheit 1/s (auch rad/s) &nbsp; <span class="formel">f = ω / (2 · π)</span></p>
+ <table style="max-width:560px"><tr><th>f</th><th>Umdrehungen pro Sekunde</th><th>ω</th></tr>
+ <tr><td>1 Hz</td><td>1</td><td>2π = 6,28 1/s</td></tr><tr><td>50 Hz (Netz)</td><td>50</td><td>314,16 1/s</td></tr><tr><td>1 kHz</td><td>1000</td><td>6283 1/s</td></tr></table>
+ <h3>Wozu brauche ich ω?</h3>
+ <p>Mit ω kannst du den Winkel direkt aus der Zeit berechnen: <span class="formel">α = ω · t</span> (in rad) → <span class="formel">u = û · sin(ω · t)</span>. Später brauchst du ω für die Blindwiderstände: X<sub>L</sub> = ω · L und X<sub>C</sub> = 1 / (ω · C).</p>
+ <div class="merke"><b>Musterbeispiel:</b> û = 10 V, f = 50 Hz, t = 2,5 ms<br>ω = 2 · π · 50 Hz = 314,16 1/s · ω · t = 314,16 1/s · 0,0025 s = 0,785 rad<br>u = 10 V · sin(0,785 rad) = <b>7,07 V</b> (Taschenrechner auf <b>RAD</b>!)<br>Probe mit Grad: α = 2,5 ms / 20 ms · 360° = 45° → 10 V · sin 45° = 7,07 V ✓</div>`,
+s8:()=>`
+ <p>Eine Antenne strahlt eine Wechselspannung als <b>elektromagnetische Welle</b> ab. Die Welle breitet sich mit Lichtgeschwindigkeit aus: <b>c = 300 000 km/s = 3 · 10<sup>8</sup> m/s</b>.</p>
+ <p>Die <b>Wellenlänge λ</b> (Lambda) ist die Strecke, die die Welle in <b>einer Periodendauer T</b> zurücklegt – das ist der Abstand von einem Wellenberg zum nächsten.</p>
+ <div class="hinweis"><b>Probier es aus:</b> Starte die Welle und erhöhe die Frequenz. Die Geschwindigkeit bleibt gleich – also werden die Wellen kürzer.</div>
+ <div id="viz"></div>
+ <p><span class="formel">λ = c · T = c / f</span> &nbsp; <span class="formel">f = c / λ</span> &nbsp; Doppelte Frequenz → halbe Wellenlänge</p>
+ <table style="max-width:640px"><tr><th>Anwendung</th><th>Frequenz</th><th>Wellenlänge</th></tr>
+ <tr><td>Stromnetz</td><td>50 Hz</td><td>6000 km</td></tr>
+ <tr><td>UKW-Radio</td><td>100 MHz</td><td>3 m</td></tr>
+ <tr><td>DVB-T2 (Kanal 21)</td><td>474 MHz</td><td>63 cm</td></tr>
+ <tr><td>WLAN</td><td>2,4 GHz</td><td>12,5 cm</td></tr>
+ <tr><td>Satellit (Ku-Band)</td><td>11 GHz</td><td>2,7 cm</td></tr></table>
+ <div class="merke"><b>Warum ist das für dich wichtig?</b> Antennen werden auf die Wellenlänge abgestimmt. Ein λ/2-Dipol für UKW (100 MHz) ist ungefähr 1,5 m lang. In der Praxis ist er etwas kürzer (Verkürzungsfaktor), weil sich die Welle auf dem Leiter langsamer ausbreitet.</div>
+ <div class="merke"><b>Musterbeispiel:</b> f = 433 MHz (Funkfernbedienung)<br>λ = 3 · 10<sup>8</sup> m/s / 433 · 10<sup>6</sup> 1/s = 0,693 m = <b>69,3 cm</b> · λ/4 = 17,3 cm</div>
+ <div class="achtung"><b>Typischer Fehler:</b> Vorsätze vergessen! MHz = 10<sup>6</sup> Hz, GHz = 10<sup>9</sup> Hz. Rechne immer mit Hz und m/s, dann kommt λ in m heraus.</div>`,
+};
+
+/* =========================================================
+   KARTEIKARTEN
+   ========================================================= */
+const KARTEN = {
+ s1:[
+  ["Was ist eine Gleichspannung?","Sie hat zu jedem Zeitpunkt den gleichen Wert und die gleiche Polarität.<br>Beispiel: Batterie, Akku."],
+  ["Was ist eine Wechselspannung?","Sie ändert periodisch ihren Wert und ihre Polarität.<br>Beispiel: Steckdose 230 V / 50 Hz."],
+  ["Wie entsteht eine Mischspannung?","Durch Überlagerung (Addition) einer Gleichspannung und einer Wechselspannung.<br>Beispiel: Netzteil mit Restwelligkeit."],
+  ["Was ist Drehstrom?","Drei Wechselspannungen, jeweils um 120° gegeneinander verschoben (L1, L2, L3)."],
+  ["Woran erkennst du eine reine Wechselgröße im Liniendiagramm?","Die Flächen über und unter der Nulllinie sind während einer Periode gleich groß – der Mittelwert ist null."],
+  ["Was bedeuten die Zeichen ~ und ⎓ auf einem Typenschild?","~ Wechselspannung (AC)<br>⎓ Gleichspannung (DC)"]
+ ],
+ s2:[
+  ["Was ist die Periodendauer T?","Die Dauer einer vollständigen Schwingung, Einheit Sekunde (s)."],
+  ["Was gibt die Frequenz f an? Formel?","Anzahl der Perioden pro Sekunde, Einheit Hertz (Hz).<br>f = 1 / T"],
+  ["Spitzenwert und Spitze-Spitze-Wert?","û: größter Wert gegenüber der Nulllinie.<br>U<sub>SS</sub>: Abstand positive bis negative Spitze, U<sub>SS</sub> = 2 · û"],
+  ["Was ist der Augenblickswert u?","Der Wert, den die Spannung zu einem bestimmten Zeitpunkt (Augenblick) hat."],
+  ["Was bedeutet Effektivwert?","Der Wert einer Gleichspannung, die an einem Widerstand die gleiche Wärmewirkung erzeugt."],
+  ["Crestfaktor von Sinus, Rechteck, Dreieck?","Sinus √2 ≈ 1,414 · Rechteck 1 · Dreieck √3 ≈ 1,732<br>U = û / k"],
+  ["Kenngrößen der Netzspannung?","U = 230 V · û = 325 V · U<sub>SS</sub> = 650 V · f = 50 Hz · T = 20 ms"],
+  ["Welchen Wert zeigt ein Multimeter bei Wechselspannung an?","Den Effektivwert. Bei Nicht-Sinus-Formen nur mit True-RMS-Messgerät richtig."]
+ ],
+ s3:[
+  ["Was stellst du mit V/Div ein?","Die Spannung pro Kästchen in senkrechter Richtung (Vertical Scale)."],
+  ["Was stellst du mit s/Div ein?","Die Zeit pro Kästchen in waagrechter Richtung (Timebase, Horizontal Scale)."],
+  ["Wie viele Kästchen hat der Bildschirm?","10 Div waagrecht · 8 Div senkrecht"],
+  ["Wie bestimmst du T am Oszilloskop?","Eine ganze Periode waagrecht abzählen (z. B. Nulldurchgang steigend bis Nulldurchgang steigend) · s/Div"],
+  ["Tastkopf 10:1 – worauf musst du achten?","Am Oszilloskop auf „10x“ stellen, sonst werden alle Spannungen zehnmal zu klein angezeigt."],
+  ["Warum Netzspannung nie mit normalem Tastkopf messen?","Die Tastkopfmasse liegt am Schutzleiter → Kurzschluss. Nur mit Differenztastkopf oder Trenntrafo."],
+  ["Zwei Regeln für eine gute Darstellung?","Signal möglichst groß, aber nicht abgeschnitten · mindestens eine ganze Periode sichtbar"]
+ ],
+ s4:[
+  ["Was stellt die Länge des drehenden Zeigers dar?","Den Spitzenwert û."],
+  ["In welche Richtung dreht sich der Zeiger?","Gegen den Uhrzeigersinn (mathematisch positiv), Start bei 0° waagrecht nach rechts."],
+  ["Wie entsteht ein Punkt im Liniendiagramm?","Waagrechte Hilfslinie von der Zeigerspitze bis zur senkrechten Linie beim gleichen Winkel α – der Schnittpunkt ist u."],
+  ["Was entspricht einer vollen Umdrehung?","360° = 2π = eine Periodendauer T"],
+  ["Wann eilt u₂ gegenüber u₁ vor?","Wenn der Zeiger u₂ in Drehrichtung vor u₁ liegt – die Kurve u₂ ist im Liniendiagramm nach links verschoben."],
+  ["Formel für den Phasenverschiebungswinkel aus dem Liniendiagramm?","φ = Δt / T · 360°"]
+ ],
+ s5:[
+  ["Was ist der Augenblickswert (Momentanwert)?","Der Wert der Spannung zu einem bestimmten Zeitpunkt – wie ein Foto der Kurve."],
+  ["Formel für den Augenblickswert?","u = û · sin α"],
+  ["Wie rechnest du den Zeitpunkt t in den Winkel α um?","α = t / T · 360°<br>(Anteil der Periode · 360°)"],
+  ["Wie groß ist u nach T/4, T/2 und 3T/4?","T/4 → 90° → u = û<br>T/2 → 180° → u = 0<br>3T/4 → 270° → u = −û"],
+  ["Wann ist der Augenblickswert negativ?","Zwischen 180° und 360° (zweite Halbperiode), weil sin α dort negativ ist."]
+ ],
+ s6:[
+  ["Was bedeutet Bogenmaß?","Die Länge des Kreisbogens, gemessen in Radien (Kreis mit r = 1)."],
+  ["Wie viel sind 360° und 180° im Bogenmaß?","360° = 2π ≈ 6,283 rad<br>180° = π ≈ 3,142 rad"],
+  ["Formel Grad → Bogenmaß?","α<sub>rad</sub> = α° · π / 180°"],
+  ["Formel Bogenmaß → Grad?","α° = α<sub>rad</sub> · 180° / π"],
+  ["Wie viel Grad ist 1 rad?","≈ 57,3° – der Bogen ist genau so lang wie der Radius."],
+  ["DEG oder RAD am Taschenrechner?","DEG für Winkel in Grad, RAD für Winkel im Bogenmaß (z. B. ω · t)."]
+ ],
+ s7:[
+  ["Was gibt die Kreisfrequenz ω an?","Den Winkel im Bogenmaß, den der Zeiger in einer Sekunde überstreicht."],
+  ["Formel und Einheit der Kreisfrequenz?","ω = 2 · π · f, Einheit 1/s (rad/s)"],
+  ["Kreisfrequenz der Netzspannung?","ω = 2 · π · 50 Hz = 314,16 1/s"],
+  ["Augenblickswert mit ω?","u = û · sin(ω · t) – Taschenrechner auf RAD"],
+  ["Wie berechnest du f aus ω?","f = ω / (2 · π)"]
+ ],
+ s8:[
+  ["Was ist die Wellenlänge λ?","Die Strecke, die eine Welle in einer Periodendauer zurücklegt = Abstand zweier Wellenberge."],
+  ["Formel für die Wellenlänge?","λ = c / f mit c = 3 · 10<sup>8</sup> m/s"],
+  ["Was passiert mit λ, wenn f verdoppelt wird?","λ wird halbiert (c bleibt gleich)."],
+  ["Wellenlänge bei UKW 100 MHz?","λ = 3 m → λ/2-Dipol ≈ 1,5 m"],
+  ["Wie schnell breiten sich elektromagnetische Wellen in Luft aus?","Mit Lichtgeschwindigkeit c ≈ 300 000 km/s = 3 · 10<sup>8</sup> m/s"]
+ ]
+};
+
+/* =========================================================
+   QUIZFRAGEN (k = Matrixkoordinate)
+   ========================================================= */
+const QUIZ = {
+ s1:[
+  {typ:"mc",k:"IA1",f:"Welche Aussage beschreibt eine Wechselspannung?",o:["Wert und Polarität ändern sich periodisch.","Nur der Wert ändert sich, die Polarität bleibt gleich.","Wert und Polarität bleiben immer gleich."],r:0,e:"Wechselspannung ändert periodisch Wert <b>und</b> Polarität."},
+  {typ:"zuord",k:"IA1",f:"Ordne den Spannungsquellen die Spannungsart zu.",p:[["Akku im Akkuschrauber","Gleichspannung"],["Schutzkontaktsteckdose","Wechselspannung"],["Brückengleichrichter ohne Glättungskondensator","Mischspannung"],["Hausanschluss L1, L2, L3","Drehstrom"]],e:"Der Brückengleichrichter liefert eine pulsierende Gleichspannung – sie enthält Gleich- und Wechselanteil."},
+  {typ:"mc",k:"IA2",f:"Woran erkennst du im Liniendiagramm eine reine Wechselgröße?",o:["Die Kurve ist immer sinusförmig.","Die Flächen über und unter der Nulllinie sind gleich groß.","Der Spitzenwert ist größer als 10 V."],r:1,e:"Auch Rechteck- und Dreieckspannungen sind Wechselgrößen – entscheidend ist, dass der Mittelwert null ist."},
+  {typ:"mc",k:"IA2",f:"Ein Signal schwankt zwischen +2 V und +8 V. Welche Spannungsart liegt vor?",o:["reine Wechselspannung","Mischspannung","reine Gleichspannung"],r:1,e:"Gleichanteil 5 V plus Wechselanteil mit û = 3 V → Mischspannung."},
+  {typ:"zahl",k:"IA3",f:"Eine Mischspannung schwankt zwischen +1 V und +9 V. Wie groß ist der Gleichanteil?",l:5,tol:0,einheit:"V",e:"Gleichanteil = (9 V + 1 V) / 2 = 5 V. Der Wechselanteil hat û = 4 V."},
+  {typ:"mc",k:"IA1",f:"Um wie viel Grad sind die drei Spannungen im Drehstromnetz gegeneinander verschoben?",o:["90°","120°","180°"],r:1,e:"360° / 3 = 120°."}
+ ],
+ s2:[
+  {typ:"zahl",k:"IA3",f:"Eine Wechselspannung hat die Periodendauer T = 4 ms. Berechne die Frequenz.",l:250,tol:0.5,einheit:"Hz",e:"f = 1 / T = 1 / 0,004 s = 250 Hz"},
+  {typ:"zahl",k:"IA3",f:"Ein Signal hat f = 2,5 kHz. Berechne die Periodendauer in µs.",l:400,tol:0.5,einheit:"µs",e:"T = 1 / f = 1 / 2500 Hz = 0,0004 s = 400 µs"},
+  {typ:"zahl",k:"IA3",f:"Ein Multimeter zeigt an einer sinusförmigen Spannung 12 V an. Berechne den Spitzenwert.",l:16.97,tol:1,einheit:"V",e:"Das Multimeter zeigt den Effektivwert: û = U · √2 = 12 V · 1,414 = 16,97 V"},
+  {typ:"zahl",k:"IA3",f:"Sinusspannung mit U<sub>SS</sub> = 50 V. Berechne den Effektivwert.",l:17.68,tol:1,einheit:"V",e:"û = 50 V / 2 = 25 V · U = 25 V / 1,414 = 17,68 V"},
+  {typ:"zahl",k:"IA3",f:"Dreieckspannung mit û = 9 V. Berechne den Effektivwert.",l:5.196,tol:1,einheit:"V",e:"U = û / √3 = 9 V / 1,732 = 5,20 V"},
+  {typ:"mc",k:"IA2",f:"Was gibt der Effektivwert einer Wechselspannung an?",o:["den größten Wert der Spannung","den Wert einer Gleichspannung mit gleicher Wärmewirkung an einem Widerstand","den Mittelwert über eine halbe Periode"],r:1,e:"Gleiche Wärmewirkung wie eine Gleichspannung gleichen Werts."},
+  {typ:"mc",k:"IA1",f:"Wie groß ist der Crestfaktor einer symmetrischen Rechteckspannung?",o:["1","1,414","1,732"],r:0,e:"Beim Rechteck ist die Spannung immer ±û → U = û, k = 1."},
+  {typ:"mc",k:"IA2",f:"Du misst an der Steckdose mit dem Multimeter 230 V. Welcher Wert ist das?",o:["Spitzenwert","Spitze-Spitze-Wert","Effektivwert"],r:2,e:"Multimeter zeigen den Effektivwert. Der Spitzenwert ist 325 V."},
+  {typ:"zahl",k:"IA3",f:"Berechne den Spitze-Spitze-Wert der Netzspannung (230 V, Sinus).",l:650.5,tol:0.5,einheit:"V",e:"û = 230 V · 1,414 = 325,3 V · U<sub>SS</sub> = 2 · 325,3 V = 650,5 V"},
+  {typ:"zuord",k:"IA1",f:"Ordne die Formelzeichen zu.",p:[["T","Periodendauer"],["f","Frequenz"],["û","Spitzenwert"],["U","Effektivwert"],["u","Augenblickswert"]],e:"Kleinbuchstabe = Augenblickswert, Dach = Spitzenwert, Großbuchstabe = Effektivwert."}
+ ],
+ s3:[
+  {typ:"zahl",k:"IB2",f:"Bestimme den Spitzenwert û.",bild:()=>osziSVG({vd:5,td:0.002,ch:[{form:"sin",A:3,T:5}]}),l:15,tol:1,einheit:"V",e:"3 Div · 5 V/Div = 15 V"},
+  {typ:"zahl",k:"IB2",f:"Bestimme die Frequenz.",bild:()=>osziSVG({vd:0.5,td:0.0002,ch:[{form:"sin",A:2,T:4}]}),l:1250,tol:1,einheit:"Hz",e:"T = 4 Div · 0,2 ms/Div = 0,8 ms · f = 1 / 0,8 ms = 1250 Hz"},
+  {typ:"zahl",k:"IB2",f:"Bestimme den Effektivwert der Sinusspannung.",bild:()=>osziSVG({vd:0.1,td:0.00005,ch:[{form:"sin",A:3.5,T:8}]}),l:0.2475,tol:2,einheit:"V",e:"û = 3,5 Div · 0,1 V/Div = 0,35 V · U = 0,35 V / 1,414 = 0,247 V"},
+  {typ:"zahl",k:"IB2",f:"Bestimme den Effektivwert der Rechteckspannung.",bild:()=>osziSVG({vd:2,td:0.001,ch:[{form:"rechteck",A:2.5,T:5}]}),l:5,tol:1,einheit:"V",e:"û = 2,5 Div · 2 V/Div = 5 V · beim Rechteck ist U = û = 5 V"},
+  {typ:"mc",k:"IA1",f:"Was stellst du mit dem Drehknopf VOLTS/DIV (Vertical Scale) ein?",o:["die Zeit pro Kästchen","die Spannung pro Kästchen senkrecht","die Triggerschwelle"],r:1,e:"V/Div = Spannung je Kästchen in senkrechter Richtung."},
+  {typ:"mc",k:"IA2",f:"Du misst mit einem Tastkopf 10:1, am Oszilloskop ist aber „1x“ eingestellt. Was passiert?",o:["Die Spannung wird zehnmal zu groß angezeigt.","Die Spannung wird zehnmal zu klein angezeigt.","Die Frequenz wird falsch angezeigt."],r:1,e:"Der Tastkopf teilt durch 10 – das Gerät muss das mit „10x“ wieder ausgleichen."},
+  {typ:"mc",k:"IC2",f:"Warum darfst du die Netzspannung nicht mit einem normalen Tastkopf direkt messen?",o:["Weil das Oszilloskop nur Gleichspannung misst.","Weil die Tastkopfmasse am Schutzleiter liegt und ein Kurzschluss entstehen kann.","Weil 50 Hz zu langsam für das Oszilloskop sind."],r:1,e:"Nur mit Differenztastkopf oder Trenntransformator messen."},
+  {typ:"mc",k:"IA2",f:"Das Signal ist oben und unten abgeschnitten. Was stellst du ein?",o:["V/Div größer stellen (z. B. von 1 V auf 2 V)","s/Div kleiner stellen","V/Div kleiner stellen"],r:0,e:"Mehr Volt pro Kästchen → die Kurve wird kleiner und passt wieder auf den Schirm."},
+  {typ:"mc",k:"IA2",f:"Auf dem Schirm sind 15 Perioden dicht gedrängt. Was stellst du ein?",o:["s/Div kleiner stellen","s/Div größer stellen","V/Div größer stellen"],r:0,e:"Weniger Zeit pro Kästchen → die Kurve wird auseinandergezogen."}
+ ],
+ s4:[
+  {typ:"mc",k:"IA2",f:"Was entspricht im Zeigerdiagramm dem Augenblickswert u?",o:["die Länge des Zeigers","die Höhe der Zeigerspitze über der waagrechten Achse","der Winkel des Zeigers"],r:1,e:"u = û · sin α ist die senkrechte Projektion der Zeigerspitze."},
+  {typ:"mc",k:"IA1",f:"In welche Richtung dreht sich der Zeiger?",o:["im Uhrzeigersinn","gegen den Uhrzeigersinn","abwechselnd hin und her"],r:1,e:"Mathematisch positiv, also gegen den Uhrzeigersinn."},
+  {typ:"mc",k:"IA2",f:"Eine volle Umdrehung des Zeigers entspricht …",o:["einer halben Periode","einer Periodendauer T","der Frequenz f"],r:1,e:"360° = eine vollständige Schwingung = T."},
+  {typ:"zahl",k:"IA3",f:"Ein Zeiger mit û = 20 V steht bei α = 30°. Wie groß ist der Augenblickswert?",l:10,tol:1,einheit:"V",e:"u = 20 V · sin 30° = 20 V · 0,5 = 10 V"},
+  {typ:"zahl",k:"IA3",f:"Die Kurve u₂ läuft der Kurve u₁ um Δt = 1,5 ms hinterher. Die Periodendauer ist T = 12 ms. Berechne φ.",l:45,tol:1,einheit:"°",e:"φ = Δt / T · 360° = 1,5 ms / 12 ms · 360° = 45°"},
+  {typ:"mc",k:"IA2",f:"Der Zeiger u₂ liegt in Drehrichtung 60° vor dem Zeiger u₁. Welche Aussage stimmt?",o:["u₂ eilt u₁ um 60° vor.","u₂ eilt u₁ um 60° nach.","u₁ und u₂ sind in Phase."],r:0,e:"Wer in Drehrichtung vorne liegt, eilt vor."},
+  {typ:"mc",k:"IA2",f:"Welche Aussage passt zum Liniendiagramm?",bild:()=>linienSVG(-90),o:["u₂ eilt u₁ um 90° vor.","u₂ eilt u₁ um 90° nach.","u₂ eilt u₁ um 180° nach."],r:1,e:"u₂ erreicht seinen Nulldurchgang 90° später (weiter rechts) → u₂ eilt nach."},
+  {typ:"mc",k:"IA2",f:"Welche Aussage passt zum Liniendiagramm?",bild:()=>linienSVG(45),o:["u₂ eilt u₁ um 45° vor.","u₂ eilt u₁ um 45° nach.","u₂ eilt u₁ um 135° vor."],r:0,e:"u₂ ist 45° nach links verschoben – es erreicht alles früher → u₂ eilt vor."},
+  {typ:"mc",k:"IA1",f:"Bei welchem Winkel erreicht u = û · sin α den negativen Spitzenwert?",o:["180°","270°","360°"],r:1,e:"sin 270° = −1 → u = −û."}
+ ],
+ s5:[
+  {typ:"mc",k:"IA1",f:"Was versteht man unter dem Augenblickswert?",o:["den größten Wert der Spannung","den Wert der Spannung zu einem bestimmten Zeitpunkt","den Wert mit gleicher Wärmewirkung"],r:1,e:"Augenblickswert = Momentanwert = Wert in einem Moment."},
+  {typ:"zahl",k:"IA3",f:"û = 20 V. Berechne den Augenblickswert bei α = 45°.",l:14.142,tol:1,einheit:"V",e:"u = 20 V · sin 45° = 20 V · 0,7071 = 14,14 V"},
+  {typ:"zahl",k:"IA3",f:"f = 1 kHz. Welchen Winkel α in Grad hat der Zeiger nach t = 0,125 ms?",l:45,tol:0.5,einheit:"°",e:"T = 1 / 1000 Hz = 1 ms · α = 0,125 ms / 1 ms · 360° = 45°"},
+  {typ:"zahl",k:"IA3",f:"û = 325 V, f = 50 Hz. Berechne den Augenblickswert nach t = 3 ms.",l:262.93,tol:1,einheit:"V",e:"T = 20 ms · α = 3 ms / 20 ms · 360° = 54° · u = 325 V · sin 54° = 262,9 V"},
+  {typ:"zahl",k:"IA3",f:"û = 12 V. Berechne den Augenblickswert bei α = 210°.",l:-6,tol:1,einheit:"V",e:"u = 12 V · sin 210° = 12 V · (−0,5) = −6 V – das Minus gehört dazu!"},
+  {typ:"zahl",k:"IA3",f:"û = 10 V, f = 500 Hz. Berechne den Augenblickswert nach t = 1,5 ms.",l:-10,tol:1,einheit:"V",e:"T = 2 ms · α = 1,5 ms / 2 ms · 360° = 270° · u = 10 V · sin 270° = −10 V"},
+  {typ:"mc",k:"IA2",f:"Wie groß ist der Augenblickswert nach einer Viertelperiode (t = T/4)?",o:["0 V","û","−û"],r:1,e:"T/4 entspricht 90°, sin 90° = 1 → u = û."},
+  {typ:"mc",k:"IA2",f:"Zwischen welchen Winkeln ist der Augenblickswert negativ?",o:["0° bis 180°","90° bis 270°","180° bis 360°"],r:2,e:"In der zweiten Halbperiode ist sin α negativ."}
+ ],
+ s6:[
+  {typ:"mc",k:"IA1",f:"Was gibt das Bogenmaß eines Winkels an?",o:["die Länge des Kreisbogens im Kreis mit r = 1","den Umfang des Kreises","den Winkel in Grad geteilt durch 100"],r:0,e:"Bogenmaß = Bogenlänge in Radien."},
+  {typ:"zahl",k:"IA3",f:"Rechne 60° ins Bogenmaß um.",l:1.0472,tol:1,einheit:"rad",e:"α = 60° · π / 180° = π/3 = 1,047 rad"},
+  {typ:"zahl",k:"IA3",f:"Rechne 135° ins Bogenmaß um.",l:2.3562,tol:1,einheit:"rad",e:"α = 135° · π / 180° = 3π/4 = 2,356 rad"},
+  {typ:"zahl",k:"IA3",f:"Rechne 1,5708 rad ins Gradmaß um.",l:90,tol:0.5,einheit:"°",e:"α = 1,5708 · 180° / π = 90°"},
+  {typ:"zahl",k:"IA3",f:"Wie viel Grad entspricht 1 rad?",l:57.296,tol:0.5,einheit:"°",e:"α = 1 · 180° / π = 57,3°"},
+  {typ:"mc",k:"IA1",f:"Wie viel ist eine volle Umdrehung im Bogenmaß?",o:["π","2π","360π"],r:1,e:"Kreisumfang = 2 · π · r → bei r = 1 genau 2π."},
+  {typ:"mc",k:"IA2",f:"Du tippst sin 90 in den Taschenrechner und erhältst 0,894. Was ist los?",o:["Der Rechner steht auf RAD statt DEG.","sin 90° ist 0,894.","Der Rechner ist defekt."],r:0,e:"Im Bogenmaß gerechnet: sin(90 rad) = 0,894. Auf DEG umstellen, dann kommt 1."}
+ ],
+ s7:[
+  {typ:"mc",k:"IA2",f:"Was gibt die Kreisfrequenz ω an?",o:["die Anzahl der Umdrehungen pro Sekunde","den Winkel im Bogenmaß, den der Zeiger pro Sekunde überstreicht","die Länge des Zeigers"],r:1,e:"f = Umdrehungen pro Sekunde, ω = Winkel (rad) pro Sekunde = 2π · f."},
+  {typ:"zahl",k:"IA3",f:"Berechne die Kreisfrequenz ω der Netzspannung (50 Hz).",l:314.16,tol:0.5,einheit:"1/s",e:"ω = 2 · π · 50 Hz = 314,16 1/s"},
+  {typ:"zahl",k:"IA3",f:"Berechne die Kreisfrequenz ω für f = 60 Hz.",l:376.99,tol:0.5,einheit:"1/s",e:"ω = 2 · π · 60 Hz = 376,99 1/s"},
+  {typ:"zahl",k:"IA3",f:"Ein Signal hat ω = 6283 1/s. Berechne die Frequenz.",l:1000,tol:0.5,einheit:"Hz",e:"f = ω / (2 · π) = 6283 1/s / 6,283 = 1000 Hz"},
+  {typ:"mc",k:"IA2",f:"Ein Zeiger macht 2 Umdrehungen pro Sekunde. Wie groß ist ω?",o:["2 1/s","12,57 1/s","720 1/s"],r:1,e:"ω = 2 · π · 2 Hz = 4π = 12,57 1/s (720 wäre der Winkel in Grad pro Sekunde)."},
+  {typ:"zahl",k:"IA3",f:"û = 10 V, f = 50 Hz. Berechne u nach t = 2,5 ms mit u = û · sin(ω · t).",l:7.071,tol:1,einheit:"V",e:"ω · t = 314,16 1/s · 0,0025 s = 0,785 rad · u = 10 V · sin(0,785 rad) = 7,07 V"},
+  {typ:"mc",k:"IA2",f:"Wie oft erreicht eine 50-Hz-Spannung in einer Sekunde den positiven Spitzenwert?",o:["25-mal","50-mal","100-mal"],r:1,e:"Einmal pro Periode → 50-mal pro Sekunde."}
+ ],
+ s8:[
+  {typ:"mc",k:"IA1",f:"Was ist die Wellenlänge λ?",o:["die Höhe eines Wellenbergs","die Strecke, die die Welle in einer Periodendauer zurücklegt","die Zeit für eine Schwingung"],r:1,e:"λ = Abstand zweier Wellenberge = Weg in der Zeit T."},
+  {typ:"mc",k:"IA2",f:"Die Frequenz wird verdoppelt. Was passiert mit der Wellenlänge?",o:["Sie verdoppelt sich.","Sie halbiert sich.","Sie bleibt gleich."],r:1,e:"λ = c / f: c bleibt gleich, f doppelt → λ halb."},
+  {typ:"zahl",k:"IA3",f:"Berechne die Wellenlänge eines UKW-Senders mit 100 MHz in m.",l:3,tol:0.5,einheit:"m",e:"λ = 3 · 10<sup>8</sup> m/s / 100 · 10<sup>6</sup> Hz = 3 m"},
+  {typ:"zahl",k:"IA3",f:"Berechne die Wellenlänge von WLAN mit 2,4 GHz in cm.",l:12.5,tol:0.5,einheit:"cm",e:"λ = 3 · 10<sup>8</sup> m/s / 2,4 · 10<sup>9</sup> Hz = 0,125 m = 12,5 cm"},
+  {typ:"zahl",k:"IA3",f:"Wie lang ist ein λ/2-Dipol für 500 MHz in cm (ohne Verkürzungsfaktor)?",l:30,tol:0.5,einheit:"cm",e:"λ = 3 · 10<sup>8</sup> / 500 · 10<sup>6</sup> = 0,6 m · λ/2 = 0,3 m = 30 cm"},
+  {typ:"zahl",k:"IA3",f:"Eine Welle hat λ = 1,5 m. Berechne die Frequenz in MHz.",l:200,tol:0.5,einheit:"MHz",e:"f = c / λ = 3 · 10<sup>8</sup> m/s / 1,5 m = 200 · 10<sup>6</sup> Hz = 200 MHz"},
+  {typ:"zahl",k:"IA3",f:"Berechne die Wellenlänge der Netzfrequenz 50 Hz in km.",l:6000,tol:0.5,einheit:"km",e:"λ = 3 · 10<sup>8</sup> m/s / 50 Hz = 6 · 10<sup>6</sup> m = 6000 km"},
+  {typ:"zahl",k:"IA3",f:"Ein Funksender arbeitet mit 433 MHz. Berechne die Wellenlänge in cm.",l:69.28,tol:1,einheit:"cm",e:"λ = 3 · 10<sup>8</sup> m/s / 433 · 10<sup>6</sup> Hz = 0,693 m = 69,3 cm"}
+ ]
+};
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+const SEITEN = [["start","🗺️ Schuljahr"],["ws","〰️ Wechselspannung"],["oszi","📺 Oszi-Trainer"],["zeiger","🔄 Zeiger-Labor"],["info","ℹ️ So lernst du"]];
+function nav(aktiv){
+ const sperre={oszi:"s3",zeiger:"s4"};
+ $("#nav").innerHTML = SEITEN.map(([id,t])=>{const zu=sperre[id]&&!frei(sperre[id]);
+  return `<button class="${id===aktiv?'aktiv':''}" ${zu?`disabled title="Wird mit Station ${STATIONEN.findIndex(s=>s.id===sperre[id])+1} freigeschaltet" style="opacity:.5;cursor:default"`:''} onclick="zeige('${id}')">${zu?'🔒 ':''}${t}</button>`;}).join("")
+  + (stand.lehrer?`<span style="margin-left:auto;align-self:center;font-size:12px;background:var(--gelb-hell);border:1px solid var(--gelb);border-radius:12px;padding:4px 10px">👩‍🏫 Lehrermodus: alles frei · <a href="?lehrer=0">beenden</a></span>`:"");
+}
+function zeige(id,arg){
+ stopZeiger();
+ if((STATIONEN.some(s=>s.id===id)&&!frei(id))||(id==="oszi"&&!frei("s3"))||(id==="zeiger"&&!frei("s4"))){ id="ws"; }
+ const navId = STATIONEN.some(s=>s.id===id)?"ws":id;
+ nav(navId); window.scrollTo(0,0);
+ if(id==="start") seiteStart();
+ else if(id==="ws") seiteThema();
+ else if(id==="oszi") seiteOszi();
+ else if(id==="zeiger") seiteZeiger();
+ else if(id==="info") seiteInfo();
+ else if(id==="test") seiteTest();
+ else seiteStation(id,arg);
+}
+
+/* ---------- Fortschritt ---------- */
+function kartenFortschritt(id){
+ const n=KARTEN[id].length; let p=0;
+ KARTEN[id].forEach((_,i)=>{p+=(stand.fach[id+"-"+i]||1)-1;});
+ return Math.round(p/(2*n)*100);
+}
+function themaFortschritt(){
+ const st=STATIONEN.filter(s=>QUIZ[s.id]);
+ const q=st.filter(s=>(stand.quiz[s.id]||0)>=80).length + ((stand.quiz.test||0)>=80?1:0);
+ return Math.round(q/(st.length+1)*100);
+}
+
+/* ---------- Startseite: Schuljahr ---------- */
+function seiteStart(){
+ $("#app").innerHTML = `
+ <div class="karte">
+  <h2>System- und Gerätetechnik – dein Schuljahr</h2>
+  <p>Hier siehst du alle Themen der 11. Klasse. Jedes Thema wird freigeschaltet, sobald es im Unterricht dran ist. In jedem Thema findest du <b>Erklärungen</b>, <b>Karteikarten</b>, ein <b>Quiz</b> (bestanden ab 80 %) und Trainer mit immer neuen Aufgaben.</p>
+  <p class="klein">Lernfeld 6: Elektronische Bauelemente und Baugruppen analysieren und prüfen · Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+ </div>
+ <div class="raster">${THEMEN.map(t=>{
+  if(!t.aktiv) return `<div class="station zu"><span class="badge">🔒 folgt</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p></div>`;
+  const fp=themaFortschritt();
+  return `<div class="station" onclick="zeige('${t.id}')"><span class="badge ${(stand.quiz.test||0)>=80?'ok':''}">${(stand.quiz.test||0)>=80?'✓ abgeschlossen':'jetzt dran'}</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p>
+   <div class="balken"><div style="width:${fp}%"></div></div><div class="status">Quiz bestanden: ${fp} %</div></div>`;
+ }).join("")}</div>`;
+}
+
+/* ---------- Themenseite Wechselspannung: Lernpfad ---------- */
+function seiteThema(){
+ $("#app").innerHTML = `
+ <div class="karte">
+  <button class="btn zweit klein" onclick="zeige('start')">← Schuljahr</button>
+  <h2 style="margin-top:12px">〰️ Thema 1: Wechselspannung</h2>
+  <div class="merke"><b>Leitsituation:</b> Du bist Auszubildende/r bei der <i>Elektronik Fichtelgebirge GmbH</i> (fiktiv). Im Servicelabor kommen täglich Geräte an: Netzteile, Signalgeneratoren, Verstärker. Bevor du sie prüfen kannst, musst du Wechselspannungen beschreiben, am Oszilloskop ablesen und im Zeigerdiagramm darstellen können. Dein Meister Herr Wagner gibt dich für Messungen erst frei, wenn du den Abschlusstest bestanden hast.</div>
+  <h3>Dein Lernpfad</h3>
+  <p class="klein">Arbeite die Stationen von oben nach unten durch. Die nächste Station wird frei, sobald du das Quiz der aktuellen Station mit mindestens 80 % bestanden hast. Du kannst jedes Quiz beliebig oft wiederholen.</p>
+  <div class="pfad">${STATIONEN.map((s,i)=>{
+   const q=stand.quiz[s.id];
+   const kp=KARTEN[s.id]?kartenFortschritt(s.id):null;
+   if(!frei(s.id)) return `<div class="station zu"><div class="icon">🔒</div><div style="flex:1"><div class="nr">${s.id==="test"?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>Wird frei, wenn du das Quiz „${STATIONEN[i-1].titel}“ mit mindestens 80 % bestanden hast.</p></div></div>`;
+   return `<div class="station" onclick="zeige('${s.id}')"><div class="icon">${s.icon}</div><div style="flex:1">
+    <div class="nr">${s.id==="test"?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>${s.text}</p>
+    ${kp!==null?`<div class="status">Karteikarten ${kp} % sicher · Quiz ${q===undefined?'offen':q+' %'}</div>`:`<div class="status">${q===undefined?'noch nicht gemacht':'bestes Ergebnis: '+q+' %'}</div>`}</div>
+    <span class="badge ${q>=80?'ok':''}" style="position:static">${q>=80?'✓':'○'}</span></div>`;}).join("")}</div>
+ </div>
+ <div class="karte"><h3>Das kannst du am Ende dieses Themas</h3>
+  <table><tr><th style="width:70px">Ziel</th><th>Du …</th></tr>${ZIELE.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1]}</td></tr>`).join("")}</table>
+ </div>
+ <div class="karte"><h3>Punktmatrix – schätze dich selbst ein</h3>
+  <p class="klein">Klicke an, wie sicher du dich fühlst. Vergleiche danach mit deinem Quizergebnis. Bei ○ oder ◐: Karteikarten und Trainer der passenden Station wiederholen.</p>
+  <table class="matrix"><tr><th style="width:70px">Ziel</th><th>Ich kann …</th><th>● sicher</th><th>◐ teilweise</th><th>○ noch nicht</th></tr>
+  ${ZIELE.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1].replace(/^(\w+)/,m=>m)}</td>${["s","t","n"].map(v=>`<td><input type="radio" name="m_${z[0]}" ${stand.matrix[z[0]]===v?'checked':''} onchange="stand.matrix['${z[0]}']='${v}';sichern()"></td>`).join("")}</tr>`).join("")}
+  </table>
+ </div>`;
+}
+
+/* ---------- Stationsseite ---------- */
+function seiteStation(id,tab="info"){
+ const s=STATIONEN.find(x=>x.id===id);
+ const tabs=[["info","Erklärung"],["karten","Karteikarten"],["quiz","Quiz"]];
+ if(s.oszi) tabs.push(["trainer","📺 Oszi-Trainer"]);
+ if(s.trainer) tabs.push(["trainer","🧮 Rechentrainer"]);
+ $("#app").innerHTML = `
+ <div class="karte">
+  <button class="btn zweit klein" onclick="zeige('ws')">← Lernpfad Wechselspannung</button>
+  <h2 style="margin-top:12px">${s.icon} ${s.titel}</h2>
+  <div class="tabs">${tabs.map(([t,n])=>`<button class="${tab===t?'aktiv':''}" onclick="stationTab('${id}','${t}')">${n}</button>`).join("")}</div>
+  <div id="inhalt"></div>
+ </div>`;
+ stopZeiger();
+ if(tab==="info"){ $("#inhalt").innerHTML=INFO[id]()+`<p><button class="btn" onclick="stationTab('${id}','karten')">Weiter zu den Karteikarten →</button></p>`; if(s.zeiger) zeigerLabor("zl"); if(s.init) window[s.init]("viz"); }
+ else if(tab==="karten") karteikarten(id);
+ else if(tab==="quiz") quizStart(id,QUIZ[id],"inhalt",id);
+ else if(s.oszi) osziTrainer("inhalt");
+ else rechenTrainer(s.trainer,"inhalt");
+}
+function stationTab(id,t){window.scrollTo(0,0);seiteStation(id,t);}
+
+/* =========================================================
+   ZEIGER-LABOR (Animation)
+   ========================================================= */
+let ZL=null;
+function stopZeiger(){if(ZL&&ZL.raf){cancelAnimationFrame(ZL.raf);ZL.raf=null;} if(OM&&OM.raf){cancelAnimationFrame(OM.raf);OM.raf=null;OM.lauf=false;} if(WE&&WE.raf){cancelAnimationFrame(WE.raf);WE.raf=null;WE.lauf=false;}}
+function zeigerLabor(ziel){
+ stopZeiger();
+ ZL={alpha:0,lauf:false,tempo:60,zwei:false,phi:-60,a2:70,hilf:true,u1:10,f:50,achse:"grad",punkte:[],raf:null,last:null};
+ document.getElementById(ziel).innerHTML=`
+ <svg id="zsvg" class="szene" viewBox="0 0 780 300" aria-label="Zeigerdiagramm und Liniendiagramm"></svg>
+ <div class="regler">
+  <button class="btn" id="zplay" onclick="zlPlay()">▶ Start</button>
+  <button class="btn zweit" onclick="zlSchritt()">+30°</button>
+  <button class="btn zweit" onclick="zlReset()">↺ Neu</button>
+  <label>Tempo <input type="range" min="10" max="180" value="60" oninput="ZL.tempo=+this.value"></label>
+  <label><input type="checkbox" checked onchange="ZL.hilf=this.checked;zlZeichne()"> Hilfslinien alle 30°</label>
+ </div>
+ <div class="regler">
+  <label>û₁ = <input type="text" inputmode="decimal" value="10" style="width:70px" onchange="ZL.u1=zahl(this.value)||10;zlZeichne()"> V</label>
+  <label>f = <input type="text" inputmode="decimal" value="50" style="width:70px" onchange="ZL.f=zahl(this.value)||50;zlZeichne()"> Hz</label>
+  <label>x-Achse <select onchange="ZL.achse=this.value;zlZeichne()"><option value="grad">nur Winkel α in °</option><option value="zeit">zusätzlich Zeit t in ms</option></select></label>
+ </div>
+ <div class="regler" style="background:var(--rot-hell);padding:8px 10px;border-radius:8px">
+  <label><input type="checkbox" onchange="ZL.zwei=this.checked;zlZeichne()"> <b>zweiter Zeiger u₂</b></label>
+  <label>φ = <input type="range" min="-180" max="180" step="15" value="-60" oninput="ZL.phi=+this.value;this.nextElementSibling.textContent=this.value+'°';zlZeichne()"><span>-60°</span></label>
+  <label>û₂ = <input type="range" min="30" max="100" step="10" value="70" oninput="ZL.a2=+this.value;this.nextElementSibling.textContent=this.value+' % von û₁';zlZeichne()"><span>70 % von û₁</span></label>
+ </div>
+ <div class="anzeige" id="zanz"></div>`;
+ zlZeichne();
+}
+function zlPlay(){
+ ZL.lauf=!ZL.lauf; $("#zplay").textContent=ZL.lauf?"⏸ Pause":"▶ Start";
+ if(ZL.lauf){ if(ZL.alpha>=360) zlReset(true); ZL.last=null; ZL.raf=requestAnimationFrame(zlTick);} else stopZeiger();
+}
+function zlTick(ts){
+ if(!ZL||!ZL.lauf)return;
+ if(ZL.last!==null) ZL.alpha+=ZL.tempo*(ts-ZL.last)/1000;
+ ZL.last=ts;
+ if(ZL.alpha>=360){ZL.alpha=360;ZL.lauf=false;$("#zplay").textContent="▶ Nochmal";zlZeichne();return;}
+ zlZeichne(); ZL.raf=requestAnimationFrame(zlTick);
+}
+function zlSchritt(){ if(ZL.lauf)zlPlay(); if(ZL.alpha>=360)ZL.alpha=0; ZL.alpha=Math.min(360,Math.floor(ZL.alpha/30+1e-6)*30+30); zlZeichne(); }
+function zlReset(still){ ZL.alpha=0; if(!still){ZL.lauf=false;stopZeiger();const b=$("#zplay");if(b)b.textContent="▶ Start";} zlZeichne(); }
+function zlZeichne(){
+ const svg=document.getElementById("zsvg"); if(!svg)return;
+ const cx=140,cy=150,R=105,x0=300,W=440, a=ZL.alpha, r2=R*ZL.a2/100, phi=ZL.phi;
+ const X=al=>x0+al/360*W, Y1=al=>cy-R*Math.sin(al*RAD), Y2=al=>cy-r2*Math.sin((al+phi)*RAD);
+ let g=`<defs><marker id="zp1" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="14" refY="6" orient="auto"><path d="M0 0 L16 6 L0 12 z" fill="#1565c0"/></marker><marker id="zp2" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="14" refY="6" orient="auto"><path d="M0 0 L16 6 L0 12 z" fill="#C62828"/></marker><marker id="zp0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#555"/></marker></defs>`;
+ // Kreis + Achsen
+ g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#ccc"/>`;
+ if(ZL.zwei) g+=`<circle cx="${cx}" cy="${cy}" r="${r2}" fill="none" stroke="#f3d0d0" stroke-dasharray="3 3"/>`;
+ g+=`<line x1="${cx-R-15}" y1="${cy}" x2="${cx+R+20}" y2="${cy}" stroke="#555" marker-end="url(#zp0)"/><line x1="${cx}" y1="${cy+R+15}" x2="${cx}" y2="${cy-R-18}" stroke="#555" marker-end="url(#zp0)"/>`;
+ {const rr=R+14,a0=-75*RAD,a1=-30*RAD;g+=`<path d="M${cx+rr*Math.cos(a0)} ${cy-rr*Math.sin(a0)} A${rr} ${rr} 0 0 0 ${cx+rr*Math.cos(a1)} ${cy-rr*Math.sin(a1)}" fill="none" stroke="#999" marker-end="url(#zp0)"/><text x="${cx+R-10}" y="${cy+R+22}" font-size="11" fill="#777">Drehrichtung</text>`;}
+ // Liniendiagramm Achsen
+ g+=`<line x1="${x0-10}" y1="${cy}" x2="${x0+W+18}" y2="${cy}" stroke="#555" marker-end="url(#zp0)"/><line x1="${x0}" y1="${cy+R+15}" x2="${x0}" y2="${cy-R-18}" stroke="#555" marker-end="url(#zp0)"/>`;
+ g+=`<text x="${x0+6}" y="${cy-R-6}" font-size="13">u</text><text x="${x0+W+12}" y="${cy-8}" font-size="13">α</text>`;
+ const T=1000/ZL.f;
+ for(let k=30;k<=360;k+=30){const x=X(k);g+=`<line x1="${x}" y1="${cy-3}" x2="${x}" y2="${cy+3}" stroke="#555"/>`;
+  g+=`<text x="${x}" y="${cy+15}" font-size="10" text-anchor="middle" fill="#333" stroke="#fff" stroke-width="3" paint-order="stroke">${k}°</text>`;
+  if(ZL.achse==="zeit"&&k%90===0) g+=`<text x="${x}" y="${cy+R+28}" font-size="10" text-anchor="middle" fill="#555">${de(k/360*T,2)} ms</text>`;
+  g+=`<line x1="${x}" y1="${cy-R}" x2="${x}" y2="${cy+R}" stroke="#eee"/>`;}
+ if(ZL.achse==="zeit") g+=`<text x="${x0+W}" y="${cy+R+42}" font-size="10" text-anchor="end" fill="#555">t in ms (T = ${de(T,2)} ms)</text>`;
+ g+=`<line x1="${x0-4}" y1="${cy-R}" x2="${x0+W}" y2="${cy-R}" stroke="#cfe0f5" stroke-dasharray="3 3"/><text x="${x0-8}" y="${cy-R+4}" font-size="11" text-anchor="end" fill="#1565c0">û₁</text>`;
+ g+=`<line x1="${x0-4}" y1="${cy+R}" x2="${x0+W}" y2="${cy+R}" stroke="#cfe0f5" stroke-dasharray="3 3"/><text x="${x0-8}" y="${cy+R+4}" font-size="11" text-anchor="end" fill="#1565c0">−û₁</text>`;
+ // Hilfslinien 30°-Konstruktion
+ if(ZL.hilf){
+  for(let k=0;k<=a+1e-6&&k<=360;k+=30){
+   const px=cx+R*Math.cos(k*RAD), py=Y1(k);
+   g+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#b3cdee" stroke-width="1"/>`;
+   g+=`<line x1="${px}" y1="${py}" x2="${X(k)}" y2="${py}" stroke="#b3cdee" stroke-dasharray="3 3"/>`;
+   g+=`<circle cx="${X(k)}" cy="${py}" r="3.5" fill="#1565c0"/>`;
+   g+=`<text x="${cx+(R+12)*Math.cos(k*RAD)}" y="${cy-(R+12)*Math.sin(k*RAD)+4}" font-size="10" text-anchor="middle" fill="#0d47a1">${k%360===0&&k>0?"":k+"°"}</text>`;
+  }
+ }
+ // Kurven bis alpha
+ const pfad=(f)=>{let p="";for(let k=0;k<=a;k+=1)p+=(k?"L":"M")+X(k).toFixed(1)+" "+f(k).toFixed(1);if(a%1)p+="L"+X(a).toFixed(1)+" "+f(a).toFixed(1);return p;};
+ g+=`<path d="${pfad(Y1)}" fill="none" stroke="#1565c0" stroke-width="3"/>`;
+ if(ZL.zwei) g+=`<path d="${pfad(Y2)}" fill="none" stroke="#C62828" stroke-width="3"/>`;
+ // Zeiger 2
+ if(ZL.zwei){
+  const b=a+phi, qx=cx+r2*Math.cos(b*RAD), qy=cy-r2*Math.sin(b*RAD);
+  g+=`<line x1="${qx}" y1="${qy}" x2="${X(a)}" y2="${qy}" stroke="#C62828" stroke-dasharray="5 4"/>`;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${qx}" y2="${qy}" stroke="#C62828" stroke-width="3.5" marker-end="url(#zp2)"/>`;
+  g+=`<circle cx="${X(a)}" cy="${qy}" r="5" fill="#C62828"/>`;
+  // Winkelbogen φ zwischen den Zeigern
+  if(phi!==0){const rr=38,s0=a*RAD,s1=b*RAD,large=Math.abs(phi)>180?1:0,sweep=phi>0?0:1;
+   g+=`<path d="M${cx+rr*Math.cos(s0)} ${cy-rr*Math.sin(s0)} A${rr} ${rr} 0 ${large} ${sweep} ${cx+rr*Math.cos(s1)} ${cy-rr*Math.sin(s1)}" fill="none" stroke="#2e7d32" stroke-width="2"/>`;
+   const m=(a+phi/2)*RAD; g+=`<text x="${cx+(rr+13)*Math.cos(m)}" y="${cy-(rr+13)*Math.sin(m)+4}" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">φ</text>`;}
+ }
+ // Zeiger 1 + Projektion
+ const px=cx+R*Math.cos(a*RAD), py=Y1(a);
+ g+=`<line x1="${px}" y1="${py}" x2="${X(a)}" y2="${py}" stroke="#1565c0" stroke-dasharray="5 4"/>`;
+ g+=`<line x1="${px}" y1="${py}" x2="${px}" y2="${cy}" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="2 3"/>`;
+ g+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#1565c0" stroke-width="3.5" marker-end="url(#zp1)"/>`;
+ g+=`<line x1="${X(a)}" y1="${cy}" x2="${X(a)}" y2="${py}" stroke="#2e7d32" stroke-width="2.5"/>`;
+ g+=`<circle cx="${X(a)}" cy="${py}" r="5.5" fill="#1565c0"/>`;
+ g+=`<text x="${X(a)+7}" y="${(cy+py)/2+4}" font-size="13" font-weight="bold" fill="#2e7d32">u₁</text>`;
+ if(a>2){const rr=22;g+=`<path d="M${cx+rr} ${cy} A${rr} ${rr} 0 ${a>180?1:0} 0 ${cx+rr*Math.cos(a*RAD)} ${cy-rr*Math.sin(a*RAD)}" fill="none" stroke="#555"/><text x="${cx+30*Math.cos(a/2*RAD)}" y="${cy-30*Math.sin(a/2*RAD)+4}" font-size="12" text-anchor="middle">α</text>`;}
+ g+=`<text x="${cx-R}" y="22" font-size="13" font-weight="bold" fill="#333">Zeigerdiagramm</text><text x="${x0+60}" y="22" font-size="13" font-weight="bold" fill="#333">Liniendiagramm</text>`;
+ svg.innerHTML=g;
+ const u1=ZL.u1*Math.sin(a*RAD), u2=ZL.u1*ZL.a2/100*Math.sin((a+phi)*RAD);
+ $("#zanz").innerHTML=`<div>Winkel α<br><b>${de(a,0)}°</b></div><div>Zeit t<br><b>${de(a/360*T,2)} ms</b></div><div>sin α<br><b>${de(Math.sin(a*RAD),3)}</b></div>
+  <div style="background:var(--blau-hell)">u₁ = û₁ · sin α<br><b>${de(u1,2)} V</b></div>`+
+  (ZL.zwei?`<div style="background:var(--rot-hell)">u₂ = û₂ · sin(α ${phi<0?'−':'+'} ${Math.abs(phi)}°)<br><b>${de(u2,2)} V</b></div><div style="background:var(--gruen-hell)">u₂ eilt u₁ ${phi===0?'– in Phase –':(phi>0?'um '+phi+'° <b>vor</b>':'um '+(-phi)+'° <b>nach</b>')}</div>`:"");
+}
+
+function seiteZeiger(){
+ $("#app").innerHTML=`<div class="karte"><h2>🔄 Zeiger-Labor</h2>
+ <p>Beobachte, wie der drehende Zeiger die Sinuskurve zeichnet. Probiere aus: Was passiert mit der roten Kurve u₂, wenn du φ positiv oder negativ einstellst?</p>
+ <div id="zl"></div>
+ <h3>Forscherauftrag</h3>
+ <ol><li>Stelle û₁ = 20 V ein und schalte auf „+30°“. Lies die Augenblickswerte bei 30°, 60°, 90° und 210° ab und prüfe sie mit u = û · sin α.</li>
+ <li>Schalte die Zeitachse ein und stelle f = 50 Hz ein. Nach wie vielen ms ist der Spitzenwert erreicht?</li>
+ <li>Schalte u₂ ein. Stelle φ = −90° ein. Beschreibe in einem Satz, woran du im Liniendiagramm erkennst, dass u₂ nacheilt.</li></ol>
+ <p><button class="btn zweit" onclick="zeige('s4')">Zur Station Zeigerdiagramm →</button></p></div>`;
+ zeigerLabor("zl");
+}
+
+/* =========================================================
+   VERANSCHAULICHUNGEN (Testversion)
+   ========================================================= */
+const PFEIL=`<defs><marker id="ep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 z" fill="#1565c0"/></marker><marker id="eg" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 z" fill="#555"/></marker><marker id="ek" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0 0 L10 4 L0 8 z" fill="#2e7d32"/></marker></defs>`;
+
+/* ---------- 1) Augenblickswert ---------- */
+let AE=null;
+function augenExplorer(ziel){
+ AE={u:325.27,f:50,p:10};
+ document.getElementById(ziel).innerHTML=`
+ <div class="regler"><b>Beispiel:</b>
+  <button class="btn zweit klein" onclick="aeSet(325.27,50)">Netzspannung 230 V / 50 Hz</button>
+  <button class="btn zweit klein" onclick="aeSet(5,1000)">Signal û = 5 V / 1 kHz</button>
+  <label>û = <input type="text" id="aeu" inputmode="decimal" value="325,27" style="width:80px" onchange="AE.u=zahl(this.value)||1;aeZeichne()"> V</label>
+  <label>f = <input type="text" id="aef" inputmode="decimal" value="50" style="width:80px" onchange="AE.f=zahl(this.value)||1;aeZeichne()"> Hz</label></div>
+ <svg id="aesvg" class="szene" viewBox="0 0 780 300" aria-label="Augenblickswert"></svg>
+ <div class="regler"><label style="flex:1"><b>Zeitpunkt t</b> <input type="range" id="aet" min="0" max="100" step="0.5" value="10" oninput="AE.p=+this.value;aeZeichne()" style="flex:1;width:auto;min-width:220px"></label>
+  ${[[0,"0"],[12.5,"T/8"],[25,"T/4"],[50,"T/2"],[75,"3T/4"],[100,"T"]].map(([p,t])=>`<button class="btn zweit klein" onclick="AE.p=${p};$('#aet').value=${p};aeZeichne()">${t}</button>`).join("")}</div>
+ <div id="aerech" class="anzeige" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>`;
+ aeZeichne();
+}
+function aeSet(u,f){AE.u=u;AE.f=f;$("#aeu").value=de(u,2);$("#aef").value=de(f,2);aeZeichne();}
+function aeZeichne(){
+ const svg=$("#aesvg"); if(!svg)return;
+ const cx=125,cy=150,R=95,x0=285,W=450,p=AE.p/100,a=p*360,T=1000/AE.f;
+ const X=q=>x0+q*W, Y=q=>cy-R*Math.sin(q*2*Math.PI);
+ let g=PFEIL;
+ // Anteil der Periode (gelb)
+ g+=`<rect x="${x0}" y="${cy-R-8}" width="${p*W}" height="${2*R+16}" fill="#fff3c4"/>`;
+ if(a>0.5){const large=a>180?1:0, ex=cx+R*Math.cos(a*RAD), ey=cy-R*Math.sin(a*RAD);
+  g+= a>=359.9?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff3c4"/>`:`<path d="M${cx} ${cy} L${cx+R} ${cy} A${R} ${R} 0 ${large} 0 ${ex} ${ey} Z" fill="#fff3c4"/>`;}
+ g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#bbb"/>`;
+ g+=`<line x1="${cx-R-12}" y1="${cy}" x2="${cx+R+16}" y2="${cy}" stroke="#555" marker-end="url(#eg)"/><line x1="${cx}" y1="${cy+R+12}" x2="${cx}" y2="${cy-R-14}" stroke="#555" marker-end="url(#eg)"/>`;
+ g+=`<line x1="${x0-8}" y1="${cy}" x2="${x0+W+22}" y2="${cy}" stroke="#555" marker-end="url(#eg)"/><line x1="${x0}" y1="${cy+R+12}" x2="${x0}" y2="${cy-R-14}" stroke="#555" marker-end="url(#eg)"/>`;
+ g+=`<text x="${x0+6}" y="${cy-R-4}" font-size="13">u</text><text x="${x0+W+14}" y="${cy-8}" font-size="13">t</text>`;
+ [[0,"0"],[0.25,"T/4"],[0.5,"T/2"],[0.75,"3T/4"],[1,"T"]].forEach(([q,l])=>{const x=X(q);
+  g+=`<line x1="${x}" y1="${cy-4}" x2="${x}" y2="${cy+4}" stroke="#555"/>`;
+  if(q>0){g+=`<text x="${x}" y="${cy+16}" font-size="10" text-anchor="middle" fill="#333" stroke="#fff" stroke-width="3" paint-order="stroke">${q*360}°</text>`;}
+  g+=`<text x="${x}" y="${cy+R+26}" font-size="11" text-anchor="middle" fill="#555">${l}${q>0?" = "+de(q*T,3)+" ms":""}</text>`;});
+ let pf="";for(let k=0;k<=360;k+=2)pf+=(k?"L":"M")+X(k/360).toFixed(1)+" "+Y(k/360).toFixed(1);
+ g+=`<path d="${pf}" fill="none" stroke="#9ab9e0" stroke-width="2" stroke-dasharray="4 3"/>`;
+ let pd="";for(let k=0;k<=a;k+=1)pd+=(k?"L":"M")+X(k/360).toFixed(1)+" "+Y(k/360).toFixed(1);
+ g+=`<path d="${pd}" fill="none" stroke="#1565c0" stroke-width="3"/>`;
+ const px=cx+R*Math.cos(a*RAD), py=cy-R*Math.sin(a*RAD);
+ g+=`<line x1="${px}" y1="${py}" x2="${X(p)}" y2="${py}" stroke="#1565c0" stroke-dasharray="5 4"/>`;
+ g+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#1565c0" stroke-width="3.5" marker-end="url(#ep)"/>`;
+ g+=`<line x1="${X(p)}" y1="${cy}" x2="${X(p)}" y2="${py}" stroke="#2e7d32" stroke-width="3"/><circle cx="${X(p)}" cy="${py}" r="5.5" fill="#1565c0"/>`;
+ g+=`<text x="${X(p)+(p>0.85?-12:8)}" y="${(cy+py)/2+4}" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="${p>0.85?'end':'start'}">u</text>`;
+ g+=`<text x="${cx}" y="${cy+R+28}" font-size="12" text-anchor="middle" fill="#8a6d00">Zeiger hat ${de(a,1)}° gedreht</text>`;
+ g+=`<text x="${x0+24}" y="${cy-R-2}" font-size="12" fill="#8a6d00" font-weight="bold">${de(AE.p,1)} % der Periode vorbei</text>`;
+ svg.innerHTML=g;
+ const s=Math.sin(a*RAD),u=AE.u*s,t=p*T;
+ $("#aerech").innerHTML=`
+  <div>① Periodendauer<br><b>T = 1 / f = 1 / ${de(AE.f,2)} Hz = ${de(T,3)} ms</b></div>
+  <div style="background:#fff3c4">② Winkel = Anteil der Periode · 360°<br><b>α = ${de(t,3)} ms / ${de(T,3)} ms · 360° = ${de(a,1)}°</b></div>
+  <div>③ Sinus<br><b>sin ${de(a,1)}° = ${de(s,4)}</b></div>
+  <div style="background:var(--gruen-hell)">④ Augenblickswert<br><b>u = ${de(AE.u,2)} V · ${de(s,4)} = ${de(u,2)} V</b></div>`;
+}
+
+/* ---------- 2) Grad- und Bogenmaß ---------- */
+let BE=null;
+function bogenExplorer(ziel){
+ BE={a:90};
+ document.getElementById(ziel).innerHTML=`
+ <svg id="besvg" class="szene" viewBox="0 0 780 290" aria-label="Bogenmaß"></svg>
+ <div class="regler"><label style="flex:1"><b>Winkel α</b> <input type="range" id="bea" min="0" max="360" step="1" value="90" oninput="BE.a=+this.value;beZeichne()" style="flex:1;width:auto;min-width:220px"></label>
+  ${[[57.2958,"1 rad"],[90,"90°"],[180,"180°"],[270,"270°"],[360,"360°"]].map(([a,t])=>`<button class="btn zweit klein" onclick="BE.a=${a};$('#bea').value=${a};beZeichne()">${t}</button>`).join("")}</div>
+ <div id="berech" class="anzeige" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>`;
+ beZeichne();
+}
+function beZeichne(){
+ const svg=$("#besvg"); if(!svg)return;
+ const cx=140,cy=145,R=100,a=BE.a,ar=a*RAD,x0=300,S=70,yl=120;
+ let g=PFEIL;
+ g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#ccc" stroke-width="2"/>`;
+ g+=`<line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+18}" y2="${cy}" stroke="#555" marker-end="url(#eg)"/><line x1="${cx}" y1="${cy+R+14}" x2="${cx}" y2="${cy-R-16}" stroke="#555" marker-end="url(#eg)"/>`;
+ // Radius-Seilstücke auf dem Kreis (je 1 rad) abwechselnd eingefärbt
+ for(let k=0;k<6;k++){const s0=k,s1=Math.min(k+1,2*Math.PI);
+  g+=`<path d="M${cx+R*Math.cos(s0)} ${cy-R*Math.sin(s0)} A${R} ${R} 0 0 0 ${cx+R*Math.cos(s1)} ${cy-R*Math.sin(s1)}" fill="none" stroke="${k%2?'#ffe082':'#ffcc80'}" stroke-width="9" opacity=".55"/>`;
+  const m=k+0.5; if(k<6) g+=`<text x="${cx+(R+18)*Math.cos(m)}" y="${cy-(R+18)*Math.sin(m)+4}" font-size="10" text-anchor="middle" fill="#b26a00">${k+1}</text>`;}
+ if(a>0.5){g+= a>=359.5?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2e7d32" stroke-width="5"/>`:`<path d="M${cx+R} ${cy} A${R} ${R} 0 ${a>180?1:0} 0 ${cx+R*Math.cos(ar)} ${cy-R*Math.sin(ar)}" fill="none" stroke="#2e7d32" stroke-width="5"/>`;
+  const rr=28; if(a<359.5) g+=`<path d="M${cx+rr} ${cy} A${rr} ${rr} 0 ${a>180?1:0} 0 ${cx+rr*Math.cos(ar)} ${cy-rr*Math.sin(ar)}" fill="none" stroke="#555"/>`;
+  g+=`<text x="${cx+40*Math.cos(ar/2)}" y="${cy-40*Math.sin(ar/2)+4}" font-size="13" text-anchor="middle">α</text>`;}
+ g+=`<line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#e65100" stroke-width="3"/><text x="${cx+R/2}" y="${cy+16}" font-size="12" text-anchor="middle" fill="#e65100" font-weight="bold">r = 1</text>`;
+ g+=`<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(ar)}" y2="${cy-R*Math.sin(ar)}" stroke="#e65100" stroke-width="2"/>`;
+ // abgewickelter Bogen
+ g+=`<text x="${x0}" y="40" font-size="13" font-weight="bold" fill="#333">Bogen abgewickelt – gemessen in Radien</text>`;
+ g+=`<line x1="${x0}" y1="${yl}" x2="${x0+2*Math.PI*S+20}" y2="${yl}" stroke="#555" marker-end="url(#eg)"/>`;
+ for(let k=0;k<6;k++) g+=`<rect x="${x0+k*S}" y="${yl-26}" width="${S}" height="12" fill="${k%2?'#ffe082':'#ffcc80'}" opacity=".8"/><text x="${x0+k*S+S/2}" y="${yl-30}" font-size="10" text-anchor="middle" fill="#b26a00">${k+1}. Radius</text>`;
+ g+=`<rect x="${x0+6*S}" y="${yl-26}" width="${(2*Math.PI-6)*S}" height="12" fill="#ffcc80" opacity=".8"/>`;
+ g+=`<rect x="${x0}" y="${yl-8}" width="${ar*S}" height="16" fill="#2e7d32" rx="3"/>`;
+ for(let k=0;k<=6;k++) g+=`<line x1="${x0+k*S}" y1="${yl+10}" x2="${x0+k*S}" y2="${yl+18}" stroke="#555"/><text x="${x0+k*S}" y="${yl+31}" font-size="11" text-anchor="middle">${k}</text>`;
+ [[Math.PI/2,"π/2","90°"],[Math.PI,"π","180°"],[1.5*Math.PI,"3π/2","270°"],[2*Math.PI,"2π","360°"]].forEach(([v,l,d])=>{const x=x0+v*S;
+  g+=`<line x1="${x}" y1="${yl+36}" x2="${x}" y2="${yl+46}" stroke="#1565c0" stroke-width="2"/><text x="${x}" y="${yl+60}" font-size="13" text-anchor="middle" fill="#1565c0" font-weight="bold">${l}</text><text x="${x}" y="${yl+75}" font-size="11" text-anchor="middle" fill="#1565c0">${d}</text>`;});
+ g+=`<text x="${x0}" y="${yl+31}" font-size="11" text-anchor="end" fill="#555" dx="-6">rad</text>`;
+ g+=`<text x="${x0+ar*S}" y="${yl+100}" font-size="13" text-anchor="${ar*S>380?'end':'middle'}" fill="#2e7d32" font-weight="bold">${de(ar,3)} rad</text>`;
+ svg.innerHTML=g;
+ $("#berech").innerHTML=`<div>Gradmaß<br><b>α = ${de(a,1)}°</b></div>
+  <div style="background:var(--gruen-hell)">Bogenmaß<br><b>α = ${de(a,1)}° · π / 180° = ${de(ar,3)} rad</b></div>
+  <div style="background:#fff3c4">Der grüne Bogen ist<br><b>${de(ar,2)}-mal so lang wie der Radius</b></div>
+  <div>Anteil der Umdrehung<br><b>${de(a/360*100,1)} % von 2π</b></div>`;
+}
+
+/* ---------- 3) Kreisfrequenz ---------- */
+let OM=null;
+function omegaExplorer(ziel){
+ if(OM&&OM.raf)cancelAnimationFrame(OM.raf);
+ OM={f:1,t:0,lauf:false,raf:null,last:null,ende:null};
+ document.getElementById(ziel).innerHTML=`
+ <div class="zwei"><svg id="omsvg" class="szene" viewBox="0 0 320 300" aria-label="Kreisfrequenz"></svg>
+ <div>
+  <div class="regler"><label><b>Frequenz f (Zeitlupe)</b> <input type="range" min="0.25" max="3" step="0.25" value="1" oninput="OM.f=+this.value;$('#omf').textContent=de(OM.f,2)+' Hz';omReset()"> <span id="omf">1 Hz</span></label></div>
+  <div class="regler"><button class="btn" onclick="omStart(1)">▶ 1 Sekunde laufen lassen</button><button class="btn zweit" onclick="omStart(null)" id="omdauer">▶ Dauerlauf</button><button class="btn zweit" onclick="omReset()">↺ Zurück</button></div>
+  <div id="omanz" class="anzeige" style="grid-template-columns:1fr 1fr"></div>
+  <div id="ommerke"></div>
+ </div></div>`;
+ omZeichne();
+}
+function omReset(){if(OM.raf)cancelAnimationFrame(OM.raf);OM.raf=null;OM.lauf=false;OM.t=0;OM.ende=null;const b=$("#omdauer");if(b)b.textContent="▶ Dauerlauf";omZeichne();}
+function omStart(dauer){
+ if(OM.lauf&&dauer===null){OM.lauf=false;cancelAnimationFrame(OM.raf);OM.raf=null;$("#omdauer").textContent="▶ Dauerlauf";return;}
+ if(dauer!==null){OM.t=0;OM.ende=dauer;} else {OM.ende=null;$("#omdauer").textContent="⏸ Pause";}
+ OM.lauf=true;OM.last=null;OM.raf=requestAnimationFrame(omTick);
+}
+function omTick(ts){
+ if(!OM.lauf)return;
+ if(OM.last!==null)OM.t+=(ts-OM.last)/1000; OM.last=ts;
+ if(OM.ende!==null&&OM.t>=OM.ende){OM.t=OM.ende;OM.lauf=false;omZeichne();return;}
+ omZeichne(); OM.raf=requestAnimationFrame(omTick);
+}
+function omZeichne(){
+ const svg=$("#omsvg"); if(!svg)return;
+ const cx=160,cy=150,R=110,n=OM.f*OM.t,w=2*Math.PI*OM.f,ang=n*2*Math.PI,a=(n%1)*360;
+ let g=PFEIL+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#ccc"/>`;
+ g+=`<line x1="${cx-R-10}" y1="${cy}" x2="${cx+R+14}" y2="${cy}" stroke="#555" marker-end="url(#eg)"/><line x1="${cx}" y1="${cy+R+10}" x2="${cx}" y2="${cy-R-14}" stroke="#555" marker-end="url(#eg)"/>`;
+ const voll=Math.floor(n+1e-9);
+ for(let k=0;k<Math.min(voll,8);k++) g+=`<circle cx="${cx}" cy="${cy}" r="${R-14-k*7}" fill="none" stroke="#2e7d32" stroke-width="4" opacity=".55"/>`;
+ if(a>0.5){const rr=R-14-Math.min(voll,8)*7;g+=`<path d="M${cx+rr} ${cy} A${rr} ${rr} 0 ${a>180?1:0} 0 ${cx+rr*Math.cos(a*RAD)} ${cy-rr*Math.sin(a*RAD)}" fill="none" stroke="#2e7d32" stroke-width="4"/>`;}
+ g+=`<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(a*RAD)}" y2="${cy-R*Math.sin(a*RAD)}" stroke="#1565c0" stroke-width="3.5" marker-end="url(#ep)"/>`;
+ g+=`<text x="10" y="22" font-size="14" font-weight="bold">t = ${de(OM.t,2)} s</text><text x="310" y="22" font-size="14" font-weight="bold" text-anchor="end" fill="#2e7d32">${voll} volle Umdrehung${voll===1?'':'en'}</text>`;
+ svg.innerHTML=g;
+ $("#omanz").innerHTML=`<div>Umdrehungen<br><b>n = f · t = ${de(n,2)}</b></div><div>Winkel in Grad<br><b>${de(n*360,0)}°</b></div>
+  <div style="background:var(--gruen-hell)">Winkel im Bogenmaß<br><b>${de(ang,2)} rad</b></div><div style="background:var(--blau-hell)">ω = Winkel / Zeit<br><b>${OM.t>0.05?de(ang/OM.t,2):"–"} 1/s</b></div>`;
+ $("#ommerke").innerHTML= (OM.ende===1&&OM.t>=1)?`<div class="feedback ok">Nach genau <b>1 Sekunde</b>: ${de(OM.f,2)} Umdrehungen · ${de(OM.f,2)} · 2π = <b>${de(w,2)} rad</b> → ω = 2 · π · f = <b>${de(w,2)} 1/s</b><br>Bei 50 Hz wären es 50 Umdrehungen pro Sekunde → ω = 314,16 1/s.</div>`
+  :`<div class="merke">ω = 2 · π · f = 2 · π · ${de(OM.f,2)} Hz = <b>${de(w,3)} 1/s</b> – das ist immer gleich, egal wie lange der Zeiger läuft.</div>`;
+}
+
+/* ---------- 4) Wellenlänge ---------- */
+let WE=null;
+function wellenExplorer(ziel){
+ if(WE&&WE.raf)cancelAnimationFrame(WE.raf);
+ WE={f:0.6,c:160,t:0,lauf:false,raf:null,last:null};
+ document.getElementById(ziel).innerHTML=`
+ <svg id="wesvg" class="szene" viewBox="0 0 780 240" aria-label="Wellenausbreitung"></svg>
+ <div class="regler"><button class="btn" id="weplay" onclick="weStart()">▶ Welle starten</button><button class="btn zweit" onclick="weReset()">↺ Neu</button>
+  <label><b>Frequenz f</b> <input type="range" min="0.3" max="1.6" step="0.1" value="0.6" oninput="WE.f=+this.value;weZeichne()"></label>
+  <span class="klein">Zeitlupe: Die Welle ist hier stark verlangsamt, die Geschwindigkeit c bleibt immer gleich.</span></div>
+ <div id="weanz" class="anzeige"></div>
+ <h3>Rechner: Wellenlänge und Antennenlänge</h3>
+ <div class="regler"><label>f = <input type="text" id="wrf" inputmode="decimal" value="100" style="width:90px" oninput="weRechner()"></label>
+  <select id="wre" onchange="weRechner()"><option value="1">Hz</option><option value="1e3">kHz</option><option value="1e6" selected>MHz</option><option value="1e9">GHz</option></select></div>
+ <div id="wrerg" class="anzeige"></div>`;
+ weZeichne(); weRechner();
+}
+function laenge(m){if(m>=1000)return de(m/1000,2)+" km"; if(m>=1)return de(m,3)+" m"; if(m>=0.01)return de(m*100,2)+" cm"; return de(m*1000,2)+" mm";}
+function weRechner(){
+ const f=zahl($("#wrf").value)*+$("#wre").value; if(!(f>0)){$("#wrerg").innerHTML="";return;}
+ const l=3e8/f;
+ $("#wrerg").innerHTML=`<div>Wellenlänge<br><b>λ = ${laenge(l)}</b></div><div>λ/2-Dipol (ohne Verkürzung)<br><b>${laenge(l/2)}</b></div><div>λ/4-Stab<br><b>${laenge(l/4)}</b></div><div>Periodendauer<br><b>T = ${1/f>=1e-3?de(1/f*1000,4)+" ms":de(1/f*1e9,4)+" ns"}</b></div>`;
+}
+function weStart(){WE.lauf=!WE.lauf;$("#weplay").textContent=WE.lauf?"⏸ Pause":"▶ Weiter";if(WE.lauf){WE.last=null;WE.raf=requestAnimationFrame(weTick);}else{cancelAnimationFrame(WE.raf);WE.raf=null;}}
+function weReset(){if(WE.raf)cancelAnimationFrame(WE.raf);WE.raf=null;WE.lauf=false;WE.t=0;$("#weplay").textContent="▶ Welle starten";weZeichne();}
+function weTick(ts){if(!WE.lauf)return;if(WE.last!==null)WE.t+=(ts-WE.last)/1000;WE.last=ts;if(WE.t>60)WE.t=0;weZeichne();WE.raf=requestAnimationFrame(weTick);}
+function weZeichne(){
+ const svg=$("#wesvg"); if(!svg)return;
+ const xa=60,xe=760,y0=120,A=55,lam=WE.c/WE.f,front=Math.min(xe,xa+WE.c*WE.t),T=1/WE.f;
+ let g=PFEIL;
+ // Antenne (Stab mit Speisepunkt)
+ g+=`<line x1="30" y1="${y0-60}" x2="30" y2="${y0+60}" stroke="#333" stroke-width="5"/><circle cx="30" cy="${y0}" r="6" fill="#fff" stroke="#333" stroke-width="2"/><text x="30" y="${y0+82}" font-size="11" text-anchor="middle">Antenne</text>`;
+ g+=`<line x1="${xa}" y1="${y0}" x2="${xe+10}" y2="${y0}" stroke="#bbb"/>`;
+ let p="";for(let x=xa;x<=front;x+=2){const ph=WE.f*WE.t-(x-xa)/lam;p+=(x===xa?"M":"L")+x+" "+(y0-A*Math.sin(2*Math.PI*ph)).toFixed(1);}
+ if(front>xa+1) g+=`<path d="${p}" fill="none" stroke="#1565c0" stroke-width="3"/>`;
+ // Wellenberge suchen: ph = 1/4 + k
+ const berge=[];for(let k=-200;k<200;k++){const d=lam*(WE.f*WE.t-0.25-k);const x=xa+d;if(x>=xa&&x<=front)berge.push(x);}
+ berge.sort((a,b)=>a-b);
+ if(berge.length>=2){const x1=berge[0],x2=berge[1];
+  g+=`<line x1="${x1}" y1="${y0-A-4}" x2="${x1}" y2="${y0-A-32}" stroke="#2e7d32" stroke-dasharray="3 3"/><line x1="${x2}" y1="${y0-A-4}" x2="${x2}" y2="${y0-A-32}" stroke="#2e7d32" stroke-dasharray="3 3"/>`;
+  g+=`<line x1="${x1}" y1="${y0-A-26}" x2="${x2}" y2="${y0-A-26}" stroke="#2e7d32" stroke-width="2" marker-start="url(#ek)" marker-end="url(#ek)"/><text x="${(x1+x2)/2}" y="${y0-A-32}" font-size="16" font-weight="bold" fill="#2e7d32" text-anchor="middle">λ</text>`;}
+ if(front<xe&&WE.t>0) g+=`<line x1="${front}" y1="${y0-70}" x2="${front}" y2="${y0+70}" stroke="#C62828" stroke-dasharray="4 3"/><text x="${front}" y="${y0+86}" font-size="11" fill="#C62828" text-anchor="middle">Wellenfront</text>`;
+ // Uhr: Periodendauer
+ const anteil=(WE.t%T)/T;
+ g+=`<circle cx="740" cy="30" r="18" fill="#fff" stroke="#555"/><path d="M740 30 L740 12 A18 18 0 ${anteil>0.5?1:0} 1 ${740+18*Math.sin(anteil*2*Math.PI)} ${30-18*Math.cos(anteil*2*Math.PI)} Z" fill="#c8e6c9"/><text x="715" y="35" font-size="11" text-anchor="end">eine Periode T</text>`;
+ svg.innerHTML=g;
+ $("#weanz").innerHTML=`<div>Frequenz<br><b>f = ${de(WE.f,1)} Hz</b></div><div>Periodendauer<br><b>T = ${de(T,2)} s</b></div><div>Geschwindigkeit<br><b>c = ${WE.c} px/s</b></div><div style="background:var(--gruen-hell)">Wellenlänge<br><b>λ = c / f = ${de(lam,0)} px</b></div>`;
+}
+
+/* =========================================================
+   OSZI-TRAINER (Zufallsschirmbilder)
+   ========================================================= */
+let OT=null;
+const VDIV=[0.05,0.1,0.2,0.5,1,2,5,10], TDIV=[10e-6,20e-6,50e-6,100e-6,200e-6,500e-6,1e-3,2e-3,5e-3,10e-3];
+function osziNeu(stufe){
+ const vd=wahl(VDIV), td=wahl(TDIV);
+ if(stufe==="phase"){
+  const T=wahl([4,6,8]), A=wahl([2.5,3,3.5]), dt=wahl(T===6?[0.5,1,1.5,2]:[0.5,1,1.5,2]), vor=Math.random()<0.5;
+  const vd2=wahl(VDIV.filter(v=>v<=vd*2&&v>=vd/2));
+  const A2=wahl([1.5,2,2.5]);
+  const phi=dt/T*360;
+  return {stufe,vd:[vd,vd2],td,ch:[{form:"sin",A,T},{form:"sin",A:A2,T,dx:vor?-dt:dt}],T,dt,vor,phi,
+   felder:[["T","Periodendauer T",T*td,"zeit"],["f","Frequenz f",1/(T*td),"freq"],["u1","Spitzenwert û₁",A*vd,"V"],["u2","Spitzenwert û₂",A2*vd2,"V"],["phi","Phasenverschiebung φ",phi,"°"]],
+   loes:`T = ${T} Div · ${zeit(td)}/Div = ${zeit(T*td)} · f = 1 / T = ${freq(1/(T*td))}<br>û₁ = ${A} Div · ${spg(vd)}/Div = ${spg(A*vd)} · û₂ = ${A2} Div · ${spg(vd2)}/Div = ${spg(A2*vd2)}<br>Δt = ${dt} Div → φ = Δt / T · 360° = ${dt} Div / ${T} Div · 360° = ${de(phi,1)}° · u₂ ist nach ${vor?'links':'rechts'} verschoben → u₂ eilt u₁ ${vor?'<b>vor</b>':'<b>nach</b>'}`};
+ }
+ const form = stufe==="basis" ? "sin" : wahl(["sin","sin","rechteck","dreieck"]);
+ const A=wahl([1,1.5,2,2.5,3,3.5]), T=wahl(stufe==="basis"?[2,4,5,8,10]:[2,2.5,4,5]), dx=stufe==="basis"?0:wahl([0.5,1,1.5,2]);
+ const k={sin:Math.SQRT2,rechteck:1,dreieck:Math.sqrt(3)}[form], kn={sin:"√2 = 1,414",rechteck:"1",dreieck:"√3 = 1,732"}[form];
+ const fname={sin:"Sinus",rechteck:"Rechteck",dreieck:"Dreieck"}[form];
+ return {stufe,vd,td,ch:[{form,A,T,dx}],form,
+  felder:[["uss","Spitze-Spitze-Wert U<sub>SS</sub>",2*A*vd,"V"],["u","Spitzenwert û",A*vd,"V"],["ueff","Effektivwert U",A*vd/k,"V"],["T","Periodendauer T",T*td,"zeit"],["f","Frequenz f",1/(T*td),"freq"]],
+  loes:`Kurvenform: <b>${fname}</b><br>U<sub>SS</sub> = ${2*A} Div · ${spg(vd)}/Div = ${spg(2*A*vd)} · û = U<sub>SS</sub> / 2 = ${spg(A*vd)}<br>U = û / k = ${spg(A*vd)} / ${kn} = ${spg(A*vd/k)}<br>T = ${T} Div · ${zeit(td)}/Div = ${zeit(T*td)} · f = 1 / T = ${freq(1/(T*td))}`};
+}
+function einheitInfo(typ,wert){
+ if(typ==="zeit") return wert<1e-3?["µs",1e6]:["ms",1e3];
+ if(typ==="freq") return wert>=1000?["kHz",1e-3]:["Hz",1];
+ if(typ==="°") return ["°",1];
+ return ["V",1];
+}
+function osziTrainer(ziel){
+ const stufe=(OT&&OT.stufe)||"basis";
+ OT=osziNeu(stufe); OT.ziel=ziel;
+ const tr=stand.trainer.oszi||{r:0,n:0,serie:0};
+ document.getElementById(ziel).innerHTML=`
+ <div class="regler"><b>Stufe:</b>
+  ${[["basis","Basis: Sinus"],["erw","Erweiterung: Sinus, Rechteck, Dreieck"],["phase","Profi: zwei Kanäle, φ bestimmen"]].map(([s,t])=>`<label><input type="radio" name="stufe" ${stufe===s?'checked':''} onchange="OT.stufe='${s}';osziTrainer('${ziel}')"> ${t}</label>`).join("")}
+ </div>
+ <div class="zwei"><div>${osziSVG(OT)}</div>
+ <div><p><b>Werte das Schirmbild aus.</b> Rechne auf Papier mit Formel und Einheit, trage dann ein.</p>
+  <table class="ozfeld">${OT.felder.map(([id,n,w,typ])=>{const [e]=einheitInfo(typ,w);return `<tr><td>${n}</td><td><input type="text" inputmode="decimal" autocomplete="off" id="o_${id}" style="width:110px"></td><td>${e}</td></tr>`;}).join("")}
+  ${OT.stufe==="phase"?`<tr><td>u₂ eilt u₁ …</td><td colspan="2"><select id="o_vor"><option value="">– wählen –</option><option value="vor">vor</option><option value="nach">nach</option></select></td></tr>`:""}</table>
+  <p><button class="btn" onclick="osziPruefen()">Prüfen</button> <button class="btn zweit" onclick="osziLoesung()">Lösung zeigen</button> <button class="btn zweit" onclick="osziTrainer('${ziel}')">Neues Schirmbild ↻</button></p>
+  <div id="ofb"></div>
+  <p class="klein">Richtig gelöste Schirmbilder: ${tr.r} von ${tr.n} · Serie: ${tr.serie} ${tr.serie>=5?'🏅':''} · Ziel: 5 richtige hintereinander</p>
+ </div></div>`;
+}
+function osziPruefen(){
+ if(OT.geprueft)return;
+ let alle=true, leer=false;
+ OT.felder.forEach(([id,n,w,typ])=>{
+  const el=$("#o_"+id), v=zahl(el.value), [,fak]=einheitInfo(typ,w);
+  if(isNaN(v)){leer=true;return;}
+  const ok=Math.abs(v-w*fak)<=Math.abs(w*fak)*0.02+1e-9;
+  el.className=ok?"ok":"nein"; if(!ok)alle=false;
+ });
+ if(OT.stufe==="phase"){const s=$("#o_vor");if(!s.value)leer=true;else{const ok=(s.value==="vor")===OT.vor;s.className=ok?"ok":"nein";if(!ok)alle=false;}}
+ if(leer){$("#ofb").innerHTML=`<div class="feedback nein">Bitte alle Felder ausfüllen.</div>`;return;}
+ OT.geprueft=true;
+ const tr=stand.trainer.oszi||{r:0,n:0,serie:0}; tr.n++; if(alle){tr.r++;tr.serie++;}else tr.serie=0; stand.trainer.oszi=tr; sichern();
+ $("#ofb").innerHTML=`<div class="feedback ${alle?'ok':'nein'}"><b>${alle?'Alles richtig!':'Noch nicht alles richtig.'}</b> ${alle?'':'Rot markierte Werte prüfen (Toleranz 2 %).'}<br>${OT.loes}</div>`;
+}
+function osziLoesung(){ $("#ofb").innerHTML=`<div class="feedback ok"><b>Lösungsweg:</b><br>${OT.loes}</div>`; if(!OT.geprueft){OT.geprueft=true;const tr=stand.trainer.oszi||{r:0,n:0,serie:0};tr.n++;tr.serie=0;stand.trainer.oszi=tr;sichern();}}
+function seiteOszi(){
+ $("#app").innerHTML=`<div class="karte"><h2>📺 Oszi-Trainer</h2>
+ <p>Jedes Schirmbild ist neu. Beginne mit <b>Basis</b>. Wenn du 5 Bilder hintereinander richtig hast, wechsle zur nächsten Stufe.</p>
+ <div id="oszibox"></div><p><button class="btn zweit" onclick="zeige('s3','info')">Erklärung: Oszilloskop ablesen</button></p></div>`;
+ osziTrainer("oszibox");
+}
+
+/* =========================================================
+   RECHENTRAINER (Zufallswerte)
+   ========================================================= */
+const TRAINER = {
+ kenn:{titel:"Kenngrößen",neu(){
+  const typ=wahl(["fT","Tf","eff","spitze","uss"]);
+  if(typ==="fT"){const T=wahl([0.5,0.8,1.25,2,2.5,4,5,8,12.5,16,25]);const f=1000/T;
+   return {text:`Eine Wechselspannung hat die Periodendauer T = ${de(T,2)} ms. Berechne die Frequenz f in Hz.`,l:f,einheit:"Hz",loes:`f = 1 / T = 1 / ${de(T/1000,5)} s = ${de(f,2)} Hz`};}
+  if(typ==="Tf"){const f=wahl([40,60,125,200,400,500,800,1250,2000,4000]);const T=1000/f;
+   return {text:`Ein Signal hat die Frequenz f = ${de(f,0)} Hz. Berechne die Periodendauer T in ms.`,l:T,einheit:"ms",loes:`T = 1 / f = 1 / ${de(f,0)} Hz = ${de(T/1000,6)} s = ${de(T,3)} ms`};}
+  const form=wahl(["Sinus","Sinus","Rechteck","Dreieck"]),k={Sinus:Math.SQRT2,Rechteck:1,Dreieck:Math.sqrt(3)}[form],kt={Sinus:"1,414",Rechteck:"1",Dreieck:"1,732"}[form];
+  if(typ==="eff"){const u=zufall(3,60,0.5);return {text:`${form}spannung mit û = ${de(u,1)} V. Berechne den Effektivwert U.`,l:u/k,einheit:"V",loes:`U = û / k = ${de(u,1)} V / ${kt} = ${de(u/k,2)} V`};}
+  if(typ==="spitze"){const U=zufall(2,48,0.5);return {text:`Ein True-RMS-Multimeter zeigt an einer ${form}spannung U = ${de(U,1)} V. Berechne den Spitzenwert û.`,l:U*k,einheit:"V",loes:`û = U · k = ${de(U,1)} V · ${kt} = ${de(U*k,2)} V`};}
+  const uss=zufall(4,80,2);return {text:`Sinusspannung mit U<sub>SS</sub> = ${de(uss,0)} V. Berechne den Effektivwert U.`,l:uss/2/Math.SQRT2,einheit:"V",loes:`û = ${de(uss,0)} V / 2 = ${de(uss/2,1)} V · U = ${de(uss/2,1)} V / 1,414 = ${de(uss/2/Math.SQRT2,2)} V`};
+ }},
+ augen:{titel:"Augenblickswerte",neu(){
+  const typ=wahl(["alpha","zeit","zeit","winkel"]);
+  if(typ==="alpha"){const u=zufall(5,40,1),a=wahl([15,30,45,60,75,120,135,150,200,225,240,300,330]);
+   return {text:`û = ${u} V. Berechne den Augenblickswert u bei α = ${a}°.`,l:u*Math.sin(a*RAD),einheit:"V",
+    hilfen:[`Formel: u = û · sin α`,`sin ${a}° = ${de(Math.sin(a*RAD),4)} ${a>180?'(negativ, weil α > 180°)':''}`],
+    loes:`u = ${u} V · sin ${a}° = ${u} V · ${de(Math.sin(a*RAD),4)} = ${de(u*Math.sin(a*RAD),2)} V`};}
+  const f=wahl([50,100,200,250,400,500,1000]),T=1000/f;
+  if(typ==="winkel"){const p=wahl([0.1,0.125,0.2,0.25,0.3,0.375,0.4,0.5,0.6,0.625,0.75,0.8,0.9]);const t=p*T;
+   return {text:`f = ${f} Hz. Welchen Winkel α in Grad hat der Zeiger nach t = ${de(t,4)} ms?`,l:p*360,einheit:"°",
+    hilfen:[`T = 1 / f = 1 / ${f} Hz = ${de(T,3)} ms`,`Anteil der Periode: t / T = ${de(t,4)} ms / ${de(T,3)} ms = ${de(p,3)}`],
+    loes:`T = ${de(T,3)} ms · α = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(p,3)} · 360° = ${de(p*360,1)}°`};}
+  const t=zufall(0.05,0.95,0.05)*T,u=zufall(5,50,1),a=t/T*360;
+  return {text:`û = ${u} V, f = ${f} Hz. Berechne den Augenblickswert u nach t = ${de(t,4)} ms.`,l:u*Math.sin(a*RAD),einheit:"V",
+   hilfen:[`Schritt 1: T = 1 / f = 1 / ${f} Hz = ${de(T,3)} ms`,`Schritt 2: α = t / T · 360° = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(a,1)}°`,`Schritt 3: u = û · sin α = ${u} V · sin ${de(a,1)}° – Taschenrechner auf DEG`],
+   loes:`T = 1 / ${f} Hz = ${de(T,3)} ms · α = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(a,1)}°<br>u = ${u} V · sin ${de(a,1)}° = ${de(u*Math.sin(a*RAD),2)} V`};
+ }},
+ bogen:{titel:"Grad- und Bogenmaß",neu(){
+  if(Math.random()<0.55){const a=wahl([10,20,36,40,72,80,100,110,150,200,240,250,300,315,330]);
+   return {text:`Rechne α = ${a}° ins Bogenmaß um.`,l:a*Math.PI/180,einheit:"rad",hilfen:[`Formel: α<sub>rad</sub> = α° · π / 180°`,`${a}° / 180° = ${de(a/180,4)} → mal π`],loes:`α = ${a}° · π / 180° = ${de(a*Math.PI/180,4)} rad`};}
+  const r=wahl([0.2,0.4,0.6,0.8,1.2,1.5,2,2.5,3,4,5,6]);
+  return {text:`Rechne α = ${de(r,2)} rad ins Gradmaß um.`,l:r*180/Math.PI,einheit:"°",hilfen:[`Formel: α° = α<sub>rad</sub> · 180° / π`,`180° / π = 57,296° → ${de(r,2)} · 57,296°`],loes:`α = ${de(r,2)} · 180° / π = ${de(r*180/Math.PI,2)}°`};
+ }},
+ omega:{titel:"Kreisfrequenz",neu(){
+  const typ=wahl(["fw","wf","ut"]);
+  if(typ==="fw"){const f=wahl([16.7,25,50,60,100,400,1000,2000]);return {text:`Berechne die Kreisfrequenz ω für f = ${de(f,1)} Hz.`,l:2*Math.PI*f,einheit:"1/s",hilfen:[`Formel: ω = 2 · π · f`],loes:`ω = 2 · π · ${de(f,1)} Hz = ${de(2*Math.PI*f,2)} 1/s`};}
+  if(typ==="wf"){const f=wahl([10,40,50,60,100,250,500,1000]),w=Math.round(2*Math.PI*f*100)/100;return {text:`Ein Signal hat ω = ${de(w,2)} 1/s. Berechne die Frequenz f.`,l:w/(2*Math.PI),einheit:"Hz",hilfen:[`Formel umstellen: f = ω / (2 · π)`,`2 · π = 6,2832`],loes:`f = ${de(w,2)} 1/s / 6,2832 = ${de(w/(2*Math.PI),2)} Hz`};}
+  const f=wahl([50,100,200,500]),u=zufall(5,30,1),t=zufall(0.05,0.9,0.05)*1000/f,wt=2*Math.PI*f*t/1000;
+  return {text:`û = ${u} V, f = ${f} Hz. Berechne u nach t = ${de(t,4)} ms mit u = û · sin(ω · t).`,l:u*Math.sin(wt),einheit:"V",
+   hilfen:[`ω = 2 · π · ${f} Hz = ${de(2*Math.PI*f,2)} 1/s`,`ω · t = ${de(2*Math.PI*f,2)} 1/s · ${de(t/1000,6)} s = ${de(wt,4)} rad`,`Taschenrechner auf RAD: sin(${de(wt,4)}) = ${de(Math.sin(wt),4)}`],
+   loes:`ω = ${de(2*Math.PI*f,2)} 1/s · ω · t = ${de(wt,4)} rad · u = ${u} V · sin(${de(wt,4)} rad) = ${de(u*Math.sin(wt),2)} V`};
+ }},
+ welle:{titel:"Wellenlänge",neu(){
+  const bsp=wahl([["Hz",50,"km",1e-3,"Stromnetz"],["kHz",153,"m",1,"Langwellensender"],["MHz",88.5,"m",1,"UKW-Sender"],["MHz",106,"m",1,"UKW-Sender"],["MHz",474,"cm",100,"DVB-T2-Sender"],["MHz",698,"cm",100,"DVB-T2-Sender"],["MHz",868,"cm",100,"Funk-Rauchmelder"],["GHz",2.4,"cm",100,"WLAN-Router"],["GHz",5.5,"cm",100,"WLAN-Router"],["GHz",10.7,"cm",100,"Satellit"],["GHz",12.5,"cm",100,"Satellit"]]);
+  const fak={Hz:1,kHz:1e3,MHz:1e6,GHz:1e9}[bsp[0]],f=bsp[1]*fak,lam=3e8/f;
+  if(Math.random()<0.65) return {text:`Ein ${bsp[4]} arbeitet mit f = ${de(bsp[1],2)} ${bsp[0]}. Berechne die Wellenlänge λ in ${bsp[2]}.`,l:lam*bsp[3],einheit:bsp[2],
+    hilfen:[`Formel: λ = c / f mit c = 3 · 10<sup>8</sup> m/s`,`f in Hz: ${de(bsp[1],2)} ${bsp[0]} = ${f.toExponential(3).replace('.',',').replace('e+',' · 10^')} Hz`,`λ = ${de(lam,4)} m → in ${bsp[2]} umrechnen`],
+    loes:`λ = 3 · 10<sup>8</sup> m/s / ${f.toExponential(3).replace('.',',').replace('e+',' · 10^')} Hz = ${de(lam,4)} m = ${de(lam*bsp[3],2)} ${bsp[2]}`};
+  const f2=wahl([100e6,150e6,200e6,300e6,400e6,600e6,750e6]),l2=3e8/f2;
+  return {text:`Wie lang ist ein λ/2-Dipol für f = ${de(f2/1e6,0)} MHz in cm (ohne Verkürzungsfaktor)?`,l:l2/2*100,einheit:"cm",
+   hilfen:[`Zuerst λ = c / f = 3 · 10<sup>8</sup> m/s / ${de(f2/1e6,0)} · 10<sup>6</sup> Hz`,`λ = ${de(l2,3)} m → davon die Hälfte`],
+   loes:`λ = 3 · 10<sup>8</sup> / ${de(f2/1e6,0)} · 10<sup>6</sup> = ${de(l2,3)} m · λ/2 = ${de(l2/2,3)} m = ${de(l2/2*100,1)} cm`};
+ }}
+};
+let TR=null;
+function rechenTrainer(id,ziel){
+ TR=Object.assign({id,ziel,geprueft:false},TRAINER[id].neu());
+ const st=stand.trainer[id]||{r:0,n:0,serie:0};
+ document.getElementById(ziel).innerHTML=`<h3>🧮 Rechentrainer: ${TRAINER[id].titel}</h3>
+  <p class="klein">Immer neue Zahlen. Rechne auf Papier: Formel – Einsetzen – Ergebnis mit Einheit. Toleranz 1 %.</p>
+  <div class="frage">${TR.text}</div>
+  <input type="text" inputmode="decimal" autocomplete="off" id="treing" placeholder="Ergebnis"> ${TR.einheit}
+  <div id="thilfe"></div>
+  <p><button class="btn" onclick="trainerPruefen()">Prüfen</button> ${TR.hilfen?`<button class="btn zweit" id="hbtn" onclick="trainerHilfe()">💡 Hilfe 1 von ${TR.hilfen.length}</button>`:''} <button class="btn zweit" onclick="rechenTrainer('${id}','${ziel}')">Neue Aufgabe ↻</button></p>
+  <div id="tfb"></div>
+  <p class="klein">Richtig: ${st.r} von ${st.n} · Serie: ${st.serie} ${st.serie>=5?'🏅':''}</p>`;
+}
+function trainerHilfe(){
+ TR.h=(TR.h||0)+1; $("#thilfe").innerHTML=TR.hilfen.slice(0,TR.h).map((x,i)=>`<div class="hinweis" style="margin:6px 0">💡 ${x}</div>`).join("");
+ const b=$("#hbtn"); if(TR.h>=TR.hilfen.length)b.style.display="none"; else b.textContent=`💡 Hilfe ${TR.h+1} von ${TR.hilfen.length}`;
+}
+function trainerPruefen(){
+ if(TR.geprueft)return; const v=zahl($("#treing").value); if(isNaN(v))return;
+ const ok=Math.abs(v-TR.l)<=Math.abs(TR.l)*0.01+0.005; TR.geprueft=true;
+ const st=stand.trainer[TR.id]||{r:0,n:0,serie:0}; st.n++; if(ok){st.r++;st.serie++;}else st.serie=0; stand.trainer[TR.id]=st; sichern();
+ $("#treing").className=ok?"ok":"nein";
+ $("#tfb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> ${TR.loes}</div>`;
+}
+
+/* =========================================================
+   KARTEIKARTEN (3 Fächer)
+   ========================================================= */
+const STAPEL = {};
+const fachVon = (id,i) => stand.fach[id+"-"+i]||1;
+function neueRunde(id){
+ const st = STAPEL[id] || (STAPEL[id] = {runde:0, queue:[]});
+ st.runde++;
+ const alle = KARTEN[id].map((_,i)=>i);
+ const f1 = mischen(alle.filter(i=>fachVon(id,i)===1));
+ let f2 = mischen(alle.filter(i=>fachVon(id,i)===2));
+ if(f1.length && st.runde%2===1) f2 = [];
+ st.queue = f1.concat(f2);
+}
+function karteikarten(id){
+ const zaehl = f=>KARTEN[id].filter((_,i)=>fachVon(id,i)===f).length;
+ const kopf = `<div class="fach"><span>Fach 1 (neu): ${zaehl(1)}</span><span>Fach 2 (fast): ${zaehl(2)}</span><span style="background:var(--gruen-hell)">Fach 3 (sicher): ${zaehl(3)}</span></div>`;
+ if(zaehl(3)===KARTEN[id].length){
+  $("#inhalt").innerHTML = kopf+`<div class="feedback ok">Alle Karten sind in Fach 3. Stark! Mach jetzt das Quiz.</div>
+  <p><button class="btn" onclick="stationTab('${id}','quiz')">Zum Quiz →</button> <button class="btn zweit" onclick="kartenReset('${id}')">↺ Karteikasten zurücksetzen</button></p>`; return;
+ }
+ const st = STAPEL[id];
+ if(!st || !st.queue.length) neueRunde(id);
+ const q = STAPEL[id].queue, i = q[0], k = KARTEN[id][i];
+ $("#inhalt").innerHTML = kopf+`
+  <p class="klein">Runde ${STAPEL[id].runde} · noch ${q.length} ${q.length===1?'Karte':'Karten'} in dieser Runde · Klicke auf die Karte zum Umdrehen. Antworte erst im Kopf oder laut.</p>
+  <div class="flip" id="flip" onclick="this.classList.toggle('um')"><div class="innen">
+   <div class="seite">${k[0]}</div><div class="seite rueck">${k[1]}</div></div></div>
+  <button class="btn gruen" onclick="kartenWertung('${id}',true)">✓ Gewusst</button>
+  <button class="btn zweit" onclick="kartenWertung('${id}',false)">✗ Nochmal</button>`;
+}
+function kartenWertung(id,ok){
+ const q = STAPEL[id].queue, i = q.shift(), key = id+"-"+i, f = fachVon(id,i);
+ if(ok){ stand.fach[key] = Math.min(3,f+1); } else { stand.fach[key] = 1; q.splice(Math.min(3,q.length),0,i); }
+ sichern(); karteikarten(id);
+}
+function kartenReset(id){KARTEN[id].forEach((_,i)=>delete stand.fach[id+"-"+i]);delete STAPEL[id];sichern();karteikarten(id);}
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+let Q=null;
+function quizStart(name,fragen,ziel,speicherId){
+ Q={name,fragen:mischen(fragen),nr:0,punkte:0,ziel,speicherId,beantwortet:false,log:[]};
+ quizFrage();
+}
+function quizFrage(){
+ const f=Q.fragen[Q.nr]; Q.beantwortet=false;
+ let html=`<div class="fortschritt">Frage ${Q.nr+1} von ${Q.fragen.length} · ${f.k}</div><div class="frage">${f.f}</div>${f.bild?`<div style="margin:8px 0">${f.bild()}</div>`:""}`;
+ if(f.typ==="mc"){
+  html+=`<div class="optionen">${f.o.map((o,i)=>`<label id="opt${i}"><input type="radio" name="mc" value="${i}"> ${o}</label>`).join("")}</div>`;
+ } else if(f.typ==="zahl"){
+  html+=`<input type="text" inputmode="decimal" autocomplete="off" id="eing" placeholder="Ergebnis"> ${f.einheit}`;
+ } else {
+  const rechts=mischen(f.p.map(x=>x[1]));
+  html+=`<div class="zuord">${f.p.map((x,i)=>`<div><b>${x[0]}</b></div><select id="z${i}"><option value="">– wählen –</option>${rechts.map(r=>`<option>${r}</option>`).join("")}</select>`).join("")}</div>`;
+ }
+ html+=`<p><button class="btn" id="pruef" onclick="quizPruefen()">Prüfen</button></p><div id="fb"></div>`;
+ document.getElementById(Q.ziel).innerHTML=html;
+}
+function quizPruefen(){
+ if(Q.beantwortet)return;
+ const f=Q.fragen[Q.nr]; let ok=false;
+ if(f.typ==="mc"){
+  const w=document.querySelector('input[name=mc]:checked'); if(!w)return;
+  ok=+w.value===f.r;
+  document.getElementById("opt"+f.r).classList.add("richtig");
+  if(!ok)document.getElementById("opt"+w.value).classList.add("falsch");
+ } else if(f.typ==="zahl"){
+  const v=zahl($("#eing").value); if(isNaN(v))return;
+  ok = f.tol===0 ? Math.abs(v-f.l)<1e-9 : Math.abs(v-f.l)<=Math.abs(f.l)*f.tol/100+1e-9;
+  $("#eing").className=ok?"ok":"nein";
+ } else {
+  if(f.p.some((x,i)=>!$("#z"+i).value))return;
+  ok=f.p.every((x,i)=>$("#z"+i).value===x[1]);
+ }
+ Q.beantwortet=true; if(ok)Q.punkte++;
+ Q.log.push({f:f.f,ok,k:f.k});
+ const letzte=Q.nr===Q.fragen.length-1;
+ $("#fb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> ${f.e}</div>
+  <p><button class="btn" onclick="${letzte?'quizEnde()':'Q.nr++;quizFrage()'}">${letzte?'Auswertung':'Nächste Frage →'}</button></p>`;
+ $("#pruef").disabled=true;
+}
+function quizEnde(){
+ const pz=Math.round(Q.punkte/Q.fragen.length*100);
+ if(Q.speicherId){stand.quiz[Q.speicherId]=Math.max(pz,stand.quiz[Q.speicherId]||0);sichern();} nav("ws");
+ const falsch=Q.log.filter(x=>!x.ok);
+ document.getElementById(Q.ziel).innerHTML=`
+  <div class="ergebnis">${pz} % – ${pz>=80?'bestanden ✓':'noch nicht bestanden'}</div>
+  <p>${Q.punkte} von ${Q.fragen.length} Fragen richtig.</p>
+  ${koordTabelle()}
+  ${falsch.length?`<div class="merke"><b>Das wiederholst du noch einmal:</b><ul>${falsch.map(x=>`<li>${x.f}</li>`).join("")}</ul></div>`:''}
+  ${(()=>{const n=naechste(Q.speicherId);
+    if(pz>=80&&n) return `<div class="feedback ok">🔓 <b>Freigeschaltet:</b> ${n.titel}</div><p><button class="btn gruen" onclick="zeige('${n.id}')">Weiter zu: ${n.titel} →</button></p>`;
+    if(pz>=80&&Q.speicherId==="test") return `<div class="feedback ok">🎉 <b>Thema Wechselspannung abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft.</div>`;
+    if(pz<80&&n) return `<div class="hinweis">Für die nächste Station brauchst du mindestens 80 %. Wiederhole die Karteikarten zu den falschen Fragen und versuch es noch einmal.</div>`;
+    return "";})()}
+  <button class="btn ${pz>=80?'zweit':''}" onclick="quizStart(Q.name,Q.fragen,Q.ziel,Q.speicherId)">Quiz wiederholen</button>
+  <button class="btn zweit" onclick="zeige('ws')">Zum Lernpfad</button>`;
+}
+function koordTabelle(){
+ const g={}; Q.log.forEach(x=>{g[x.k]=g[x.k]||[0,0];g[x.k][1]++;if(x.ok)g[x.k][0]++;});
+ return `<table style="max-width:640px;margin:8px 0 12px"><tr><th>Ziel</th><th>Bereich</th><th>richtig</th><th>Stand</th></tr>${Object.keys(g).sort().map(k=>{const [a,n]=g[k],p=a/n;
+  return `<tr><td>${k}</td><td>${KOORD[k]||''}</td><td>${a} / ${n}</td><td>${p>=0.8?'● sicher':(p>=0.5?'◐ teilweise':'○ noch nicht')}</td></tr>`;}).join("")}</table>`;
+}
+
+/* ---------- Abschlusstest ---------- */
+function seiteTest(){
+ const pool=[].concat(...Object.values(QUIZ));
+ const auswahl=[];
+ const anz={s1:1,s2:1,s3:2,s4:2,s5:2,s6:1,s7:1,s8:1};
+ Object.keys(anz).forEach(s=>auswahl.push(...mischen(QUIZ[s]).slice(0,anz[s])));
+ const rest=mischen(pool.filter(f=>!auswahl.includes(f))).slice(0,12-auswahl.length);
+ $("#app").innerHTML=`<div class="karte"><button class="btn zweit klein" onclick="zeige('ws')">← Lernpfad Wechselspannung</button>
+  <h2 style="margin-top:12px">🏁 Abschlusstest Wechselspannung</h2>
+  <p class="klein">12 Fragen aus allen Stationen, jedes Mal neu zusammengestellt. Bestanden ab 80 %. Hilfsmittel: Taschenrechner, Tabellenbuch.</p>
+  <div id="inhalt"></div></div>`;
+ quizStart("test",auswahl.concat(rest),"inhalt","test");
+}
+
+/* ---------- So lernst du ---------- */
+function seiteInfo(){
+ $("#app").innerHTML=`<div class="karte"><h2>So lernst du mit Lernfit SG</h2>
+  <ol>
+   <li><b>Lernpfad:</b> Die Stationen werden nacheinander frei. Bestehe das Quiz einer Station mit mindestens 80 %, dann öffnet sich die nächste. Oszi-Trainer und Zeiger-Labor kommen mit Station 3 und 4 dazu.</li>
+   <li><b>Erklärung:</b> Lies die Station mit dem Musterbeispiel. Rechne das Beispiel selbst nach.</li>
+   <li><b>Karteikarten:</b> Frage lesen, Antwort laut sagen, Karte umdrehen. „Gewusst“ schiebt die Karte ein Fach weiter, „Nochmal“ legt sie zurück in Fach 1.</li>
+   <li><b>Quiz:</b> Auswahl-, Rechen- und Zuordnungsaufgaben in zufälliger Reihenfolge. Am Ende siehst du, ob du beim Nennen (IA1), Erklären (IA2), Berechnen (IA3) oder Auswerten (IB2) noch Lücken hast.</li>
+   <li><b>Oszi-Trainer und Rechentrainer:</b> Immer neue Aufgaben – drei Stufen von Basis bis Profi.</li>
+   <li><b>Zeiger-Labor:</b> Beobachte und probiere aus, wie die Sinuskurve entsteht.</li>
+   <li><b>Punktmatrix:</b> Schätze dich auf der Themenseite selbst ein und vergleiche mit deinen Quizergebnissen.</li>
+  </ol>
+  <div class="hinweis">Dein Fortschritt wird nur auf diesem Gerät im Browser gespeichert. Es werden keine Namen oder persönlichen Daten erfasst.</div>
+  <p><button class="btn zweit" onclick="if(confirm('Wirklich alles zurücksetzen?')){stand={quiz:{},fach:{},matrix:{},trainer:{},lehrer:stand.lehrer};sichern();zeige('start')}">Fortschritt zurücksetzen</button></p>
+ </div>`;
+}
+
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;
+ if(e.target.id==="eing")quizPruefen();
+ else if(e.target.id==="treing")trainerPruefen();
+ else if(e.target.id&&e.target.id.startsWith("o_"))osziPruefen();});
+zeige("start");
+</script>
+</body>
+</html>
