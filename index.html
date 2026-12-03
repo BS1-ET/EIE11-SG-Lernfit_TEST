@@ -555,14 +555,14 @@ const QUIZ = {
    ========================================================= */
 const SEITEN = [["start","🗺️ Schuljahr"],["ws","〰️ Wechselspannung"],["oszi","📺 Oszi-Trainer"],["zeiger","🔄 Zeiger-Labor"],["info","ℹ️ So lernst du"]];
 function nav(aktiv){
- const sperre={oszi:"s3",zeiger:"s4"};
+ const sperre={};
  $("#nav").innerHTML = SEITEN.map(([id,t])=>{const zu=sperre[id]&&!frei(sperre[id]);
   return `<button class="${id===aktiv?'aktiv':''}" ${zu?`disabled title="Wird mit Station ${STATIONEN.findIndex(s=>s.id===sperre[id])+1} freigeschaltet" style="opacity:.5;cursor:default"`:''} onclick="zeige('${id}')">${zu?'🔒 ':''}${t}</button>`;}).join("")
   + (stand.lehrer?`<span style="margin-left:auto;align-self:center;font-size:12px;background:var(--gelb-hell);border:1px solid var(--gelb);border-radius:12px;padding:4px 10px">👩‍🏫 Lehrermodus: alles frei · <a href="?lehrer=0">beenden</a></span>`:"");
 }
 function zeige(id,arg){
  stopZeiger();
- if((STATIONEN.some(s=>s.id===id)&&!frei(id))||(id==="oszi"&&!frei("s3"))||(id==="zeiger"&&!frei("s4"))){ id="ws"; }
+ if(STATIONEN.some(s=>s.id===id)&&!frei(id)){ id="ws"; }
  const navId = STATIONEN.some(s=>s.id===id)?"ws":id;
  nav(navId); window.scrollTo(0,0);
  if(id==="start") seiteStart();
@@ -1244,7 +1244,7 @@ function seiteTest(){
 function seiteInfo(){
  $("#app").innerHTML=`<div class="karte"><h2>So lernst du mit Lernfit SG</h2>
   <ol>
-   <li><b>Lernpfad:</b> Die Stationen werden nacheinander frei. Bestehe das Quiz einer Station mit mindestens 80 %, dann öffnet sich die nächste. Oszi-Trainer und Zeiger-Labor kommen mit Station 3 und 4 dazu.</li>
+   <li><b>Lernpfad:</b> Die Stationen werden nacheinander frei. Bestehe das Quiz einer Station mit mindestens 80 %, dann öffnet sich die nächste. Oszi-Trainer und Zeiger-Labor kannst du jederzeit oben in der Leiste öffnen.</li>
    <li><b>Erklärung:</b> Lies die Station mit dem Musterbeispiel. Rechne das Beispiel selbst nach.</li>
    <li><b>Karteikarten:</b> Frage lesen, Antwort laut sagen, Karte umdrehen. „Gewusst“ schiebt die Karte ein Fach weiter, „Nochmal“ legt sie zurück in Fach 1.</li>
    <li><b>Quiz:</b> Auswahl-, Rechen- und Zuordnungsaufgaben in zufälliger Reihenfolge. Am Ende siehst du, ob du beim Nennen (IA1), Erklären (IA2), Berechnen (IA3) oder Auswerten (IB2) noch Lücken hast.</li>
