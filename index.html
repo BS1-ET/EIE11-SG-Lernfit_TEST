@@ -114,7 +114,7 @@ svg text{font-family:Arial,sans-serif}
 /* ---------- Schuljahr: alle Themen SG 11 ---------- */
 const THEMEN = [
  {id:"ws", nr:1, icon:"〰️", titel:"Wechselspannung", text:"Spannungsarten, Kenngrößen, Oszilloskop ablesen, Zeiger- und Liniendiagramm, Augenblickswert", aktiv:true},
- {id:"hl", nr:2, icon:"🔬", titel:"Halbleiter und Diode", text:"Dotierung, PN-Übergang, Kennlinie, Durchlass- und Sperrrichtung, LED"},
+ {id:"hl", nr:2, icon:"🔬", titel:"Halbleiter und Diode", text:"Durchlass- und Sperrrichtung, Kennlinie, Schleusenspannung, LED, Diode prüfen", aktiv:true},
  {id:"nt", nr:3, icon:"🔋", titel:"Netzteil", text:"Transformator, Gleichrichterschaltungen, Glättung mit Kondensator, Restwelligkeit"},
  {id:"oszlab", nr:4, icon:"📺", titel:"Oszilloskop im Labor", text:"Bedienung, Tastkopf, Trigger, Messungen am Netzteil"},
  {id:"stab", nr:5, icon:"🎚️", titel:"Spannungsstabilisierung", text:"Z-Diode, Vorwiderstand, Festspannungsregler 78xx/79xx"},
@@ -126,7 +126,8 @@ const THEMEN = [
 ];
 
 /* ---------- Thema Wechselspannung: Stationen ---------- */
-const STATIONEN = [
+const THEMA_ST = {
+ ws:[
  {id:"s1", icon:"⚡", titel:"Strom- und Spannungsarten", text:"Gleich-, Wechsel-, Misch- und Drehspannung unterscheiden"},
  {id:"s2", icon:"📏", titel:"Kenngrößen der Wechselspannung", text:"T, f, û, U<sub>SS</sub>, Effektivwert, Crestfaktor", trainer:"kenn"},
  {id:"s3", icon:"📺", titel:"Oszilloskop ablesen", text:"Mit V/Div und s/Div Spannung und Zeit bestimmen", oszi:true},
@@ -135,19 +136,42 @@ const STATIONEN = [
  {id:"s6", icon:"📐", titel:"Gradmaß und Bogenmaß", text:"Winkel in ° und in rad, warum 360° = 2π", trainer:"bogen", init:"bogenExplorer"},
  {id:"s7", icon:"🌀", titel:"Kreisfrequenz", text:"ω = 2π · f – wie schnell sich der Zeiger dreht", trainer:"omega", init:"omegaExplorer"},
  {id:"s8", icon:"📡", titel:"Wellenlänge", text:"λ = c / f – vom Netz bis zur Sat-Antenne", trainer:"welle", init:"wellenExplorer"},
- {id:"test", icon:"🏁", titel:"Abschlusstest Wechselspannung", text:"12 gemischte Fragen – bestanden ab 80 %"}
-];
+ {id:"test", icon:"🏁", titel:"Abschlusstest Wechselspannung", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
+ ],
+ hl:[
+ {id:"h1", icon:"🧱", titel:"Halbleiter und PN-Übergang", text:"Ganz kurz: Silizium, Dotierung, Anode und Kathode"},
+ {id:"h2", icon:"↔️", titel:"Durchlass- und Sperrrichtung", text:"Wann leitet die Diode, wann sperrt sie?", init:"richtungExplorer"},
+ {id:"h3", icon:"📈", titel:"Kennlinie und Schleusenspannung", text:"Si 0,7 V · Ge 0,3 V · LED – Kennlinie selbst aufnehmen", init:"kennlinienLabor"},
+ {id:"h4", icon:"🧮", titel:"Diode im Stromkreis berechnen", text:"Strom, Spannungen und LED-Vorwiderstand", trainer:"diode"},
+ {id:"h5", icon:"🔎", titel:"Diode prüfen", text:"Diodentest mit dem Multimeter: in Ordnung, Kurzschluss oder Unterbrechung?", pruef:true},
+ {id:"htest", icon:"🏁", titel:"Abschlusstest Halbleiter und Diode", text:"10 gemischte Fragen – bestanden ab 80 %", test:true}
+ ]
+};
+const STATIONEN=[].concat(...Object.entries(THEMA_ST).map(([t,a])=>a.map(x=>Object.assign(x,{thema:t}))));
+const TEST_ANZ={ws:{n:12,anz:{s1:1,s2:1,s3:2,s4:2,s5:2,s6:1,s7:1,s8:1}},hl:{n:10,anz:{h1:1,h2:2,h3:3,h4:2,h5:2}}};
+const LEIT={
+ ws:`Du bist Auszubildende/r bei der <i>Elektronik Fichtelgebirge GmbH</i> (fiktiv). Im Servicelabor kommen täglich Geräte an: Netzteile, Signalgeneratoren, Verstärker. Bevor du sie prüfen kannst, musst du Wechselspannungen beschreiben, am Oszilloskop ablesen und im Zeigerdiagramm darstellen können. Dein Meister Herr Wagner gibt dich für Messungen erst frei, wenn du den Abschlusstest bestanden hast.`,
+ hl:`Im Servicelabor der <i>Elektronik Fichtelgebirge GmbH</i> (fiktiv) liegt ein Akku-Ladegerät mit Reklamation: Die Kontroll-LED bleibt dunkel, der Akku wird nicht geladen. Der Kunde gibt zu, dass er den Akku einmal verkehrt herum eingelegt hat. Herr Wagner vermutet einen Defekt an der Verpolschutzdiode oder an der LED. Bevor du die Bauteile prüfst und tauschst, musst du verstehen, wie sich eine Diode verhält.`
+};
 
 /* ---------- Lernziele (Handlungskompetenzmatrix) ---------- */
-const ZIELE = [
+const ZIELE_T = {ws:[
  ["IA1","nennen die Spannungsarten und die Kenngrößen einer Wechselspannung mit Formelzeichen und Einheit."],
  ["IA2","erklären, wie aus dem drehenden Zeiger das Liniendiagramm entsteht und was Vor- und Nacheilen bedeutet."],
  ["IA3","berechnen Frequenz, Periodendauer, Effektivwert, Augenblickswerte, Phasenverschiebungswinkel, Bogenmaß, Kreisfrequenz und Wellenlänge."],
  ["IB2","werten Oszilloskopbilder mit V/Div und s/Div sicher aus."],
  ["IC2","beachten beim Messen mit dem Oszilloskop die Sicherheitsregeln (Netzspannung, Tastkopfmasse)."],
  ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
-];
-const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (Oszilloskop auswerten)",IC2:"Sicher und verantwortungsvoll handeln"};
+],
+hl:[
+ ["IA1","nennen Anode und Kathode, das Schaltzeichen und die Schleusenspannungen von Si-, Ge-Dioden und LEDs."],
+ ["IA2","erklären Durchlass- und Sperrrichtung und den Verlauf der Diodenkennlinie."],
+ ["IA3","berechnen Strom und Spannungen in Stromkreisen mit Dioden sowie den Vorwiderstand einer LED."],
+ ["IB2","prüfen Dioden mit dem Multimeter (Diodentest) und beurteilen ihren Zustand."],
+ ["IC2","achten auf Polung und Grenzwerte (Vorwiderstand, maximaler Strom) und schalten vor dem Prüfen spannungsfrei."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+]};
+const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (messen, auswerten, prüfen)",IC2:"Sicher und verantwortungsvoll handeln"};
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = s => document.querySelector(s);
@@ -177,7 +201,9 @@ function frei(id){
  if(i<=0) return true;
  return (stand.quiz[STATIONEN[i-1].id]||0)>=80;
 }
-function naechste(id){const i=STATIONEN.findIndex(s=>s.id===id);return STATIONEN[i+1];}
+function naechste(id){const st=STATIONEN.find(s=>s.id===id);if(!st)return null;const a=THEMA_ST[st.thema];return a[a.indexOf(st)+1];}
+function themaVon(id){const st=STATIONEN.find(s=>s.id===id);return st?st.thema:"ws";}
+const mk=(t,k)=>t==="ws"?k:t+"_"+k;
 
 /* =========================================================
    GRAFIKEN
@@ -554,7 +580,7 @@ const QUIZ = {
 /* =========================================================
    NAVIGATION
    ========================================================= */
-const SEITEN = [["start","🗺️ Schuljahr"],["ws","〰️ Wechselspannung"],["oszi","📺 Oszi-Trainer"],["zeiger","🔄 Zeiger-Labor"],["info","ℹ️ So lernst du"]];
+const SEITEN = [["start","🗺️ Schuljahr"],["ws","〰️ Wechselspannung"],["hl","🔬 Halbleiter und Diode"],["oszi","📺 Oszi-Trainer"],["zeiger","🔄 Zeiger-Labor"],["info","ℹ️ So lernst du"]];
 function nav(aktiv){
  const sperre={};
  $("#nav").innerHTML = SEITEN.map(([id,t])=>{const zu=sperre[id]&&!frei(sperre[id]);
@@ -563,15 +589,15 @@ function nav(aktiv){
 }
 function zeige(id,arg){
  stopZeiger();
- if(STATIONEN.some(s=>s.id===id)&&!frei(id)){ id="ws"; }
- const navId = STATIONEN.some(s=>s.id===id)?"ws":id;
+ const st=STATIONEN.find(s=>s.id===id);
+ const navId = st?st.thema:id;
  nav(navId); window.scrollTo(0,0);
  if(id==="start") seiteStart();
- else if(id==="ws") seiteThema();
+ else if(THEMA_ST[id]) seiteThema(id);
  else if(id==="oszi") seiteOszi();
  else if(id==="zeiger") seiteZeiger();
  else if(id==="info") seiteInfo();
- else if(id==="test") seiteTest();
+ else if(st&&st.test) seiteTest(id);
  else seiteStation(id,arg);
 }
 
@@ -581,11 +607,11 @@ function kartenFortschritt(id){
  KARTEN[id].forEach((_,i)=>{p+=(stand.fach[id+"-"+i]||1)-1;});
  return Math.round(p/(2*n)*100);
 }
-function themaFortschritt(){
- const st=STATIONEN.filter(s=>QUIZ[s.id]);
- const q=st.filter(s=>(stand.quiz[s.id]||0)>=80).length + ((stand.quiz.test||0)>=80?1:0);
- return Math.round(q/(st.length+1)*100);
+function themaFortschritt(t){
+ const a=THEMA_ST[t];
+ return Math.round(a.filter(s=>(stand.quiz[s.id]||0)>=80).length/a.length*100);
 }
+const testId=t=>THEMA_ST[t].find(s=>s.test).id;
 
 /* ---------- Startseite: Schuljahr ---------- */
 function seiteStart(){
@@ -597,27 +623,28 @@ function seiteStart(){
  </div>
  <div class="raster">${THEMEN.map(t=>{
   if(!t.aktiv) return `<div class="station zu"><span class="badge">🔒 folgt</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p></div>`;
-  const fp=themaFortschritt();
-  return `<div class="station" onclick="zeige('${t.id}')"><span class="badge ${(stand.quiz.test||0)>=80?'ok':''}">${(stand.quiz.test||0)>=80?'✓ abgeschlossen':'jetzt dran'}</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p>
+  const fp=themaFortschritt(t.id), fertig=(stand.quiz[testId(t.id)]||0)>=80;
+  return `<div class="station" onclick="zeige('${t.id}')"><span class="badge ${fertig?'ok':''}">${fertig?'✓ abgeschlossen':'offen'}</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p>
    <div class="balken"><div style="width:${fp}%"></div></div><div class="status">Quiz bestanden: ${fp} %</div></div>`;
  }).join("")}</div>`;
 }
 
 /* ---------- Themenseite Wechselspannung: Lernpfad ---------- */
-function seiteThema(){
+function seiteThema(t){
+ const T=THEMEN.find(x=>x.id===t), STL=THEMA_ST[t], ZIELE=ZIELE_T[t];
  $("#app").innerHTML = `
  <div class="karte">
   <button class="btn zweit klein" onclick="zeige('start')">← Schuljahr</button>
-  <h2 style="margin-top:12px">〰️ Thema 1: Wechselspannung</h2>
-  <div class="merke"><b>Leitsituation:</b> Du bist Auszubildende/r bei der <i>Elektronik Fichtelgebirge GmbH</i> (fiktiv). Im Servicelabor kommen täglich Geräte an: Netzteile, Signalgeneratoren, Verstärker. Bevor du sie prüfen kannst, musst du Wechselspannungen beschreiben, am Oszilloskop ablesen und im Zeigerdiagramm darstellen können. Dein Meister Herr Wagner gibt dich für Messungen erst frei, wenn du den Abschlusstest bestanden hast.</div>
+  <h2 style="margin-top:12px">${T.icon} Thema ${T.nr}: ${T.titel}</h2>
+  <div class="merke"><b>Leitsituation:</b> ${LEIT[t]}</div>
   <h3>Dein Lernpfad</h3>
   <p class="klein">Alle Stationen sind offen. Die Reihenfolge von oben nach unten ist empfohlen. Weißt du schon, wo deine Schwächen liegen (Punktmatrix unten, Quizergebnisse), dann starte direkt dort. Eine Station gilt ab 80 % im Quiz als geschafft ✓.</p>
-  <div class="pfad">${STATIONEN.map((s,i)=>{
+  <div class="pfad">${STL.map((s,i)=>{
    const q=stand.quiz[s.id];
    const kp=KARTEN[s.id]?kartenFortschritt(s.id):null;
-   if(!frei(s.id)) return `<div class="station zu"><div class="icon">🔒</div><div style="flex:1"><div class="nr">${s.id==="test"?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>Wird frei, wenn du das Quiz „${STATIONEN[i-1].titel}“ mit mindestens 80 % bestanden hast.</p></div></div>`;
+   if(!frei(s.id)) return `<div class="station zu"><div class="icon">🔒</div><div style="flex:1"><div class="nr">${s.test?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>Wird frei, wenn du das Quiz „${STL[i-1].titel}“ mit mindestens 80 % bestanden hast.</p></div></div>`;
    return `<div class="station" onclick="zeige('${s.id}')"><div class="icon">${s.icon}</div><div style="flex:1">
-    <div class="nr">${s.id==="test"?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>${s.text}</p>
+    <div class="nr">${s.test?"Abschluss":"Station "+(i+1)}</div><h3 style="margin:2px 0">${s.titel}</h3><p>${s.text}</p>
     ${kp!==null?`<div class="status">Karteikarten ${kp} % sicher · Quiz ${q===undefined?'offen':q+' %'}</div>`:`<div class="status">${q===undefined?'noch nicht gemacht':'bestes Ergebnis: '+q+' %'}</div>`}</div>
     <span class="badge ${q>=80?'ok':''}" style="position:static">${q>=80?'✓':'○'}</span></div>`;}).join("")}</div>
  </div>
@@ -627,7 +654,7 @@ function seiteThema(){
  <div class="karte"><h3>Punktmatrix – schätze dich selbst ein</h3>
   <p class="klein">Klicke an, wie sicher du dich fühlst. Vergleiche danach mit deinem Quizergebnis. Bei ○ oder ◐: Karteikarten und Trainer der passenden Station wiederholen.</p>
   <table class="matrix"><tr><th style="width:70px">Ziel</th><th>Ich kann …</th><th>● sicher</th><th>◐ teilweise</th><th>○ noch nicht</th></tr>
-  ${ZIELE.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1].replace(/^(\w+)/,m=>m)}</td>${["s","t","n"].map(v=>`<td><input type="radio" name="m_${z[0]}" ${stand.matrix[z[0]]===v?'checked':''} onchange="stand.matrix['${z[0]}']='${v}';sichern()"></td>`).join("")}</tr>`).join("")}
+  ${ZIELE.map(z=>`<tr><td><b>${z[0]}</b></td><td>${z[1].replace(/^(\w+)/,m=>m)}</td>${["s","t","n"].map(v=>`<td><input type="radio" name="m_${z[0]}" ${stand.matrix[mk(t,z[0])]===v?'checked':''} onchange="stand.matrix['${mk(t,z[0])}']='${v}';sichern()"></td>`).join("")}</tr>`).join("")}
   </table>
  </div>`;
 }
@@ -638,9 +665,10 @@ function seiteStation(id,tab="info"){
  const tabs=[["info","Erklärung"],["karten","Karteikarten"],["quiz","Quiz"]];
  if(s.oszi) tabs.push(["trainer","📺 Oszi-Trainer"]);
  if(s.trainer) tabs.push(["trainer","🧮 Rechentrainer"]);
+ if(s.pruef) tabs.push(["trainer","🔎 Prüf-Trainer"]);
  $("#app").innerHTML = `
  <div class="karte">
-  <button class="btn zweit klein" onclick="zeige('ws')">← Lernpfad Wechselspannung</button>
+  <button class="btn zweit klein" onclick="zeige('${s.thema}')">← Lernpfad ${THEMEN.find(x=>x.id===s.thema).titel}</button>
   <h2 style="margin-top:12px">${s.icon} ${s.titel}</h2>
   <div class="tabs">${tabs.map(([t,n])=>`<button class="${tab===t?'aktiv':''}" onclick="stationTab('${id}','${t}')">${n}</button>`).join("")}</div>
   <div id="inhalt"></div>
@@ -650,6 +678,7 @@ function seiteStation(id,tab="info"){
  else if(tab==="karten") karteikarten(id);
  else if(tab==="quiz") quizStart(id,QUIZ[id],"inhalt",id);
  else if(s.oszi) osziTrainer("inhalt");
+ else if(s.pruef) pruefTrainer("inhalt");
  else rechenTrainer(s.trainer,"inhalt");
 }
 function stationTab(id,t){window.scrollTo(0,0);seiteStation(id,t);}
@@ -968,6 +997,361 @@ function weZeichne(){
  $("#weanz").innerHTML=`<div>Frequenz<br><b>f = ${de(WE.f,1)} Hz</b></div><div>Periodendauer<br><b>T = ${de(T,2)} s</b></div><div>Geschwindigkeit<br><b>c = ${WE.c} px/s</b></div><div style="background:var(--gruen-hell)">Wellenlänge<br><b>λ = c / f = ${de(lam,0)} px</b></div>`;
 }
 
+
+/* =========================================================
+   THEMA 2: HALBLEITER UND DIODE – Inhalte
+   ========================================================= */
+/* ---- IEC-Schaltzeichen als SVG-Bausteine (DIN EN 60617) ---- */
+function iecDiode(x,y,rechts=true,farbe="#000",led=false){ // Mittelpunkt x,y; waagrecht; rechts=true: Anode links, Kathode rechts
+ const d=rechts?1:-1, a=x-14*d, k=x+14*d;
+ let g=`<line x1="${x-34}" y1="${y}" x2="${x+34}" y2="${y}" stroke="${farbe}" stroke-width="2"/>`;
+ g+=`<path d="M${a} ${y-13} L${a} ${y+13} L${k} ${y} Z" fill="#fff" stroke="${farbe}" stroke-width="2"/>`;
+ g+=`<line x1="${k}" y1="${y-13}" x2="${k}" y2="${y+13}" stroke="${farbe}" stroke-width="2.5"/>`;
+ if(led){[0,9].forEach(o=>{g+=`<line x1="${x-2+o}" y1="${y-17}" x2="${x+8+o}" y2="${y-29}" stroke="${farbe}" stroke-width="1.5"/><path d="M${x+8+o} ${y-29} l-6 1.5 l3.5 4 z" fill="${farbe}"/>`;});}
+ return g;
+}
+function iecWiderstandH(x,y,txt=""){return `<rect x="${x-24}" y="${y-9}" width="48" height="18" fill="#fff" stroke="#000" stroke-width="2"/>${txt?`<text x="${x}" y="${y-15}" font-size="12" text-anchor="middle">${txt}</text>`:""}`;}
+function iecQuelleV(x,y,txt=""){return `<circle cx="${x}" cy="${y}" r="20" fill="#fff" stroke="#000" stroke-width="2"/><line x1="${x}" y1="${y-20}" x2="${x}" y2="${y+20}" stroke="#000" stroke-width="2"/>${txt?`<text x="${x-28}" y="${y+4}" font-size="12" text-anchor="end">${txt}</text>`:""}`;}
+function iecLampeV(x,y,an=0){const r=18,c=r*0.707;return `${an>0?`<circle cx="${x}" cy="${y}" r="${r+10}" fill="#ffeb3b" opacity="${Math.min(0.85,0.25+an*0.6)}"/>`:""}<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#000" stroke-width="2"/><line x1="${x-c}" y1="${y-c}" x2="${x+c}" y2="${y+c}" stroke="#000" stroke-width="2"/><line x1="${x-c}" y1="${y+c}" x2="${x+c}" y2="${y-c}" stroke="#000" stroke-width="2"/>`;}
+
+/* Stromkreis Quelle – Diode – Lampe (fuer Quiz und Labor) */
+function kreisSVG(plusOben=true,anodeLinks=true,mitWerten=false,breite=440){
+ const leit = plusOben===anodeLinks; // Strom fliesst oben von links nach rechts, wenn + oben; Diode leitet, wenn Anode links
+ let g=`<svg class="szene" viewBox="0 0 440 230" style="max-width:${breite}px">`;
+ g+=`<path d="M60 115 L60 40 L380 40 L380 100 M380 136 L380 200 L60 200 L60 155" fill="none" stroke="#000" stroke-width="2"/>`;
+ g+=iecQuelleV(60,135,"12 V");
+ g+=`<text x="${88}" y="${plusOben?122:160}" font-size="16" font-weight="bold" fill="#C62828">+</text><text x="${88}" y="${plusOben?160:122}" font-size="18" font-weight="bold" fill="#1565c0">−</text>`;
+ g+=iecDiode(220,40,anodeLinks);
+ g+=`<text x="${anodeLinks?190:250}" y="25" font-size="11" text-anchor="middle">A</text><text x="${anodeLinks?250:190}" y="25" font-size="11" text-anchor="middle">K</text>`;
+ g+=iecLampeV(380,118,leit&&mitWerten?1:0);
+ if(mitWerten){
+  g+=`<text x="220" y="75" font-size="13" text-anchor="middle" fill="#2e7d32" font-weight="bold">U<tspan font-size="9" dy="3">D</tspan><tspan dy="-3"> = ${leit?"0,7":"12"} V</tspan></text>`;
+  g+=`<text x="350" y="122" font-size="13" fill="#2e7d32" font-weight="bold" text-anchor="end">${leit?"11,3":"0"} V</text>`;
+ }
+ return g+"</svg>";
+}
+
+Object.assign(INFO,{
+h1:()=>`
+ <p>Eine Diode ist aus einem <b>Halbleiter</b> gebaut – fast immer aus <b>Silizium</b> (Si), früher auch aus Germanium (Ge). Reines Silizium leitet bei Raumtemperatur nur sehr schlecht. Seine Leitfähigkeit liegt zwischen der eines Leiters (Kupfer) und eines Isolators (Kunststoff).</p>
+ <h3>Dotieren – ganz kurz</h3>
+ <p>Beim <b>Dotieren</b> bringt man gezielt wenige Fremdatome in das Silizium ein. Dadurch entstehen frei bewegliche Ladungsträger:</p>
+ <table style="max-width:680px"><tr><th></th><th>N-Leiter</th><th>P-Leiter</th></tr>
+ <tr><td>Fremdatome</td><td>fünfwertig, z. B. Phosphor</td><td>dreiwertig, z. B. Bor oder Aluminium</td></tr>
+ <tr><td>bewegliche Ladungsträger</td><td><b>freie Elektronen</b> (negativ ⊖)</td><td><b>Löcher</b> = fehlende Elektronen (positiv ⊕)</td></tr></table>
+ <h3>Der PN-Übergang</h3>
+ <svg class="szene" viewBox="0 0 520 170" style="max-width:520px">
+  <rect x="60" y="40" width="190" height="80" fill="#fde0dc" stroke="#C62828"/><rect x="270" y="40" width="190" height="80" fill="#dce8f8" stroke="#1565c0"/>
+  <rect x="250" y="40" width="20" height="80" fill="#e0e0e0" stroke="#999"/>
+  ${[0,1,2,3,4,5].map(i=>[0,1,2].map(j=>`<text x="${80+i*30}" y="${62+j*24}" font-size="15" fill="#C62828" text-anchor="middle">⊕</text><text x="${290+i*30}" y="${62+j*24}" font-size="15" fill="#1565c0" text-anchor="middle">⊖</text>`).join("")).join("")}
+  <text x="155" y="30" font-size="14" font-weight="bold" text-anchor="middle" fill="#C62828">P-Zone → Anode (A)</text>
+  <text x="365" y="30" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565c0">N-Zone → Kathode (K)</text>
+  <line x1="260" y1="125" x2="260" y2="140" stroke="#555"/><text x="260" y="156" font-size="12" text-anchor="middle">Sperrschicht (keine freien Ladungsträger)</text>
+  <line x1="10" y1="80" x2="60" y2="80" stroke="#000" stroke-width="3"/><line x1="460" y1="80" x2="510" y2="80" stroke="#000" stroke-width="3"/>
+ </svg>
+ <p>Legt man eine P- und eine N-Zone aneinander, entsteht der <b>PN-Übergang</b>. An der Grenze treffen freie Elektronen und Löcher aufeinander und gleichen sich aus. Dort bleibt eine dünne Zone <b>ohne freie Ladungsträger</b>: die <b>Sperrschicht</b>. Sie wirkt wie ein Isolator.</p>
+ <div class="merke"><b>Merke:</b> Diode = ein PN-Übergang mit zwei Anschlüssen. Die P-Seite heißt <b>Anode (A)</b>, die N-Seite <b>Kathode (K)</b>. Am Bauteil ist die Kathode mit einem <b>Ring</b> markiert.</div>
+ <p class="klein">Nachschlagen: Tabellenbuch Elektrotechnik, Auflage ____, Seite ____ (Halbleiter, Dioden) · Fachkunde, Kapitel „Halbleiterbauelemente“.</p>`,
+h2:()=>`
+ <p>Ob durch die Diode Strom fließt, hängt nur davon ab, <b>wie herum</b> die Spannung anliegt.</p>
+ <div class="zwei"><div>
+  <svg class="szene" viewBox="0 0 300 120" style="max-width:300px">${iecDiode(150,60,true)}
+   <text x="110" y="40" font-size="13" text-anchor="middle" font-weight="bold">Anode A</text><text x="190" y="40" font-size="13" text-anchor="middle" font-weight="bold">Kathode K</text>
+   <text x="150" y="100" font-size="12" text-anchor="middle" fill="#555">Schaltzeichen nach DIN EN 60617</text></svg>
+  <p class="klein">Das Dreieck zeigt wie ein Pfeil in die Richtung, in die der (technische) Strom fließen darf. Der Strich ist die Kathode – wie der Ring am Bauteil.</p>
+ </div><div>
+ <table><tr><th></th><th>Durchlassrichtung</th><th>Sperrrichtung</th></tr>
+ <tr><td>Polung</td><td>Anode an <b>+</b>, Kathode an <b>−</b></td><td>Anode an <b>−</b>, Kathode an <b>+</b></td></tr>
+ <tr><td>Sperrschicht</td><td>wird abgebaut</td><td>wird breiter</td></tr>
+ <tr><td>Strom</td><td>fließt (Durchlassstrom I<sub>F</sub>)</td><td>praktisch kein Strom (Sperrstrom I<sub>R</sub> ≈ 0)</td></tr>
+ <tr><td>Spannung an der Diode</td><td>klein: ca. 0,7 V (Si)</td><td>fast die ganze Quellenspannung</td></tr></table></div></div>
+ <div class="hinweis"><b>Probier es aus:</b> Drehe die Diode oder pole die Quelle um. Beobachte Lampe, Sperrschicht und die Spannungen.</div>
+ <div id="viz"></div>
+ <div class="merke"><b>Merke:</b> Die Diode ist ein elektrisches <b>Ventil</b>: Sie lässt den Strom nur in eine Richtung durch. In Sperrrichtung liegt (fast) die ganze Spannung an der Diode – an der Lampe liegt dann 0 V.</div>
+ <div class="achtung"><b>Für die Fehlersuche:</b> Misst du an einer Diode im Betrieb die volle Versorgungsspannung, ist sie in Sperrrichtung gepolt (oder unterbrochen). Misst du ca. 0,7 V, leitet sie.</div>`,
+h3:()=>`
+ <p>Die <b>Kennlinie</b> zeigt, welcher Strom I<sub>F</sub> bei welcher Spannung U<sub>F</sub> durch die Diode fließt. Du nimmst sie mit einer Reihenschaltung aus Quelle, Widerstand und Diode auf (wie im Labor).</p>
+ <div class="hinweis"><b>Probier es aus:</b> Verändere die Spannung U<sub>E</sub> der Quelle und übernimm die Messwerte in die Tabelle. Erst danach blendest du die ganze Kennlinie ein.</div>
+ <div id="viz"></div>
+ <h3>Was die Kennlinie zeigt</h3>
+ <ul>
+  <li><b>Unterhalb der Schleusenspannung</b> fließt fast kein Strom.</li>
+  <li><b>Ab der Schleusenspannung</b> (Schwellspannung) steigt der Strom stark an. Die Spannung an der Diode bleibt dabei fast gleich – den Strom begrenzt der Widerstand.</li>
+  <li><b>In Sperrrichtung</b> fließt nur ein winziger Sperrstrom. Erst bei der <b>Durchbruchspannung</b> U<sub>BR</sub> (bei der 1N4007 z. B. 1000 V) steigt er stark an – eine normale Diode wird dabei zerstört.</li>
+ </ul>
+ <table style="max-width:620px"><tr><th>Diode</th><th>Schleusenspannung U<sub>F</sub> (ca.)</th></tr>
+ <tr><td>Silizium-Diode (z. B. 1N4007)</td><td>0,6 … 0,7 V</td></tr><tr><td>Germanium-Diode (z. B. AA118)</td><td>0,2 … 0,3 V</td></tr>
+ <tr><td>LED rot</td><td>ca. 1,8 … 2,1 V</td></tr><tr><td>LED blau / weiß</td><td>ca. 3 … 3,5 V</td></tr></table>
+ <p class="klein">Genaue Werte stehen im Datenblatt. Die Schleusenspannung hängt vom Strom und von der Temperatur ab.</p>
+ <div class="achtung"><b>LED nie ohne Vorwiderstand!</b> Oberhalb der Schleusenspannung steigt der Strom fast ungebremst an. Ohne Widerstand wird die LED sofort zerstört.</div>`,
+h4:()=>`
+ <p>In einem Stromkreis mit Diode rechnest du so, als wäre die Diode eine <b>feste Spannung</b> von ca. 0,7 V (Si) – solange sie in Durchlassrichtung gepolt ist. Den Rest der Spannung bekommt der Widerstand.</p>
+ <div class="zwei"><div>
+ <svg class="szene" viewBox="0 0 360 200" style="max-width:360px">
+  <path d="M50 80 L50 30 L310 30 L310 170 L50 170 L50 120" fill="none" stroke="#000" stroke-width="2"/>${iecQuelleV(50,100,"U")}
+  ${iecWiderstandH(130,30,"R")}${iecDiode(240,30,true)}
+  <text x="130" y="62" font-size="13" text-anchor="middle" fill="#2e7d32" font-weight="bold">U<tspan font-size="9" dy="3">R</tspan></text>
+  <text x="240" y="62" font-size="13" text-anchor="middle" fill="#2e7d32" font-weight="bold">U<tspan font-size="9" dy="3">F</tspan></text>
+  <path d="M175 18 L195 18" stroke="#C62828" stroke-width="2" marker-end="url(#ip)"/><text x="185" y="12" font-size="12" text-anchor="middle" fill="#C62828">I</text>
+  <defs><marker id="ip" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 z" fill="#C62828"/></marker></defs>
+ </svg></div><div>
+ <p><b>Maschenregel:</b> <span class="formel">U = U<sub>R</sub> + U<sub>F</sub></span></p>
+ <p><b>Spannung am Widerstand:</b> <span class="formel">U<sub>R</sub> = U − U<sub>F</sub></span></p>
+ <p><b>Strom:</b> <span class="formel">I = U<sub>R</sub> / R = (U − U<sub>F</sub>) / R</span></p>
+ <p><b>Vorwiderstand einer LED:</b> <span class="formel">R<sub>V</sub> = (U − U<sub>F</sub>) / I<sub>F</sub></span></p></div></div>
+ <div class="merke"><b>Musterbeispiel 1:</b> Si-Diode (U<sub>F</sub> = 0,7 V) und R = 330 Ω an U = 9 V<br>
+ U<sub>R</sub> = 9 V − 0,7 V = 8,3 V · I = 8,3 V / 330 Ω = 0,02515 A = <b>25,2 mA</b></div>
+ <div class="merke"><b>Musterbeispiel 2:</b> Rote LED (U<sub>F</sub> = 2,0 V, I<sub>F</sub> = 20 mA) an U = 5 V<br>
+ R<sub>V</sub> = (5 V − 2,0 V) / 0,02 A = <b>150 Ω</b> → du wählst den nächsten <b>größeren</b> Normwert, damit der Strom nicht zu groß wird.</div>
+ <div class="achtung"><b>Sperrrichtung:</b> Ist die Diode in Sperrrichtung gepolt, fließt praktisch kein Strom: I ≈ 0, U<sub>R</sub> ≈ 0 und an der Diode liegt die ganze Spannung U.</div>`,
+h5:()=>`
+ <p>Mit dem Multimeter im Messbereich <b>Diodentest</b> (Symbol: Diodenschaltzeichen) prüfst du, ob eine Diode in Ordnung ist. Das Messgerät schickt einen kleinen Strom durch die Diode und zeigt die <b>Durchlassspannung</b> an.</p>
+ <table><tr><th>Messung 1</th><th>Messung 2 (umgepolt)</th><th>Ergebnis</th></tr>
+ <tr><td>0,5 … 0,7 V</td><td>OL (Überlauf)</td><td><b>Si-Diode in Ordnung.</b> Bei der Messung mit Anzeige liegt die <b>rote</b> Leitung an der <b>Anode</b>.</td></tr>
+ <tr><td>0,2 … 0,3 V</td><td>OL</td><td><b>Ge-Diode in Ordnung</b> (oder Schottky-Diode).</td></tr>
+ <tr><td>ca. 1,6 … 2,1 V (LED leuchtet evtl. schwach)</td><td>OL</td><td><b>LED in Ordnung</b> (blaue/weiße LEDs zeigen manche Multimeter nur als OL).</td></tr>
+ <tr><td>ca. 0 V</td><td>ca. 0 V</td><td><b>Kurzschluss</b> – Diode durchlegiert, defekt.</td></tr>
+ <tr><td>OL</td><td>OL</td><td><b>Unterbrechung</b> – Diode defekt.</td></tr></table>
+ <div class="achtung"><b>Sicherheit:</b> Prüfe Dioden nur im <b>spannungsfreien</b> Gerät. Netzteile vorher vom Netz trennen und Kondensatoren entladen.</div>
+ <div class="hinweis"><b>Eingebaute Dioden:</b> Bauteile, die parallel zur Diode liegen, verfälschen die Messung. Zeigt die Diode in beiden Richtungen einen Wert an, lötest du einen Anschluss aus und misst noch einmal.</div>
+ <p>Am Oszilloskop kannst du mit dem <b>Komponententester</b> (Bauteiltester) die Kennlinie direkt sichtbar machen – das machst du im Labor.</p>
+ <p><button class="btn" onclick="stationTab('h5','trainer')">🔎 Zum Prüf-Trainer</button></p>`
+});
+
+Object.assign(KARTEN,{
+ h1:[
+  ["Aus welchem Werkstoff sind die meisten Halbleiter?","Silizium (Si), früher auch Germanium (Ge)."],
+  ["Was bedeutet Dotieren?","Gezieltes Einbringen von wenigen Fremdatomen in den Halbleiter, um ihn leitfähig zu machen."],
+  ["N-Leiter und P-Leiter – welche Ladungsträger?","N: freie Elektronen (negativ)<br>P: Löcher = fehlende Elektronen (positiv)"],
+  ["Was ist die Sperrschicht?","Die Zone am PN-Übergang ohne freie Ladungsträger – sie wirkt wie ein Isolator."],
+  ["Wie heißen die Anschlüsse der Diode?","Anode (A) = P-Seite · Kathode (K) = N-Seite, am Bauteil mit Ring markiert"]
+ ],
+ h2:[
+  ["Wann ist eine Diode in Durchlassrichtung gepolt?","Anode an Plus, Kathode an Minus – dann fließt Strom."],
+  ["Was passiert in Sperrrichtung?","Die Sperrschicht wird breiter, es fließt praktisch kein Strom."],
+  ["Spannung an einer Si-Diode in Durchlassrichtung?","ca. 0,7 V"],
+  ["Spannung an der Diode in Sperrrichtung?","Fast die ganze Quellenspannung – am Verbraucher liegt 0 V."],
+  ["Was zeigt das Dreieck im Schaltzeichen?","Die Richtung, in die der technische Strom fließen darf (zur Kathode, zum Strich)."]
+ ],
+ h3:[
+  ["Was ist die Schleusenspannung?","Die Spannung, ab der der Strom durch die Diode stark ansteigt."],
+  ["Schleusenspannung Si und Ge?","Si: 0,6 … 0,7 V · Ge: 0,2 … 0,3 V"],
+  ["Schleusenspannung von LEDs?","rot ca. 1,8 … 2,1 V · blau/weiß ca. 3 … 3,5 V"],
+  ["Was begrenzt den Strom oberhalb der Schleusenspannung?","Der Widerstand im Stromkreis (Vorwiderstand) – nicht die Diode."],
+  ["Was ist die Durchbruchspannung U<sub>BR</sub>?","Die Sperrspannung, ab der der Sperrstrom stark ansteigt – eine normale Diode wird zerstört."]
+ ],
+ h4:[
+  ["Maschenregel mit Diode?","U = U<sub>R</sub> + U<sub>F</sub>"],
+  ["Strom im Kreis mit Diode und Widerstand?","I = (U − U<sub>F</sub>) / R"],
+  ["Formel Vorwiderstand einer LED?","R<sub>V</sub> = (U − U<sub>F</sub>) / I<sub>F</sub>"],
+  ["Welchen Normwert wählst du für den Vorwiderstand?","Den nächsten größeren – dann bleibt der Strom unter I<sub>F</sub>."],
+  ["Strom bei Diode in Sperrrichtung?","I ≈ 0 – an der Diode liegt die ganze Spannung."]
+ ],
+ h5:[
+  ["Mit welchem Messbereich prüfst du eine Diode?","Diodentest am Multimeter (Diodensymbol)."],
+  ["Anzeige bei einer guten Si-Diode?","Eine Richtung 0,5 … 0,7 V, andere Richtung OL."],
+  ["Beide Richtungen ca. 0 V?","Kurzschluss – Diode durchlegiert."],
+  ["Beide Richtungen OL?","Unterbrechung – Diode defekt."],
+  ["Wo liegt die rote Messleitung, wenn ein Wert angezeigt wird?","An der Anode."],
+  ["Was gilt vor dem Messen im Gerät?","Gerät spannungsfrei schalten, Kondensatoren entladen."]
+ ]
+});
+
+Object.assign(QUIZ,{
+ h1:[
+  {typ:"mc",k:"IA1",f:"Aus welchem Werkstoff werden heute die meisten Dioden hergestellt?",o:["Kupfer","Silizium","Kohlenstoff"],r:1,e:"Silizium (Si) – früher auch Germanium (Ge)."},
+  {typ:"mc",k:"IA1",f:"Was versteht man unter Dotieren?",o:["das gezielte Einbringen von Fremdatomen in den Halbleiter","das Reinigen des Halbleiters","das Beschichten mit Metall"],r:0,e:"Durch wenige Fremdatome entstehen frei bewegliche Ladungsträger."},
+  {typ:"zuord",k:"IA1",f:"Ordne richtig zu.",p:[["N-Leiter","freie Elektronen"],["P-Leiter","Löcher (fehlende Elektronen)"],["Sperrschicht","keine freien Ladungsträger"],["Anode","P-Seite der Diode"],["Kathode","N-Seite der Diode"]],e:"Merkhilfe: Kathode = N-Seite = Ring am Bauteil."},
+  {typ:"mc",k:"IA2",f:"Warum leitet die Sperrschicht keinen Strom?",o:["Dort gleichen sich freie Elektronen und Löcher aus – es bleiben kaum freie Ladungsträger.","Dort befindet sich eine Isolierlackschicht.","Dort ist das Silizium besonders rein."],r:0,e:"Ohne freie Ladungsträger kann kein Strom fließen."},
+  {typ:"mc",k:"IA1",f:"Woran erkennst du am Bauteil die Kathode?",o:["am Ring (Strich) auf dem Gehäuse","am längeren Anschlussdraht","an der Farbe des Gehäuses"],r:0,e:"Der Ring markiert die Kathode – wie der Strich im Schaltzeichen. (Bei LEDs ist das längere Bein die Anode.)"}
+ ],
+ h2:[
+  {typ:"mc",k:"IA1",f:"Wann ist eine Diode in Durchlassrichtung gepolt?",o:["Anode an Plus, Kathode an Minus","Anode an Minus, Kathode an Plus","Bei jeder Polung"],r:0,e:"Anode positiver als Kathode → Durchlassrichtung."},
+  {typ:"mc",k:"IA2",f:"Leuchtet die Lampe?",bild:()=>kreisSVG(true,true),o:["Ja, die Diode ist in Durchlassrichtung gepolt.","Nein, die Diode ist in Sperrrichtung gepolt."],r:0,e:"Plus oben: Der Strom fließt oben von links nach rechts – die Anode liegt links (Plusseite) → Durchlassrichtung."},
+  {typ:"mc",k:"IA2",f:"Leuchtet die Lampe?",bild:()=>kreisSVG(true,false),o:["Ja, die Diode ist in Durchlassrichtung gepolt.","Nein, die Diode ist in Sperrrichtung gepolt."],r:1,e:"Die Kathode zeigt zur Plusseite → Sperrrichtung, es fließt kein Strom."},
+  {typ:"mc",k:"IA2",f:"Leuchtet die Lampe?",bild:()=>kreisSVG(false,false),o:["Ja, die Diode ist in Durchlassrichtung gepolt.","Nein, die Diode ist in Sperrrichtung gepolt."],r:0,e:"Plus liegt unten: Der Strom fließt oben von rechts nach links – die Anode liegt rechts → Durchlassrichtung."},
+  {typ:"mc",k:"IA2",f:"Eine Si-Diode liegt in Sperrrichtung in Reihe mit einer Lampe an 12 V. Welche Spannung misst du an der Diode?",o:["0 V","0,7 V","12 V"],r:2,e:"In Sperrrichtung fließt kein Strom – an der Lampe fällt keine Spannung ab, die ganze Spannung liegt an der Diode."},
+  {typ:"zahl",k:"IA3",f:"Eine Si-Diode (0,7 V) liegt in Durchlassrichtung in Reihe mit einer Lampe an 12 V. Welche Spannung liegt an der Lampe?",l:11.3,tol:1,einheit:"V",e:"U<sub>Lampe</sub> = 12 V − 0,7 V = 11,3 V"},
+  {typ:"mc",k:"IA2",f:"Was passiert mit der Sperrschicht in Durchlassrichtung?",o:["Sie wird abgebaut – Strom kann fließen.","Sie wird breiter.","Sie bleibt unverändert."],r:0,e:"Die äußere Spannung drückt die Ladungsträger in die Sperrschicht und baut sie ab."}
+ ],
+ h3:[
+  {typ:"mc",k:"IA1",f:"Wie groß ist die Schleusenspannung einer Silizium-Diode ungefähr?",o:["0,2 V","0,7 V","1,8 V"],r:1,e:"Si: ca. 0,6 … 0,7 V"},
+  {typ:"mc",k:"IA1",f:"Wie groß ist die Schleusenspannung einer Germanium-Diode ungefähr?",o:["0,3 V","0,7 V","3 V"],r:0,e:"Ge: ca. 0,2 … 0,3 V"},
+  {typ:"zuord",k:"IA1",f:"Ordne die typische Durchlassspannung zu.",p:[["Germanium-Diode","ca. 0,3 V"],["Silizium-Diode","ca. 0,7 V"],["LED rot","ca. 1,8 … 2,1 V"],["LED blau/weiß","ca. 3 … 3,5 V"]],e:"Die genauen Werte stehen im Datenblatt."},
+  {typ:"mc",k:"IA2",f:"Was passiert oberhalb der Schleusenspannung?",o:["Der Strom steigt stark an, die Diodenspannung bleibt fast gleich.","Der Strom sinkt auf null.","Die Diodenspannung steigt stark an, der Strom bleibt gleich."],r:0,e:"Steiler Anstieg der Kennlinie – den Strom begrenzt der Widerstand."},
+  {typ:"mc",k:"IA2",f:"Wie verhält sich die Diode in Sperrrichtung unterhalb der Durchbruchspannung?",o:["Es fließt nur ein sehr kleiner Sperrstrom.","Es fließt ein großer Strom.","Die Spannung an der Diode ist 0,7 V."],r:0,e:"Der Sperrstrom liegt im nA- bis µA-Bereich."},
+  {typ:"mc",k:"IC2",f:"Warum braucht eine LED immer einen Vorwiderstand?",o:["Weil der Strom oberhalb der Schleusenspannung fast ungebremst ansteigt und die LED zerstört.","Damit die LED heller leuchtet.","Weil LEDs nur an Wechselspannung funktionieren."],r:0,e:"Der Vorwiderstand begrenzt den Strom auf den zulässigen Wert I<sub>F</sub>."},
+  {typ:"mc",k:"IA2",f:"Was passiert, wenn bei einer normalen Diode die Durchbruchspannung U<sub>BR</sub> überschritten wird?",o:["Der Sperrstrom steigt stark an, die Diode kann zerstört werden.","Die Diode leitet in Durchlassrichtung besser.","Nichts, die Diode sperrt weiter."],r:0,e:"Nur Z-Dioden sind für den Betrieb im Durchbruch gebaut (Thema Stabilisierung)."}
+ ],
+ h4:[
+  {typ:"zahl",k:"IA3",f:"Eine Si-Diode (U<sub>F</sub> = 0,7 V) liegt mit R = 220 Ω in Durchlassrichtung an U = 12 V. Berechne den Strom in mA.",l:51.36,tol:1,einheit:"mA",e:"I = (12 V − 0,7 V) / 220 Ω = 11,3 V / 220 Ω = 0,05136 A = 51,4 mA"},
+  {typ:"zahl",k:"IA3",f:"Wie groß ist in dieser Schaltung (U = 12 V, Si-Diode 0,7 V) die Spannung am Widerstand?",l:11.3,tol:1,einheit:"V",e:"U<sub>R</sub> = U − U<sub>F</sub> = 12 V − 0,7 V = 11,3 V"},
+  {typ:"zahl",k:"IA3",f:"Rote LED: U<sub>F</sub> = 2,0 V, I<sub>F</sub> = 20 mA, Betriebsspannung 12 V. Berechne den Vorwiderstand.",l:500,tol:1,einheit:"Ω",e:"R<sub>V</sub> = (12 V − 2,0 V) / 0,02 A = 10 V / 0,02 A = 500 Ω → Normwert 510 Ω"},
+  {typ:"zahl",k:"IA3",f:"Blaue LED: U<sub>F</sub> = 3,2 V, I<sub>F</sub> = 15 mA, Betriebsspannung 5 V. Berechne den Vorwiderstand.",l:120,tol:1,einheit:"Ω",e:"R<sub>V</sub> = (5 V − 3,2 V) / 0,015 A = 1,8 V / 0,015 A = 120 Ω"},
+  {typ:"zahl",k:"IA3",f:"Ge-Diode (U<sub>F</sub> = 0,3 V) mit R = 47 Ω an U = 5 V. Berechne den Strom in mA.",l:100,tol:1,einheit:"mA",e:"I = (5 V − 0,3 V) / 47 Ω = 4,7 V / 47 Ω = 0,1 A = 100 mA"},
+  {typ:"zahl",k:"IA3",f:"Zwei Si-Dioden (je 0,7 V) liegen in Durchlassrichtung in Reihe mit R = 100 Ω an U = 5 V. Berechne den Strom in mA.",l:36,tol:1,einheit:"mA",e:"I = (5 V − 2 · 0,7 V) / 100 Ω = 3,6 V / 100 Ω = 36 mA"},
+  {typ:"mc",k:"IA2",f:"Eine Si-Diode liegt in Sperrrichtung mit R = 1 kΩ an 9 V. Wie groß ist der Strom?",o:["8,3 mA","9 mA","praktisch 0 mA"],r:2,e:"In Sperrrichtung fließt praktisch kein Strom."},
+  {typ:"mc",k:"IC2",f:"Du berechnest für eine LED R<sub>V</sub> = 455 Ω. Welchen Normwert (E12-Reihe) setzt du ein?",o:["390 Ω","470 Ω","4,7 kΩ"],r:1,e:"Den nächsten größeren Wert: 470 Ω – dann bleibt der Strom etwas kleiner als I<sub>F</sub>."}
+ ],
+ h5:[
+  {typ:"mc",k:"IB2",f:"Diodentest: Messung 1 zeigt 0,62 V, umgepolt zeigt das Multimeter OL. Ergebnis?",o:["Si-Diode in Ordnung","Diode hat Kurzschluss","Diode ist unterbrochen"],r:0,e:"Eine Richtung ca. 0,6 V, andere Richtung sperrt → in Ordnung."},
+  {typ:"mc",k:"IB2",f:"Diodentest: In beiden Richtungen zeigt das Multimeter 0,00 V. Ergebnis?",o:["Diode in Ordnung","Kurzschluss – Diode durchlegiert","Unterbrechung"],r:1,e:"Kein Spannungsfall in beiden Richtungen → Kurzschluss."},
+  {typ:"mc",k:"IB2",f:"Diodentest: In beiden Richtungen zeigt das Multimeter OL. Ergebnis?",o:["Diode in Ordnung","Kurzschluss","Unterbrechung – Diode defekt"],r:2,e:"In keiner Richtung fließt Strom → Unterbrechung."},
+  {typ:"mc",k:"IB2",f:"Diodentest: Anzeige 0,24 V in einer Richtung, OL in der anderen. Um welche Diode handelt es sich?",o:["Germanium-Diode","Silizium-Diode","rote LED"],r:0,e:"0,2 … 0,3 V → Germanium (oder Schottky)."},
+  {typ:"mc",k:"IB2",f:"Das Multimeter zeigt 0,58 V an. Wo liegt die rote Messleitung?",o:["an der Anode","an der Kathode","das lässt sich nicht sagen"],r:0,e:"Ein Wert wird nur in Durchlassrichtung angezeigt – rot (+) liegt an der Anode."},
+  {typ:"mc",k:"IA1",f:"Welchen Messbereich wählst du zum Prüfen einer Diode?",o:["Diodentest (Diodensymbol)","V~","A="],r:0,e:"Im Diodentest zeigt das Multimeter die Durchlassspannung an."},
+  {typ:"mc",k:"IC2",f:"Was musst du tun, bevor du eine Diode in einem Netzteil prüfst?",o:["Gerät vom Netz trennen und Kondensatoren entladen","Das Netzteil einschalten, damit Strom fließt","Den größten Spannungsmessbereich wählen"],r:0,e:"Gemessen wird nur im spannungsfreien Zustand."},
+  {typ:"mc",k:"IA2",f:"Eine eingebaute Diode zeigt in beiden Richtungen 0,4 V. Was ist am wahrscheinlichsten?",o:["Ein parallel liegendes Bauteil verfälscht die Messung – einen Anschluss auslöten und neu messen.","Die Diode ist sicher in Ordnung.","Das Multimeter ist defekt."],r:0,e:"Im eingebauten Zustand misst du immer die ganze Parallelschaltung mit."}
+ ]
+});
+
+/* ---------- Labor 1: Durchlass- und Sperrrichtung ---------- */
+let DR=null;
+function richtungExplorer(ziel){
+ DR={plus:true,anode:true};
+ document.getElementById(ziel).innerHTML=`
+ <div class="zwei"><div id="drkreis"></div><div id="drpn"></div></div>
+ <div class="regler"><button class="btn" onclick="DR.anode=!DR.anode;drZeichne()">↔ Diode drehen</button><button class="btn zweit" onclick="DR.plus=!DR.plus;drZeichne()">⇅ Quelle umpolen</button></div>
+ <div id="draus"></div>`;
+ drZeichne();
+}
+function drZeichne(){
+ const leit=DR.plus===DR.anode;
+ $("#drkreis").innerHTML=kreisSVG(DR.plus,DR.anode,true,460);
+ const w=leit?4:46, cx=200, links=DR.anode; // P-Zone liegt auf Anodenseite
+ const pX=links?40:cx+w/2, nX=links?cx+w/2:40, bw=160-w/2;
+ let g=`<svg class="szene" viewBox="0 0 400 150" style="max-width:420px"><text x="200" y="18" font-size="13" text-anchor="middle" font-weight="bold">Blick in die Diode: PN-Übergang</text>`;
+ g+=`<rect x="${pX}" y="35" width="${bw}" height="70" fill="#fde0dc" stroke="#C62828"/><rect x="${nX}" y="35" width="${bw}" height="70" fill="#dce8f8" stroke="#1565c0"/>`;
+ g+=`<rect x="${cx-w/2}" y="35" width="${w}" height="70" fill="#d0d0d0" stroke="#888"/>`;
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++){
+  g+=`<text x="${pX+16+i*(bw-30)/3}" y="${55+j*22}" font-size="13" fill="#C62828" text-anchor="middle">⊕</text>`;
+  g+=`<text x="${nX+16+i*(bw-30)/3}" y="${55+j*22}" font-size="13" fill="#1565c0" text-anchor="middle">⊖</text>`;}
+ g+=`<text x="${pX+bw/2}" y="125" font-size="12" text-anchor="middle" fill="#C62828" font-weight="bold">P (Anode)</text><text x="${nX+bw/2}" y="125" font-size="12" text-anchor="middle" fill="#1565c0" font-weight="bold">N (Kathode)</text>`;
+ g+=`<text x="200" y="143" font-size="12" text-anchor="middle">Sperrschicht ${leit?"abgebaut":"breit"}</text></svg>`;
+ $("#drpn").innerHTML=g;
+ $("#draus").innerHTML=leit
+  ?`<div class="feedback ok"><b>Durchlassrichtung:</b> Die Anode liegt an Plus. Die Sperrschicht ist abgebaut, es fließt Strom – die Lampe leuchtet. An der Diode liegen nur ca. 0,7 V, an der Lampe 11,3 V.</div>`
+  :`<div class="feedback nein"><b>Sperrrichtung:</b> Die Anode liegt an Minus. Die Sperrschicht wird breiter, es fließt kein Strom – die Lampe bleibt dunkel. An der Diode liegen die vollen 12 V, an der Lampe 0 V.</div>`;
+}
+
+/* ---------- Labor 2: Kennlinie aufnehmen ---------- */
+const DIODEN={si:{name:"Si-Diode 1N4007",nut:0.065,is:9.8e-7,us:0.7,led:false},ge:{name:"Ge-Diode AA118",nut:0.0405,is:1.27e-4,us:0.3,led:false},led:{name:"LED rot (I_F max = 20 mA)",nut:0.05,is:2.3e-18,us:1.8,led:true}};
+function diodenStrom(d,u){return d.is*(Math.exp(Math.min(u/d.nut,80))-1);}
+function arbeitspunkt(d,ue,r){ // loest ue = ud + r*i(ud)
+ let lo=Math.min(ue,0)-1,hi=Math.max(ue,0)+0.01;
+ for(let k=0;k<80;k++){const m=(lo+hi)/2;(m+r*diodenStrom(d,m)>ue)?hi=m:lo=m;}
+ const ud=(lo+hi)/2;return {ud,i:diodenStrom(d,ud)};
+}
+let KL=null;
+function kennlinienLabor(ziel){
+ KL={typ:"si",r:100,ue:0,punkte:[],kurve:false};
+ document.getElementById(ziel).innerHTML=`
+ <div class="regler"><label>Diode <select onchange="KL.typ=this.value;KL.punkte=[];klZeichne()"><option value="si">Si-Diode 1N4007</option><option value="ge">Ge-Diode AA118</option><option value="led">LED rot</option></select></label>
+  <label>R = <select onchange="KL.r=+this.value;KL.punkte=[];klZeichne()"><option value="100">100 Ω</option><option value="470">470 Ω</option><option value="1000">1 kΩ</option></select></label>
+  <label><input type="checkbox" onchange="KL.kurve=this.checked;klZeichne()"> ganze Kennlinie einblenden</label></div>
+ <div class="zwei"><div id="klkreis"></div><svg id="klsvg" class="szene" viewBox="0 0 440 320" aria-label="Diodenkennlinie"></svg></div>
+ <div class="regler"><label style="flex:1"><b>Quellenspannung U<sub>E</sub></b> <input type="range" min="-10" max="10" step="0.1" value="0" oninput="KL.ue=+this.value;klZeichne()" style="flex:1;width:auto;min-width:220px"></label>
+  <button class="btn" onclick="klMerken()">📌 Messwert übernehmen</button><button class="btn zweit" onclick="KL.punkte=[];klZeichne()">Tabelle leeren</button></div>
+ <div id="klwarn"></div>
+ <div id="kltab"></div>`;
+ klZeichne();
+}
+function klMerken(){const d=DIODEN[KL.typ],a=arbeitspunkt(d,KL.ue,KL.r);KL.punkte.push({ue:KL.ue,ud:a.ud,i:a.i});KL.punkte.sort((x,y)=>x.ue-y.ue);klZeichne();}
+function fmtI(i){const a=Math.abs(i);if(a<1e-6)return de(i*1e9,1)+" nA";if(a<1e-3)return de(i*1e6,1)+" µA";return de(i*1000,2)+" mA";}
+function klZeichne(){
+ const d=DIODEN[KL.typ],a=arbeitspunkt(d,KL.ue,KL.r),ur=KL.ue-a.ud;
+ // Schaltung
+ const leit=KL.ue>0&&a.i>1e-4;
+ let s=`<svg class="szene" viewBox="0 0 330 260" style="max-width:340px"><path d="M50 110 L50 40 L280 40 L280 210 L50 210 L50 150" fill="none" stroke="#000" stroke-width="2"/>`;
+ s+=iecQuelleV(50,130,"");s+=`<text x="16" y="134" font-size="12">U<tspan font-size="9" dy="3">E</tspan></text>`;
+ s+=`<text x="76" y="${KL.ue>=0?112:158}" font-size="15" font-weight="bold" fill="#C62828">+</text><text x="76" y="${KL.ue>=0?158:112}" font-size="17" font-weight="bold" fill="#1565c0">−</text>`;
+ s+=iecWiderstandH(140,40,"R = "+(KL.r>=1000?"1 kΩ":KL.r+" Ω"));
+ s+=`<g transform="rotate(90 280 125)">${iecDiode(280,125,true,"#000",d.led)}</g>`;
+ if(d.led&&a.i>5e-4) s+=`<circle cx="280" cy="125" r="${14+Math.min(16,a.i*800)}" fill="#ff1744" opacity="${Math.min(0.6,0.15+a.i*20)}"/>`;
+ s+=`<text x="${d.led?312:302}" y="${d.led?100:129}" font-size="12" fill="#2e7d32" font-weight="bold">U<tspan font-size="9" dy="3">F</tspan></text>`;
+ s+=`<text x="140" y="75" font-size="12" text-anchor="middle" fill="#2e7d32" font-weight="bold">U<tspan font-size="9" dy="3">R</tspan></text>`;
+ s+=`<text x="165" y="240" font-size="13" text-anchor="middle">U<tspan font-size="9" dy="3">E</tspan><tspan dy="-3"> = ${de(KL.ue,1)} V · U</tspan><tspan font-size="9" dy="3">F</tspan><tspan dy="-3"> = ${de(a.ud,3)} V</tspan></text>`;
+ s+=`<text x="165" y="256" font-size="13" text-anchor="middle">I = ${fmtI(a.i)} · U<tspan font-size="9" dy="3">R</tspan><tspan dy="-3"> = ${de(ur,3)} V</tspan></text></svg>`;
+ $("#klkreis").innerHTML=s;
+ // Kennlinie
+ const x0=150,y0=250,sx=d.led?110:200,umin=-1.2,umax=d.led?2.4:1.4,imax=KL.r===100?0.1:(KL.r===470?0.025:0.012),sy=210/imax;
+ const X=u=>x0+u*sx, Y=i=>y0-i*sy;
+ let g=`<defs><marker id="kp" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 z" fill="#555"/></marker></defs>`;
+ g+=`<line x1="${X(umin)}" y1="${y0}" x2="430" y2="${y0}" stroke="#555" marker-end="url(#kp)"/><line x1="${x0}" y1="300" x2="${x0}" y2="18" stroke="#555" marker-end="url(#kp)"/>`;
+ g+=`<text x="425" y="${y0-8}" font-size="12" text-anchor="end">U<tspan font-size="9" dy="3">F</tspan><tspan dy="-3"> in V</tspan></text><text x="${x0+6}" y="22" font-size="12">I<tspan font-size="9" dy="3">F</tspan><tspan dy="-3"> in mA</tspan></text>`;
+ const st=d.led?0.5:0.2;
+ for(let u=Math.ceil(umin/st)*st;u<=umax+1e-9;u+=st){if(Math.abs(u)<1e-9)continue;const x=X(u);if(x>425)break;g+=`<line x1="${x}" y1="${y0-3}" x2="${x}" y2="${y0+3}" stroke="#555"/><text x="${x}" y="${y0+16}" font-size="10" text-anchor="middle">${de(u,1)}</text>`;}
+ for(let k=1;k<=4;k++){const i=imax*k/4,y=Y(i);g+=`<line x1="${x0-3}" y1="${y}" x2="${x0+3}" y2="${y}" stroke="#555"/><line x1="${x0}" y1="${y}" x2="425" y2="${y}" stroke="#eee"/><text x="${x0-6}" y="${y+4}" font-size="10" text-anchor="end">${de(i*1000,1)}</text>`;}
+ g+=`<text x="${X(-0.6)}" y="${y0-8}" font-size="11" text-anchor="middle" fill="#777">Sperrbereich</text><text x="${X(umax*0.45)}" y="${y0+34}" font-size="11" text-anchor="middle" fill="#777">Durchlassbereich →</text>`;
+ if(KL.kurve){let p="";for(let u=umin;u<=umax;u+=0.005){const i=diodenStrom(d,u);if(i>imax*1.05)break;p+=(p?"L":"M")+X(u).toFixed(1)+" "+Y(i).toFixed(1);}g+=`<path d="${p}" fill="none" stroke="#1565c0" stroke-width="2.5"/>`;
+  g+=`<line x1="${X(d.us)}" y1="${y0}" x2="${X(d.us)}" y2="30" stroke="#C62828" stroke-dasharray="4 3"/><line x1="${x0+12}" y1="40" x2="${x0+30}" y2="40" stroke="#C62828" stroke-dasharray="4 3"/><text x="${x0+34}" y="44" font-size="11" fill="#C62828">Schleusenspannung ≈ ${de(d.us,1)} V</text>`;}
+ KL.punkte.forEach(p=>{const ux=Math.max(umin,p.ud);g+=`<circle cx="${X(ux)}" cy="${Y(Math.max(0,p.i))}" r="4.5" fill="#2e7d32"/>`;});
+ const ux=Math.max(umin,a.ud);
+ g+=`<circle cx="${X(ux)}" cy="${Y(Math.max(0,Math.min(a.i,imax*1.05)))}" r="7" fill="none" stroke="#C62828" stroke-width="2.5"/>`;
+ if(a.ud<umin) g+=`<text x="${X(umin)+10}" y="${y0-22}" font-size="11" fill="#C62828">← U<tspan font-size="8" dy="3">F</tspan><tspan dy="-3"> = ${de(a.ud,1)} V</tspan></text>`;
+ $("#klsvg").innerHTML=g;
+ $("#klwarn").innerHTML=(d.led&&a.i>0.02)?`<div class="achtung"><b>Achtung:</b> Der Strom ist größer als 20 mA – die LED wird überlastet und kann zerstört werden. Vergrößere den Vorwiderstand oder verringere U<sub>E</sub>.</div>`:(KL.ue<0?`<div class="hinweis">Sperrrichtung: Es fließt praktisch kein Strom. Fast die ganze Spannung U<sub>E</sub> liegt an der Diode.</div>`:"");
+ $("#kltab").innerHTML=KL.punkte.length?`<table style="max-width:560px"><tr><th>U<sub>E</sub> in V</th>${KL.punkte.map(p=>`<td>${de(p.ue,1)}</td>`).join("")}</tr><tr><th>U<sub>F</sub> in V</th>${KL.punkte.map(p=>`<td>${de(p.ud,2)}</td>`).join("")}</tr><tr><th>I<sub>F</sub> in mA</th>${KL.punkte.map(p=>`<td>${Math.abs(p.i)<1e-5?"≈ 0":de(p.i*1000,1)}</td>`).join("")}</tr></table>`:`<p class="klein">Noch keine Messwerte. Tipp: Nimm viele Werte zwischen 0 V und 2 V, dort passiert am meisten.</p>`;
+}
+
+/* ---------- Prüf-Trainer: Diodentest mit dem Multimeter ---------- */
+let PT=null;
+const PT_FAELLE=[["si","in Ordnung"],["si","in Ordnung"],["ge","in Ordnung"],["led","in Ordnung"],["kurz","Kurzschluss"],["offen","Unterbrechung"]];
+function pruefNeu(){
+ const [typ,zust]=wahl(PT_FAELLE);
+ const wert={si:zufall(0.52,0.68,0.01),ge:zufall(0.18,0.29,0.01),led:zufall(1.62,1.85,0.01),kurz:zufall(0,0.02,0.01),offen:null}[typ];
+ return {typ,zust,wert,anodeLinks:Math.random()<0.5,ringSichtbar:Math.random()<0.4,anz:{},geprueft:false};
+}
+function pruefTrainer(ziel){
+ PT=pruefNeu(); PT.ziel=ziel; ptZeichne();
+}
+function ptMessen(seite){ // seite: rote Leitung an "l" oder "r"
+ const rotAnAnode=(seite==="l")===PT.anodeLinks; let a;
+ if(PT.typ==="offen") a="OL"; else if(PT.typ==="kurz") a=PT.wert.toFixed(3).replace(".",","); else a=rotAnAnode?PT.wert.toFixed(3).replace(".",","):"OL";
+ PT.anz[seite]=a; PT.letzte=seite; ptZeichne();
+}
+function ptZeichne(){
+ const el=document.getElementById(PT.ziel); if(!el)return;
+ const st=stand.trainer.pruef||{r:0,n:0,serie:0};
+ const led=PT.typ==="led", ringX=PT.anodeLinks?262:178;
+ let b=`<svg class="szene" viewBox="0 0 440 210" style="max-width:460px">`;
+ b+=`<line x1="40" y1="110" x2="160" y2="110" stroke="#9e9e9e" stroke-width="4"/><line x1="280" y1="110" x2="400" y2="110" stroke="#9e9e9e" stroke-width="4"/>`;
+ if(led){b+=`<path d="M175 85 Q220 50 265 85 L265 135 L175 135 Z" fill="#ef9a9a" stroke="#b71c1c" stroke-width="2"/>`;}
+ else b+=`<rect x="160" y="92" width="120" height="36" rx="8" fill="${PT.typ==="ge"?"#c5cae9":"#424242"}" stroke="#222"/>${(PT.ringSichtbar)?`<rect x="${ringX-8}" y="92" width="10" height="36" fill="#ddd"/>`:""}`;
+ b+=`<text x="220" y="160" font-size="12" text-anchor="middle" fill="#555">${led?"LED – Beine gleich lang gekürzt":(PT.ringSichtbar?"Diode":"Diode – Ring nicht mehr lesbar")}</text>`;
+ b+=`<text x="40" y="100" font-size="13" font-weight="bold">links</text><text x="400" y="100" font-size="13" font-weight="bold" text-anchor="end">rechts</text>`;
+ if(PT.letzte){const l=PT.letzte==="l";b+=`<line x1="${l?50:390}" y1="110" x2="${l?50:390}" y2="190" stroke="#C62828" stroke-width="3"/><line x1="${l?390:50}" y1="110" x2="${l?390:50}" y2="190" stroke="#212121" stroke-width="3"/><circle cx="${l?50:390}" cy="110" r="5" fill="#C62828"/><circle cx="${l?390:50}" cy="110" r="5" fill="#212121"/>`;}
+ b+=`</svg>`;
+ const display=PT.letzte?PT.anz[PT.letzte]:"– – –";
+ el.innerHTML=`<h3>🔎 Prüf-Trainer: Diode mit dem Multimeter prüfen</h3>
+ <p class="klein">Das Multimeter steht auf <b>Diodentest</b>. Miss in beiden Richtungen und entscheide dann. Gerät ist spannungsfrei.</p>
+ <div class="zwei"><div>${b}
+  <div class="regler"><button class="btn zweit" onclick="ptMessen('l')">🔴 Rot links, schwarz rechts</button><button class="btn zweit" onclick="ptMessen('r')">🔴 Rot rechts, schwarz links</button></div></div>
+  <div><div style="background:#263238;color:#b9f6ca;font-family:monospace;font-size:38px;text-align:right;padding:14px 18px;border-radius:10px;border:6px solid #f9a825;max-width:260px">${display}<div style="font-size:12px;color:#ccc">⏵| Diodentest · V</div></div>
+  <table class="klein" style="max-width:300px;margin-top:8px"><tr><th>Rot links</th><td>${PT.anz.l||"–"}</td></tr><tr><th>Rot rechts</th><td>${PT.anz.r||"–"}</td></tr></table></div></div>
+ <div class="regler">
+  <label>Zustand <select id="pt_z"><option value="">– wählen –</option><option>in Ordnung</option><option>Kurzschluss</option><option>Unterbrechung</option></select></label>
+  <label>Bauteil <select id="pt_t"><option value="">– wählen –</option><option value="si">Si-Diode</option><option value="ge">Ge-Diode</option><option value="led">LED</option><option value="x">nicht bestimmbar (defekt)</option></select></label>
+  <label>Anode <select id="pt_a"><option value="">– wählen –</option><option value="l">links</option><option value="r">rechts</option><option value="x">nicht bestimmbar</option></select></label></div>
+ <p><button class="btn" onclick="ptPruefen()">Prüfen</button> <button class="btn zweit" onclick="pruefTrainer('${PT.ziel}')">Neues Bauteil ↻</button></p>
+ <div id="ptfb"></div>
+ <p class="klein">Richtig: ${st.r} von ${st.n} · Serie: ${st.serie} ${st.serie>=5?'🏅':''}</p>`;
+}
+function ptPruefen(){
+ if(PT.geprueft)return;
+ if(!PT.anz.l||!PT.anz.r){$("#ptfb").innerHTML=`<div class="feedback nein">Miss zuerst in <b>beiden</b> Richtungen.</div>`;return;}
+ const z=$("#pt_z").value,t=$("#pt_t").value,a=$("#pt_a").value; if(!z||!t||!a)return;
+ const defekt=PT.zust!=="in Ordnung";
+ const okZ=z===PT.zust, okT=defekt?t==="x":t===PT.typ, okA=defekt?a==="x":a===(PT.anodeLinks?"l":"r");
+ const ok=okZ&&okT&&okA; PT.geprueft=true;
+ [["pt_z",okZ],["pt_t",okT],["pt_a",okA]].forEach(([i,o])=>$("#"+i).className=o?"ok":"nein");
+ const st=stand.trainer.pruef||{r:0,n:0,serie:0}; st.n++; if(ok){st.r++;st.serie++;}else st.serie=0; stand.trainer.pruef=st; sichern();
+ const name={si:"Si-Diode",ge:"Ge-Diode",led:"LED",kurz:"Diode",offen:"Diode"}[PT.typ];
+ const erkl=defekt?(PT.zust==="Kurzschluss"?"In beiden Richtungen ca. 0 V → Kurzschluss (durchlegiert). Anode und Typ lassen sich nicht mehr bestimmen.":"In beiden Richtungen OL → Unterbrechung. Anode und Typ lassen sich nicht mehr bestimmen.")
+  :`Eine Richtung zeigt ${de(PT.wert,2)} V, die andere OL → ${name} in Ordnung. Angezeigt wird nur, wenn Rot an der Anode liegt → Anode ${PT.anodeLinks?"links":"rechts"}.`;
+ $("#ptfb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> ${erkl}</div>`;
+}
+
 /* =========================================================
    OSZI-TRAINER (Zufallsschirmbilder)
    ========================================================= */
@@ -1096,6 +1480,29 @@ const TRAINER = {
    loes:`λ = 3 · 10<sup>8</sup> / ${de(f2/1e6,0)} · 10<sup>6</sup> = ${de(l2,3)} m · λ/2 = ${de(l2/2,3)} m = ${de(l2/2*100,1)} cm`};
  }}
 };
+Object.assign(TRAINER,{
+ diode:{titel:"Diode im Stromkreis",neu(){
+  const typ=wahl(["strom","strom","ur","led","led","sperr"]);
+  const D=wahl([["Si-Diode",0.7],["Si-Diode",0.7],["Ge-Diode",0.3]]);
+  if(typ==="led"){
+   const L=wahl([["rote LED",2.0],["gelbe LED",2.1],["grüne LED",2.2],["blaue LED",3.2],["weiße LED",3.3]]),U=wahl([5,9,12,24]),I=wahl([10,15,20]);
+   if(U<=L[1]+0.5) return this.neu();
+   const R=(U-L[1])/(I/1000);
+   return {text:`${L[0]}: U<sub>F</sub> = ${de(L[1],1)} V, I<sub>F</sub> = ${I} mA, Betriebsspannung U = ${U} V. Berechne den Vorwiderstand R<sub>V</sub>.`,l:R,einheit:"Ω",
+    hilfen:[`Formel: R<sub>V</sub> = (U − U<sub>F</sub>) / I<sub>F</sub>`,`Spannung am Vorwiderstand: ${U} V − ${de(L[1],1)} V = ${de(U-L[1],1)} V`,`I<sub>F</sub> in A: ${I} mA = ${de(I/1000,3)} A`],
+    loes:`R<sub>V</sub> = (${U} V − ${de(L[1],1)} V) / ${de(I/1000,3)} A = ${de(R,1)} Ω → nächster größerer Normwert`};}
+  const U=wahl([5,6,9,12,15,24]),R=wahl([47,68,100,150,220,330,470,680,1000]);
+  if(typ==="sperr") return {text:`Eine ${D[0]} liegt in <b>Sperrrichtung</b> mit R = ${R} Ω an U = ${U} V. Wie groß ist der Strom in mA?`,l:0,einheit:"mA",
+    hilfen:[`In Sperrrichtung leitet die Diode nicht.`],loes:`In Sperrrichtung fließt praktisch kein Strom: I ≈ 0 mA. An der Diode liegen die vollen ${U} V.`};
+  const I=(U-D[1])/R*1000;
+  if(typ==="ur") return {text:`Eine ${D[0]} (U<sub>F</sub> = ${de(D[1],1)} V) liegt in Durchlassrichtung mit R = ${R} Ω an U = ${U} V. Wie groß ist die Spannung U<sub>R</sub> am Widerstand?`,l:U-D[1],einheit:"V",
+    hilfen:[`Maschenregel: U = U<sub>R</sub> + U<sub>F</sub>`,`Umgestellt: U<sub>R</sub> = U − U<sub>F</sub>`],loes:`U<sub>R</sub> = ${U} V − ${de(D[1],1)} V = ${de(U-D[1],1)} V`};
+  return {text:`Eine ${D[0]} (U<sub>F</sub> = ${de(D[1],1)} V) liegt in Durchlassrichtung mit R = ${R} Ω an U = ${U} V. Berechne den Strom I in mA.`,l:I,einheit:"mA",
+    hilfen:[`Zuerst die Spannung am Widerstand: U<sub>R</sub> = U − U<sub>F</sub> = ${U} V − ${de(D[1],1)} V = ${de(U-D[1],1)} V`,`Dann das ohmsche Gesetz: I = U<sub>R</sub> / R`,`Ergebnis in A mal 1000 = mA`],
+    loes:`U<sub>R</sub> = ${de(U-D[1],1)} V · I = ${de(U-D[1],1)} V / ${R} Ω = ${de(I/1000,5)} A = ${de(I,2)} mA`};
+ }}
+});
+
 let TR=null;
 function rechenTrainer(id,ziel){
  TR=Object.assign({id,ziel,geprueft:false},TRAINER[id].neu());
@@ -1206,7 +1613,7 @@ function quizPruefen(){
 }
 function quizEnde(){
  const pz=Math.round(Q.punkte/Q.fragen.length*100);
- if(Q.speicherId){stand.quiz[Q.speicherId]=Math.max(pz,stand.quiz[Q.speicherId]||0);sichern();} nav("ws");
+ if(Q.speicherId){stand.quiz[Q.speicherId]=Math.max(pz,stand.quiz[Q.speicherId]||0);sichern();} const qt=themaVon(Q.speicherId); nav(qt);
  const falsch=Q.log.filter(x=>!x.ok);
  document.getElementById(Q.ziel).innerHTML=`
   <div class="ergebnis">${pz} % – ${pz>=80?'bestanden ✓':'noch nicht bestanden'}</div>
@@ -1215,11 +1622,11 @@ function quizEnde(){
   ${falsch.length?`<div class="merke"><b>Das wiederholst du noch einmal:</b><ul>${falsch.map(x=>`<li>${x.f}</li>`).join("")}</ul></div>`:''}
   ${(()=>{const n=naechste(Q.speicherId);
     if(pz>=80&&n) return `<p><button class="btn gruen" onclick="zeige('${n.id}')">Weiter zu: ${n.titel} →</button></p>`;
-    if(pz>=80&&Q.speicherId==="test") return `<div class="feedback ok">🎉 <b>Thema Wechselspannung abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft.</div>`;
+    if(pz>=80&&STATIONEN.find(x=>x.id===Q.speicherId).test) return `<div class="feedback ok">🎉 <b>Thema ${THEMEN.find(x=>x.id===qt).titel} abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft.</div>`;
     if(pz<80&&n) return `<div class="hinweis">Unter 80 %: Wiederhole die Erklärung und die Karteikarten zu den falschen Fragen und versuch das Quiz noch einmal.</div>`;
     return "";})()}
   <button class="btn ${pz>=80?'zweit':''}" onclick="quizStart(Q.name,Q.fragen,Q.ziel,Q.speicherId)">Quiz wiederholen</button>
-  <button class="btn zweit" onclick="zeige('ws')">Zum Lernpfad</button>`;
+  <button class="btn zweit" onclick="zeige('${qt}')">Zum Lernpfad</button>`;
 }
 function koordTabelle(){
  const g={}; Q.log.forEach(x=>{g[x.k]=g[x.k]||[0,0];g[x.k][1]++;if(x.ok)g[x.k][0]++;});
@@ -1228,17 +1635,17 @@ function koordTabelle(){
 }
 
 /* ---------- Abschlusstest ---------- */
-function seiteTest(){
- const pool=[].concat(...Object.values(QUIZ));
+function seiteTest(id){
+ const t=themaVon(id), cfg=TEST_ANZ[t], T=THEMEN.find(x=>x.id===t), st=STATIONEN.find(x=>x.id===id);
+ const pool=[].concat(...Object.keys(cfg.anz).map(k=>QUIZ[k]));
  const auswahl=[];
- const anz={s1:1,s2:1,s3:2,s4:2,s5:2,s6:1,s7:1,s8:1};
- Object.keys(anz).forEach(s=>auswahl.push(...mischen(QUIZ[s]).slice(0,anz[s])));
- const rest=mischen(pool.filter(f=>!auswahl.includes(f))).slice(0,12-auswahl.length);
- $("#app").innerHTML=`<div class="karte"><button class="btn zweit klein" onclick="zeige('ws')">← Lernpfad Wechselspannung</button>
-  <h2 style="margin-top:12px">🏁 Abschlusstest Wechselspannung</h2>
-  <p class="klein">12 Fragen aus allen Stationen, jedes Mal neu zusammengestellt. Bestanden ab 80 %. Hilfsmittel: Taschenrechner, Tabellenbuch.</p>
+ Object.keys(cfg.anz).forEach(k=>auswahl.push(...mischen(QUIZ[k]).slice(0,cfg.anz[k])));
+ const rest=mischen(pool.filter(f=>!auswahl.includes(f))).slice(0,Math.max(0,cfg.n-auswahl.length));
+ $("#app").innerHTML=`<div class="karte"><button class="btn zweit klein" onclick="zeige('${t}')">← Lernpfad ${T.titel}</button>
+  <h2 style="margin-top:12px">🏁 ${st.titel}</h2>
+  <p class="klein">${cfg.n} Fragen aus allen Stationen, jedes Mal neu zusammengestellt. Bestanden ab 80 %. Hilfsmittel: Taschenrechner, Tabellenbuch.</p>
   <div id="inhalt"></div></div>`;
- quizStart("test",auswahl.concat(rest),"inhalt","test");
+ quizStart(id,auswahl.concat(rest),"inhalt",id);
 }
 
 /* ---------- So lernst du ---------- */
@@ -1249,7 +1656,7 @@ function seiteInfo(){
    <li><b>Erklärung:</b> Lies die Station mit dem Musterbeispiel. Rechne das Beispiel selbst nach.</li>
    <li><b>Karteikarten:</b> Frage lesen, Antwort laut sagen, Karte umdrehen. „Gewusst“ schiebt die Karte ein Fach weiter, „Nochmal“ legt sie zurück in Fach 1.</li>
    <li><b>Quiz:</b> Auswahl-, Rechen- und Zuordnungsaufgaben in zufälliger Reihenfolge. Am Ende siehst du, ob du beim Nennen (IA1), Erklären (IA2), Berechnen (IA3) oder Auswerten (IB2) noch Lücken hast.</li>
-   <li><b>Oszi-Trainer und Rechentrainer:</b> Immer neue Aufgaben – drei Stufen von Basis bis Profi.</li>
+   <li><b>Oszi-Trainer, Prüf-Trainer und Rechentrainer:</b> Immer neue Aufgaben. Im Rechentrainer helfen dir gestufte Hilfen Schritt für Schritt.</li>
    <li><b>Zeiger-Labor:</b> Beobachte und probiere aus, wie die Sinuskurve entsteht.</li>
    <li><b>Punktmatrix:</b> Schätze dich auf der Themenseite selbst ein und vergleiche mit deinen Quizergebnissen.</li>
   </ol>
