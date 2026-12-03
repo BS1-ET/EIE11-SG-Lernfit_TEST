@@ -21,6 +21,8 @@ h3{margin:14px 0 8px;font-size:17px}
 .karte{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:16px;margin-bottom:14px}
 .hinweis{background:var(--gelb-hell);border-left:4px solid var(--gelb);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
 .achtung{background:var(--rot-hell);border-left:4px solid var(--rot);padding:10px 12px;border-radius:6px;font-size:14px;margin:10px 0}
+.alltag{background:#f1f8e9;border:1px solid #aed581;border-left:5px solid #7cb342;padding:10px 14px;border-radius:8px;margin:14px 0;font-size:15px}
+.alltag ul{margin:6px 0;padding-left:20px}.alltag li{margin:5px 0}.alltag details{margin-top:8px;background:#fff;border-radius:6px;padding:8px 10px}
 .merke{background:#f1f3f4;border-left:4px solid var(--grau);padding:10px 12px;border-radius:6px;margin:10px 0}
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
 .station{background:#fff;border:2px solid var(--linie);border-radius:12px;padding:14px;cursor:pointer;position:relative;transition:transform .1s}
@@ -129,10 +131,10 @@ const THEMEN = [
 const THEMA_ST = {
  ws:[
  {id:"s1", icon:"⚡", titel:"Strom- und Spannungsarten", text:"Gleich-, Wechsel-, Misch- und Drehspannung unterscheiden"},
- {id:"s2", icon:"📏", titel:"Kenngrößen der Wechselspannung", text:"T, f, û, U<sub>SS</sub>, Effektivwert, Crestfaktor", trainer:"kenn"},
+ {id:"s2", icon:"📏", titel:"Kenngrößen der Wechselspannung", text:"T, f, u<sub>s</sub>, u<sub>ss</sub>, Effektivwert, Crestfaktor", trainer:"kenn"},
  {id:"s3", icon:"📺", titel:"Oszilloskop ablesen", text:"Mit V/Div und s/Div Spannung und Zeit bestimmen", oszi:true},
  {id:"s4", icon:"🔄", titel:"Zeigerdiagramm", text:"Wie aus dem drehenden Zeiger die Sinuskurve entsteht", zeiger:true},
- {id:"s5", icon:"📍", titel:"Augenblickswert", text:"u = û · sin α – vom Zeitpunkt t zum Winkel α", trainer:"augen", init:"augenExplorer"},
+ {id:"s5", icon:"📍", titel:"Augenblickswert", text:"u = u<sub>s</sub> · sin α – vom Zeitpunkt t zum Winkel α", trainer:"augen", init:"augenExplorer"},
  {id:"s6", icon:"📐", titel:"Gradmaß und Bogenmaß", text:"Winkel in ° und in rad, warum 360° = 2π", trainer:"bogen", init:"bogenExplorer"},
  {id:"s7", icon:"🌀", titel:"Kreisfrequenz", text:"ω = 2π · f – wie schnell sich der Zeiger dreht", trainer:"omega", init:"omegaExplorer"},
  {id:"s8", icon:"📡", titel:"Wellenlänge", text:"λ = c / f – vom Netz bis zur Sat-Antenne", trainer:"welle", init:"wellenExplorer"},
@@ -280,15 +282,15 @@ function kennSVG(){
  for(let a=0;a<=450;a+=2){const x=x0+a/360*w*0.85;p+=(a?"L":"M")+x+" "+(y0-r*Math.sin(a*RAD));}
  const X=a=>x0+a/360*w*0.85, U=r/Math.SQRT2;
  return `<svg class="szene" viewBox="0 0 520 260" style="max-width:520px">
- <defs><marker id="pf" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" fill="#000"/></marker></defs>
+ <defs><marker id="pf" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 z" fill="#000"/></marker><marker id="pfb" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 z" fill="#1565c0"/></marker></defs>
  <line x1="${x0}" y1="${y0}" x2="490" y2="${y0}" stroke="#000"/><line x1="${x0}" y1="20" x2="${x0}" y2="245" stroke="#000"/>
  <text x="480" y="${y0+16}" font-size="13">t</text><text x="${x0+6}" y="28" font-size="13">u</text>
  <path d="${p}" fill="none" stroke="#C62828" stroke-width="3"/>
  <line x1="${x0}" y1="${y0-U}" x2="${X(450)}" y2="${y0-U}" stroke="#2e7d32" stroke-dasharray="6 4" stroke-width="2"/>
- <text x="${X(450)+4}" y="${y0-U+4}" font-size="13" fill="#2e7d32">U (Effektivwert)</text>
- <line x1="${X(90)}" y1="${y0}" x2="${X(90)}" y2="${y0-r}" stroke="#000" marker-end="url(#pf)"/><text x="${X(90)+5}" y="${y0-r/2}" font-size="14" font-weight="bold">û</text>
- <line x1="${X(255)}" y1="${y0-r}" x2="${X(255)}" y2="${y0+r}" stroke="#1565c0" marker-start="url(#pf)" marker-end="url(#pf)"/><text x="${X(255)+5}" y="${y0+r-10}" font-size="14" font-weight="bold" fill="#1565c0">U<tspan font-size="10" dy="3">SS</tspan></text>
- <line x1="${X(270)}" y1="${y0+r}" x2="${X(255)}" y2="${y0+r}" stroke="#1565c0" stroke-dasharray="2 2"/><line x1="${X(90)}" y1="${y0-r}" x2="${X(255)}" y2="${y0-r}" stroke="#1565c0" stroke-dasharray="2 2"/>
+ <text x="${X(300)}" y="${y0-U-7}" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">U (Effektivwert)</text>
+ <line x1="${X(90)}" y1="${y0}" x2="${X(90)}" y2="${y0-r}" stroke="#000" stroke-width="1.5" marker-end="url(#pf)"/><text x="${X(90)+6}" y="${y0-r/2}" font-size="15" font-weight="bold">u<tspan font-size="10" dy="4">s</tspan></text>
+ <line x1="${X(90)}" y1="${y0-r}" x2="${X(270)+12}" y2="${y0-r}" stroke="#1565c0" stroke-dasharray="2 2"/>
+ <line x1="${X(270)}" y1="${y0+r}" x2="${X(270)}" y2="${y0-r}" stroke="#1565c0" stroke-width="1.5" marker-start="url(#pfb)" marker-end="url(#pfb)"/><text x="${X(270)+6}" y="${y0+r/2}" font-size="15" font-weight="bold" fill="#1565c0">u<tspan font-size="10" dy="4">ss</tspan></text>
  <line x1="${x0}" y1="240" x2="${X(360)}" y2="240" stroke="#000" marker-start="url(#pf)" marker-end="url(#pf)"/><text x="${X(180)}" y="235" font-size="14" font-weight="bold" text-anchor="middle">T (eine Periode)</text>
  <line x1="${X(360)}" y1="${y0}" x2="${X(360)}" y2="245" stroke="#999" stroke-dasharray="3 3"/>
  <circle cx="${X(40)}" cy="${y0-r*Math.sin(40*RAD)}" r="4" fill="#000"/><text x="${X(40)-18}" y="${y0-r*Math.sin(40*RAD)-8}" font-size="13">u</text>
@@ -308,25 +310,26 @@ s1:()=>`
  <tr><td><b>Drehstrom</b> (3~)</td><td>${artSVG("dreh")}</td><td>Drei Wechselspannungen, jeweils um 120° gegeneinander verschoben.</td><td>Hausanschluss L1, L2, L3 (400 V / 230 V)</td></tr></table>
  <div class="merke"><b>Merke:</b> Eine reine Wechselgröße liegt vor, wenn während einer Periode die Flächen im positiven und negativen Bereich gleich groß sind. Ihr Mittelwert ist dann null.</div>`,
 s2:()=>`
- <p>Die Begriffe gelten für Spannung <b>und</b> Strom (u, û, U bzw. i, î, I). Hier am Beispiel der sinusförmigen Wechselspannung:</p>
+ <p>Die Begriffe gelten für Spannung <b>und</b> Strom (u, u<sub>s</sub>, u<sub>ss</sub>, U bzw. i, i<sub>s</sub>, i<sub>ss</sub>, I). Hier am Beispiel der sinusförmigen Wechselspannung:</p>
  <div class="zwei"><div>${kennSVG()}</div><div>
  <table><tr><th>Größe</th><th>Zeichen</th><th>Einheit</th></tr>
  <tr><td>Periodendauer – Dauer einer vollständigen Schwingung</td><td>T</td><td>s</td></tr>
  <tr><td>Frequenz – Anzahl der Perioden pro Sekunde</td><td>f</td><td>Hz = 1/s</td></tr>
- <tr><td>Spitzenwert (Scheitelwert, Amplitude)</td><td>û</td><td>V</td></tr>
- <tr><td>Spitze-Spitze-Wert</td><td>U<sub>SS</sub> (auch ûû)</td><td>V</td></tr>
+ <tr><td>Spitzenwert (Scheitelwert, Amplitude)</td><td>u<sub>s</sub></td><td>V</td></tr>
+ <tr><td>Spitze-Spitze-Wert</td><td>u<sub>ss</sub> </td><td>V</td></tr>
  <tr><td>Augenblickswert (Momentanwert)</td><td>u</td><td>V</td></tr>
  <tr><td>Effektivwert</td><td>U</td><td>V</td></tr></table></div></div>
+ <div class="merke"><b>Schreibweise:</b> Kleine Buchstaben stehen für Werte, die sich mit der Zeit ändern oder aus dem Kurvenverlauf abgelesen werden: u (Augenblickswert), u<sub>s</sub> (Spitzenwert, „u-Spitze“), u<sub>ss</sub> (Spitze-Spitze-Wert). Der große Buchstabe U steht nur für den <b>Effektivwert</b> (und für Gleichspannungen).<br><span class="klein">In manchen Büchern und im Tabellenbuch steht für den Spitzenwert auch û („u-Dach“) – das bedeutet dasselbe.</span></div>
  <h3>Formeln</h3>
- <p><span class="formel">f = 1 / T</span> &nbsp; <span class="formel">T = 1 / f</span> &nbsp; <span class="formel">U<sub>SS</sub> = 2 · û</span> (symmetrische Wechselgröße) &nbsp; <span class="formel">U = û / k</span> &nbsp; <span class="formel">k = û / U</span></p>
+ <p><span class="formel">f = 1 / T</span> &nbsp; <span class="formel">T = 1 / f</span> &nbsp; <span class="formel">u<sub>ss</sub> = 2 · u<sub>s</sub></span> (symmetrische Wechselgröße) &nbsp; <span class="formel">U = u<sub>s</sub> / k</span> &nbsp; <span class="formel">k = u<sub>s</sub> / U</span></p>
  <p><b>Effektivwert:</b> Der Effektivwert ist so groß wie eine Gleichspannung, die an einem Widerstand die <b>gleiche Wärmewirkung</b> erzeugt. Multimeter zeigen den Effektivwert an – genau richtig aber nur bei Sinus oder mit True-RMS-Messgerät.</p>
  <table style="max-width:560px"><tr><th>Kurvenform</th><th>Crestfaktor k</th><th>Effektivwert</th></tr>
- <tr><td>Sinus</td><td>√2 ≈ 1,414</td><td>U = û / √2 ≈ 0,707 · û</td></tr>
- <tr><td>Rechteck (symmetrisch)</td><td>1</td><td>U = û</td></tr>
- <tr><td>Dreieck</td><td>√3 ≈ 1,732</td><td>U = û / √3 ≈ 0,577 · û</td></tr></table>
- <div class="merke"><b>Musterbeispiel:</b> Sinus mit û = 17 V und T = 2,5 ms<br>
- U<sub>SS</sub> = 2 · 17 V = <b>34 V</b> · U = 17 V / 1,414 = <b>12,02 V</b> · f = 1 / 0,0025 s = <b>400 Hz</b></div>
- <div class="hinweis"><b>Netzspannung:</b> U = 230 V, f = 50 Hz → û = 230 V · √2 = 325,3 V, U<sub>SS</sub> = 650,5 V, T = 20 ms.</div>
+ <tr><td>Sinus</td><td>√2 ≈ 1,414</td><td>U = u<sub>s</sub> / √2 ≈ 0,707 · u<sub>s</sub></td></tr>
+ <tr><td>Rechteck (symmetrisch)</td><td>1</td><td>U = u<sub>s</sub></td></tr>
+ <tr><td>Dreieck</td><td>√3 ≈ 1,732</td><td>U = u<sub>s</sub> / √3 ≈ 0,577 · u<sub>s</sub></td></tr></table>
+ <div class="merke"><b>Musterbeispiel:</b> Sinus mit u<sub>s</sub> = 17 V und T = 2,5 ms<br>
+ u<sub>ss</sub> = 2 · 17 V = <b>34 V</b> · U = 17 V / 1,414 = <b>12,02 V</b> · f = 1 / 0,0025 s = <b>400 Hz</b></div>
+ <div class="hinweis"><b>Netzspannung:</b> U = 230 V, f = 50 Hz → u<sub>s</sub> = 230 V · √2 = 325,3 V, u<sub>ss</sub> = 650,5 V, T = 20 ms.</div>
  <p class="klein">Nachschlagen: Tabellenbuch Elektrotechnik, Auflage ____, Seite ____ (Wechselgrößen) · Fachkunde, Kapitel „Wechselstromtechnik“.</p>`,
 s3:()=>`
  <p>Das Oszilloskop zeigt den <b>zeitlichen Verlauf</b> einer Spannung. Spitzenwert, Spitze-Spitze-Wert und Periodendauer kannst du direkt ablesen – das Multimeter kann das nicht.</p>
@@ -339,7 +342,7 @@ s3:()=>`
  <ol class="schritt">
   <li>Einstellungen unten am Bildschirm ablesen: hier 2 V/Div und 0,5 ms/Div.</li>
   <li>Nulllinie suchen (Pfeil am linken Rand, meist die Mittellinie).</li>
-  <li>Senkrecht von der unteren bis zur oberen Spitze zählen: 6 Div → U<sub>SS</sub> = 6 Div · 2 V/Div = <b>12 V</b> → û = <b>6 V</b> → U = 6 V / 1,414 = <b>4,24 V</b></li>
+  <li>Senkrecht von der unteren bis zur oberen Spitze zählen: 6 Div → u<sub>ss</sub> = 6 Div · 2 V/Div = <b>12 V</b> → u<sub>s</sub> = <b>6 V</b> → U = 6 V / 1,414 = <b>4,24 V</b></li>
   <li>Waagrecht eine ganze Periode zählen, z. B. von Nulldurchgang (steigend) bis zum nächsten Nulldurchgang (steigend): 4 Div → T = 4 Div · 0,5 ms/Div = <b>2 ms</b></li>
   <li>Frequenz berechnen: f = 1 / T = 1 / 2 ms = <b>500 Hz</b></li>
  </ol>
@@ -348,14 +351,14 @@ s3:()=>`
  <div class="achtung"><b>Sicherheit:</b> Die Masse des Tastkopfs ist über das Gerät mit dem Schutzleiter verbunden. Klemmst du sie an einen Außenleiter, entsteht ein Kurzschluss. Netzspannung misst du nur mit Differenztastkopf oder über einen Trenntransformator – und nur unter Aufsicht der Lehrkraft.</div>
  <p><button class="btn" onclick="stationTab('s3','trainer')">📺 Zum Oszi-Trainer</button></p>`,
 s4:()=>`
- <p>Eine sinusförmige Wechselspannung kannst du dir als <b>Zeiger</b> vorstellen, der sich gleichmäßig dreht. Die Länge des Zeigers ist der Spitzenwert û. Die <b>Höhe der Zeigerspitze</b> über der waagrechten Achse ist in jedem Moment der Augenblickswert u.</p>
+ <p>Eine sinusförmige Wechselspannung kannst du dir als <b>Zeiger</b> vorstellen, der sich gleichmäßig dreht. Die Länge des Zeigers ist der Spitzenwert u<sub>s</sub>. Die <b>Höhe der Zeigerspitze</b> über der waagrechten Achse ist in jedem Moment der Augenblickswert u.</p>
  <div class="hinweis"><b>Probier es aus:</b> Starte die Animation. Mit „+30°“ konstruierst du die Sinuskurve Schritt für Schritt wie auf deinem Arbeitsblatt.</div>
  <div id="zl"></div>
  <h3>So entsteht das Liniendiagramm</h3>
  <ol class="schritt">
   <li>Der Zeiger startet waagrecht nach rechts (0°) und dreht sich <b>gegen den Uhrzeigersinn</b>.</li>
   <li>Von der Zeigerspitze ziehst du eine waagrechte Hilfslinie ins Liniendiagramm.</li>
-  <li>Sie trifft die senkrechte Linie beim gleichen Winkel α. Der Schnittpunkt ist der Augenblickswert u = û · sin α.</li>
+  <li>Sie trifft die senkrechte Linie beim gleichen Winkel α. Der Schnittpunkt ist der Augenblickswert u = u<sub>s</sub> · sin α.</li>
   <li>Alle Punkte verbinden – nach einer Umdrehung (360°) ist eine Periode T fertig.</li>
  </ol>
  <table style="max-width:640px"><tr><th>α</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
@@ -363,7 +366,7 @@ s4:()=>`
  <h3>Phasenverschiebung</h3>
  <p>Schalte im Labor auf <b>zwei Zeiger</b>. Zwischen den Zeigern liegt der Phasenverschiebungswinkel φ. Der Zeiger, der in Drehrichtung <b>vorne</b> liegt, <b>eilt vor</b>: Seine Kurve erreicht Nulldurchgang und Spitze früher, also weiter links im Liniendiagramm.</p>
  <p><span class="formel">φ = Δt / T · 360°</span> &nbsp; Δt = zeitlicher Abstand gleicher Punkte (z. B. Nulldurchgänge) beider Kurven</p>
- <div class="merke"><b>Merke:</b> Beim drehenden Zeiger ist die Länge der Spitzenwert û. In ruhenden Zeigerdiagrammen (später bei R, L und C) zeichnet man oft den Effektivwert. Schreibe immer dazu, was der Zeiger darstellt. Der Bezugszeiger liegt waagrecht nach rechts.</div>`,
+ <div class="merke"><b>Merke:</b> Beim drehenden Zeiger ist die Länge der Spitzenwert u<sub>s</sub>. In ruhenden Zeigerdiagrammen (später bei R, L und C) zeichnet man oft den Effektivwert. Schreibe immer dazu, was der Zeiger darstellt. Der Bezugszeiger liegt waagrecht nach rechts.</div>`,
 s5:()=>`
  <p>Der <b>Augenblickswert</b> (Momentanwert) u ist der Wert, den die Spannung genau in <b>einem</b> Moment hat – so, als würdest du die Kurve fotografieren. Er ändert sich ständig.</p>
  <div class="hinweis"><b>Probier es aus:</b> Schiebe den Zeitpunkt t. Achte auf die gelbe Fläche: Der Anteil der Periode, der schon vorbei ist, ist genau der Anteil von 360°, den der Zeiger gedreht hat.</div>
@@ -372,17 +375,17 @@ s5:()=>`
  <ol class="schritt">
   <li><b>Periodendauer:</b> T = 1 / f</li>
   <li><b>Winkel:</b> Welcher Anteil der Periode ist vorbei? α = t / T · 360°</li>
-  <li><b>Augenblickswert:</b> u = û · sin α (Taschenrechner auf <b>DEG</b>)</li>
+  <li><b>Augenblickswert:</b> u = u<sub>s</sub> · sin α (Taschenrechner auf <b>DEG</b>)</li>
  </ol>
  <table style="max-width:640px"><tr><th>t</th><td>0</td><td>T/8</td><td>T/4</td><td>T/2</td><td>3T/4</td><td>T</td></tr>
  <tr><th>α</th><td>0°</td><td>45°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
- <tr><th>u</th><td>0</td><td>0,707 · û</td><td>û</td><td>0</td><td>−û</td><td>0</td></tr></table>
+ <tr><th>u</th><td>0</td><td>0,707 · u<sub>s</sub></td><td>u<sub>s</sub></td><td>0</td><td>−u<sub>s</sub></td><td>0</td></tr></table>
  <div class="merke"><b>Musterbeispiel:</b> Netzspannung 230 V / 50 Hz – Augenblickswert nach t = 2 ms?<br>
- ① û = 230 V · √2 = 325,27 V · T = 1 / 50 Hz = 20 ms<br>
+ ① u<sub>s</sub> = 230 V · √2 = 325,27 V · T = 1 / 50 Hz = 20 ms<br>
  ② α = 2 ms / 20 ms · 360° = 0,1 · 360° = 36°<br>
  ③ u = 325,27 V · sin 36° = 325,27 V · 0,5878 = <b>191,19 V</b></div>
  <div class="achtung"><b>Typischer Fehler:</b> Zwischen 180° und 360° ist sin α negativ – dann ist auch u negativ. Das Minus gehört zum Ergebnis!</div>
- <p class="klein"><b>Erweiterung:</b> Wann erreicht die Spannung zum ersten Mal einen bestimmten Wert? α = arcsin(u / û), dann t = α / 360° · T.</p>`,
+ <p class="klein"><b>Erweiterung:</b> Wann erreicht die Spannung zum ersten Mal einen bestimmten Wert? α = arcsin(u / u<sub>s</sub>), dann t = α / 360° · T.</p>`,
 s6:()=>`
  <p>Einen Winkel kannst du auf zwei Arten angeben: im <b>Gradmaß</b> (°) – eine Umdrehung hat 360° – oder im <b>Bogenmaß</b> (rad).</p>
  <p><b>Bogenmaß</b> heißt: Wie viele <b>Radien</b> lang ist der Kreisbogen? Stell dir vor, du legst ein Seil von der Länge des Radius auf den Kreis. Bei einem Kreis mit r = 1 ist das Bogenmaß einfach die Länge des grünen Bogens.</p>
@@ -402,8 +405,8 @@ s7:()=>`
  <table style="max-width:560px"><tr><th>f</th><th>Umdrehungen pro Sekunde</th><th>ω</th></tr>
  <tr><td>1 Hz</td><td>1</td><td>2π = 6,28 1/s</td></tr><tr><td>50 Hz (Netz)</td><td>50</td><td>314,16 1/s</td></tr><tr><td>1 kHz</td><td>1000</td><td>6283 1/s</td></tr></table>
  <h3>Wozu brauche ich ω?</h3>
- <p>Mit ω kannst du den Winkel direkt aus der Zeit berechnen: <span class="formel">α = ω · t</span> (in rad) → <span class="formel">u = û · sin(ω · t)</span>. Später brauchst du ω für die Blindwiderstände: X<sub>L</sub> = ω · L und X<sub>C</sub> = 1 / (ω · C).</p>
- <div class="merke"><b>Musterbeispiel:</b> û = 10 V, f = 50 Hz, t = 2,5 ms<br>ω = 2 · π · 50 Hz = 314,16 1/s · ω · t = 314,16 1/s · 0,0025 s = 0,785 rad<br>u = 10 V · sin(0,785 rad) = <b>7,07 V</b> (Taschenrechner auf <b>RAD</b>!)<br>Probe mit Grad: α = 2,5 ms / 20 ms · 360° = 45° → 10 V · sin 45° = 7,07 V ✓</div>`,
+ <p>Mit ω kannst du den Winkel direkt aus der Zeit berechnen: <span class="formel">α = ω · t</span> (in rad) → <span class="formel">u = u<sub>s</sub> · sin(ω · t)</span>. Später brauchst du ω für die Blindwiderstände: X<sub>L</sub> = ω · L und X<sub>C</sub> = 1 / (ω · C).</p>
+ <div class="merke"><b>Musterbeispiel:</b> u<sub>s</sub> = 10 V, f = 50 Hz, t = 2,5 ms<br>ω = 2 · π · 50 Hz = 314,16 1/s · ω · t = 314,16 1/s · 0,0025 s = 0,785 rad<br>u = 10 V · sin(0,785 rad) = <b>7,07 V</b> (Taschenrechner auf <b>RAD</b>!)<br>Probe mit Grad: α = 2,5 ms / 20 ms · 360° = 45° → 10 V · sin 45° = 7,07 V ✓</div>`,
 s8:()=>`
  <p>Eine Antenne strahlt eine Wechselspannung als <b>elektromagnetische Welle</b> ab. Die Welle breitet sich mit Lichtgeschwindigkeit aus: <b>c = 300 000 km/s = 3 · 10<sup>8</sup> m/s</b>.</p>
  <p>Die <b>Wellenlänge λ</b> (Lambda) ist die Strecke, die die Welle in <b>einer Periodendauer T</b> zurücklegt – das ist der Abstand von einem Wellenberg zum nächsten.</p>
@@ -436,11 +439,11 @@ const KARTEN = {
  s2:[
   ["Was ist die Periodendauer T?","Die Dauer einer vollständigen Schwingung, Einheit Sekunde (s)."],
   ["Was gibt die Frequenz f an? Formel?","Anzahl der Perioden pro Sekunde, Einheit Hertz (Hz).<br>f = 1 / T"],
-  ["Spitzenwert und Spitze-Spitze-Wert?","û: größter Wert gegenüber der Nulllinie.<br>U<sub>SS</sub>: Abstand positive bis negative Spitze, U<sub>SS</sub> = 2 · û"],
+  ["Spitzenwert und Spitze-Spitze-Wert?","u<sub>s</sub>: größter Wert gegenüber der Nulllinie.<br>u<sub>ss</sub>: Abstand positive bis negative Spitze, u<sub>ss</sub> = 2 · u<sub>s</sub>"],
   ["Was ist der Augenblickswert u?","Der Wert, den die Spannung zu einem bestimmten Zeitpunkt (Augenblick) hat."],
   ["Was bedeutet Effektivwert?","Der Wert einer Gleichspannung, die an einem Widerstand die gleiche Wärmewirkung erzeugt."],
-  ["Crestfaktor von Sinus, Rechteck, Dreieck?","Sinus √2 ≈ 1,414 · Rechteck 1 · Dreieck √3 ≈ 1,732<br>U = û / k"],
-  ["Kenngrößen der Netzspannung?","U = 230 V · û = 325 V · U<sub>SS</sub> = 650 V · f = 50 Hz · T = 20 ms"],
+  ["Crestfaktor von Sinus, Rechteck, Dreieck?","Sinus √2 ≈ 1,414 · Rechteck 1 · Dreieck √3 ≈ 1,732<br>U = u<sub>s</sub> / k"],
+  ["Kenngrößen der Netzspannung?","U = 230 V · u<sub>s</sub> = 325 V · u<sub>ss</sub> = 650 V · f = 50 Hz · T = 20 ms"],
   ["Welchen Wert zeigt ein Multimeter bei Wechselspannung an?","Den Effektivwert. Bei Nicht-Sinus-Formen nur mit True-RMS-Messgerät richtig."]
  ],
  s3:[
@@ -453,7 +456,7 @@ const KARTEN = {
   ["Zwei Regeln für eine gute Darstellung?","Signal möglichst groß, aber nicht abgeschnitten · mindestens eine ganze Periode sichtbar"]
  ],
  s4:[
-  ["Was stellt die Länge des drehenden Zeigers dar?","Den Spitzenwert û."],
+  ["Was stellt die Länge des drehenden Zeigers dar?","Den Spitzenwert u<sub>s</sub>."],
   ["In welche Richtung dreht sich der Zeiger?","Gegen den Uhrzeigersinn (mathematisch positiv), Start bei 0° waagrecht nach rechts."],
   ["Wie entsteht ein Punkt im Liniendiagramm?","Waagrechte Hilfslinie von der Zeigerspitze bis zur senkrechten Linie beim gleichen Winkel α – der Schnittpunkt ist u."],
   ["Was entspricht einer vollen Umdrehung?","360° = 2π = eine Periodendauer T"],
@@ -462,9 +465,9 @@ const KARTEN = {
  ],
  s5:[
   ["Was ist der Augenblickswert (Momentanwert)?","Der Wert der Spannung zu einem bestimmten Zeitpunkt – wie ein Foto der Kurve."],
-  ["Formel für den Augenblickswert?","u = û · sin α"],
+  ["Formel für den Augenblickswert?","u = u<sub>s</sub> · sin α"],
   ["Wie rechnest du den Zeitpunkt t in den Winkel α um?","α = t / T · 360°<br>(Anteil der Periode · 360°)"],
-  ["Wie groß ist u nach T/4, T/2 und 3T/4?","T/4 → 90° → u = û<br>T/2 → 180° → u = 0<br>3T/4 → 270° → u = −û"],
+  ["Wie groß ist u nach T/4, T/2 und 3T/4?","T/4 → 90° → u = u<sub>s</sub><br>T/2 → 180° → u = 0<br>3T/4 → 270° → u = −u<sub>s</sub>"],
   ["Wann ist der Augenblickswert negativ?","Zwischen 180° und 360° (zweite Halbperiode), weil sin α dort negativ ist."]
  ],
  s6:[
@@ -479,7 +482,7 @@ const KARTEN = {
   ["Was gibt die Kreisfrequenz ω an?","Den Winkel im Bogenmaß, den der Zeiger in einer Sekunde überstreicht."],
   ["Formel und Einheit der Kreisfrequenz?","ω = 2 · π · f, Einheit 1/s (rad/s)"],
   ["Kreisfrequenz der Netzspannung?","ω = 2 · π · 50 Hz = 314,16 1/s"],
-  ["Augenblickswert mit ω?","u = û · sin(ω · t) – Taschenrechner auf RAD"],
+  ["Augenblickswert mit ω?","u = u<sub>s</sub> · sin(ω · t) – Taschenrechner auf RAD"],
   ["Wie berechnest du f aus ω?","f = ω / (2 · π)"]
  ],
  s8:[
@@ -499,27 +502,27 @@ const QUIZ = {
   {typ:"mc",k:"IA1",f:"Welche Aussage beschreibt eine Wechselspannung?",o:["Wert und Polarität ändern sich periodisch.","Nur der Wert ändert sich, die Polarität bleibt gleich.","Wert und Polarität bleiben immer gleich."],r:0,e:"Wechselspannung ändert periodisch Wert <b>und</b> Polarität."},
   {typ:"zuord",k:"IA1",f:"Ordne den Spannungsquellen die Spannungsart zu.",p:[["Akku im Akkuschrauber","Gleichspannung"],["Schutzkontaktsteckdose","Wechselspannung"],["Brückengleichrichter ohne Glättungskondensator","Mischspannung"],["Hausanschluss L1, L2, L3","Drehstrom"]],e:"Der Brückengleichrichter liefert eine pulsierende Gleichspannung – sie enthält Gleich- und Wechselanteil."},
   {typ:"mc",k:"IA2",f:"Woran erkennst du im Liniendiagramm eine reine Wechselgröße?",o:["Die Kurve ist immer sinusförmig.","Die Flächen über und unter der Nulllinie sind gleich groß.","Der Spitzenwert ist größer als 10 V."],r:1,e:"Auch Rechteck- und Dreieckspannungen sind Wechselgrößen – entscheidend ist, dass der Mittelwert null ist."},
-  {typ:"mc",k:"IA2",f:"Ein Signal schwankt zwischen +2 V und +8 V. Welche Spannungsart liegt vor?",o:["reine Wechselspannung","Mischspannung","reine Gleichspannung"],r:1,e:"Gleichanteil 5 V plus Wechselanteil mit û = 3 V → Mischspannung."},
-  {typ:"zahl",k:"IA3",f:"Eine Mischspannung schwankt zwischen +1 V und +9 V. Wie groß ist der Gleichanteil?",l:5,tol:0,einheit:"V",e:"Gleichanteil = (9 V + 1 V) / 2 = 5 V. Der Wechselanteil hat û = 4 V."},
+  {typ:"mc",k:"IA2",f:"Ein Signal schwankt zwischen +2 V und +8 V. Welche Spannungsart liegt vor?",o:["reine Wechselspannung","Mischspannung","reine Gleichspannung"],r:1,e:"Gleichanteil 5 V plus Wechselanteil mit u<sub>s</sub> = 3 V → Mischspannung."},
+  {typ:"zahl",k:"IA3",f:"Eine Mischspannung schwankt zwischen +1 V und +9 V. Wie groß ist der Gleichanteil?",l:5,tol:0,einheit:"V",e:"Gleichanteil = (9 V + 1 V) / 2 = 5 V. Der Wechselanteil hat u<sub>s</sub> = 4 V."},
   {typ:"mc",k:"IA1",f:"Um wie viel Grad sind die drei Spannungen im Drehstromnetz gegeneinander verschoben?",o:["90°","120°","180°"],r:1,e:"360° / 3 = 120°."}
  ],
  s2:[
   {typ:"zahl",k:"IA3",f:"Eine Wechselspannung hat die Periodendauer T = 4 ms. Berechne die Frequenz.",l:250,tol:0.5,einheit:"Hz",e:"f = 1 / T = 1 / 0,004 s = 250 Hz"},
   {typ:"zahl",k:"IA3",f:"Ein Signal hat f = 2,5 kHz. Berechne die Periodendauer in µs.",l:400,tol:0.5,einheit:"µs",e:"T = 1 / f = 1 / 2500 Hz = 0,0004 s = 400 µs"},
-  {typ:"zahl",k:"IA3",f:"Ein Multimeter zeigt an einer sinusförmigen Spannung 12 V an. Berechne den Spitzenwert.",l:16.97,tol:1,einheit:"V",e:"Das Multimeter zeigt den Effektivwert: û = U · √2 = 12 V · 1,414 = 16,97 V"},
-  {typ:"zahl",k:"IA3",f:"Sinusspannung mit U<sub>SS</sub> = 50 V. Berechne den Effektivwert.",l:17.68,tol:1,einheit:"V",e:"û = 50 V / 2 = 25 V · U = 25 V / 1,414 = 17,68 V"},
-  {typ:"zahl",k:"IA3",f:"Dreieckspannung mit û = 9 V. Berechne den Effektivwert.",l:5.196,tol:1,einheit:"V",e:"U = û / √3 = 9 V / 1,732 = 5,20 V"},
+  {typ:"zahl",k:"IA3",f:"Ein Multimeter zeigt an einer sinusförmigen Spannung 12 V an. Berechne den Spitzenwert.",l:16.97,tol:1,einheit:"V",e:"Das Multimeter zeigt den Effektivwert: u<sub>s</sub> = U · √2 = 12 V · 1,414 = 16,97 V"},
+  {typ:"zahl",k:"IA3",f:"Sinusspannung mit u<sub>ss</sub> = 50 V. Berechne den Effektivwert.",l:17.68,tol:1,einheit:"V",e:"u<sub>s</sub> = 50 V / 2 = 25 V · U = 25 V / 1,414 = 17,68 V"},
+  {typ:"zahl",k:"IA3",f:"Dreieckspannung mit u<sub>s</sub> = 9 V. Berechne den Effektivwert.",l:5.196,tol:1,einheit:"V",e:"U = u<sub>s</sub> / √3 = 9 V / 1,732 = 5,20 V"},
   {typ:"mc",k:"IA2",f:"Was gibt der Effektivwert einer Wechselspannung an?",o:["den größten Wert der Spannung","den Wert einer Gleichspannung mit gleicher Wärmewirkung an einem Widerstand","den Mittelwert über eine halbe Periode"],r:1,e:"Gleiche Wärmewirkung wie eine Gleichspannung gleichen Werts."},
-  {typ:"mc",k:"IA1",f:"Wie groß ist der Crestfaktor einer symmetrischen Rechteckspannung?",o:["1","1,414","1,732"],r:0,e:"Beim Rechteck ist die Spannung immer ±û → U = û, k = 1."},
+  {typ:"mc",k:"IA1",f:"Wie groß ist der Crestfaktor einer symmetrischen Rechteckspannung?",o:["1","1,414","1,732"],r:0,e:"Beim Rechteck ist die Spannung immer ±u<sub>s</sub> → U = u<sub>s</sub>, k = 1."},
   {typ:"mc",k:"IA2",f:"Du misst an der Steckdose mit dem Multimeter 230 V. Welcher Wert ist das?",o:["Spitzenwert","Spitze-Spitze-Wert","Effektivwert"],r:2,e:"Multimeter zeigen den Effektivwert. Der Spitzenwert ist 325 V."},
-  {typ:"zahl",k:"IA3",f:"Berechne den Spitze-Spitze-Wert der Netzspannung (230 V, Sinus).",l:650.5,tol:0.5,einheit:"V",e:"û = 230 V · 1,414 = 325,3 V · U<sub>SS</sub> = 2 · 325,3 V = 650,5 V"},
-  {typ:"zuord",k:"IA1",f:"Ordne die Formelzeichen zu.",p:[["T","Periodendauer"],["f","Frequenz"],["û","Spitzenwert"],["U","Effektivwert"],["u","Augenblickswert"]],e:"Kleinbuchstabe = Augenblickswert, Dach = Spitzenwert, Großbuchstabe = Effektivwert."}
+  {typ:"zahl",k:"IA3",f:"Berechne den Spitze-Spitze-Wert der Netzspannung (230 V, Sinus).",l:650.5,tol:0.5,einheit:"V",e:"u<sub>s</sub> = 230 V · 1,414 = 325,3 V · u<sub>ss</sub> = 2 · 325,3 V = 650,5 V"},
+  {typ:"zuord",k:"IA1",f:"Ordne die Formelzeichen zu.",p:[["T","Periodendauer"],["f","Frequenz"],["u<sub>s</sub>","Spitzenwert"],["U","Effektivwert"],["u","Augenblickswert"]],e:"Kleinbuchstabe u = Augenblickswert, Index s = Spitzenwert, Großbuchstabe U = Effektivwert."}
  ],
  s3:[
-  {typ:"zahl",k:"IB2",f:"Bestimme den Spitzenwert û.",bild:()=>osziSVG({vd:5,td:0.002,ch:[{form:"sin",A:3,T:5}]}),l:15,tol:1,einheit:"V",e:"3 Div · 5 V/Div = 15 V"},
+  {typ:"zahl",k:"IB2",f:"Bestimme den Spitzenwert u<sub>s</sub>.",bild:()=>osziSVG({vd:5,td:0.002,ch:[{form:"sin",A:3,T:5}]}),l:15,tol:1,einheit:"V",e:"3 Div · 5 V/Div = 15 V"},
   {typ:"zahl",k:"IB2",f:"Bestimme die Frequenz.",bild:()=>osziSVG({vd:0.5,td:0.0002,ch:[{form:"sin",A:2,T:4}]}),l:1250,tol:1,einheit:"Hz",e:"T = 4 Div · 0,2 ms/Div = 0,8 ms · f = 1 / 0,8 ms = 1250 Hz"},
-  {typ:"zahl",k:"IB2",f:"Bestimme den Effektivwert der Sinusspannung.",bild:()=>osziSVG({vd:0.1,td:0.00005,ch:[{form:"sin",A:3.5,T:8}]}),l:0.2475,tol:2,einheit:"V",e:"û = 3,5 Div · 0,1 V/Div = 0,35 V · U = 0,35 V / 1,414 = 0,247 V"},
-  {typ:"zahl",k:"IB2",f:"Bestimme den Effektivwert der Rechteckspannung.",bild:()=>osziSVG({vd:2,td:0.001,ch:[{form:"rechteck",A:2.5,T:5}]}),l:5,tol:1,einheit:"V",e:"û = 2,5 Div · 2 V/Div = 5 V · beim Rechteck ist U = û = 5 V"},
+  {typ:"zahl",k:"IB2",f:"Bestimme den Effektivwert der Sinusspannung.",bild:()=>osziSVG({vd:0.1,td:0.00005,ch:[{form:"sin",A:3.5,T:8}]}),l:0.2475,tol:2,einheit:"V",e:"u<sub>s</sub> = 3,5 Div · 0,1 V/Div = 0,35 V · U = 0,35 V / 1,414 = 0,247 V"},
+  {typ:"zahl",k:"IB2",f:"Bestimme den Effektivwert der Rechteckspannung.",bild:()=>osziSVG({vd:2,td:0.001,ch:[{form:"rechteck",A:2.5,T:5}]}),l:5,tol:1,einheit:"V",e:"u<sub>s</sub> = 2,5 Div · 2 V/Div = 5 V · beim Rechteck ist U = u<sub>s</sub> = 5 V"},
   {typ:"mc",k:"IA1",f:"Was stellst du mit dem Drehknopf VOLTS/DIV (Vertical Scale) ein?",o:["die Zeit pro Kästchen","die Spannung pro Kästchen senkrecht","die Triggerschwelle"],r:1,e:"V/Div = Spannung je Kästchen in senkrechter Richtung."},
   {typ:"mc",k:"IA2",f:"Du misst mit einem Tastkopf 10:1, am Oszilloskop ist aber „1x“ eingestellt. Was passiert?",o:["Die Spannung wird zehnmal zu groß angezeigt.","Die Spannung wird zehnmal zu klein angezeigt.","Die Frequenz wird falsch angezeigt."],r:1,e:"Der Tastkopf teilt durch 10 – das Gerät muss das mit „10x“ wieder ausgleichen."},
   {typ:"mc",k:"IC2",f:"Warum darfst du die Netzspannung nicht mit einem normalen Tastkopf direkt messen?",o:["Weil das Oszilloskop nur Gleichspannung misst.","Weil die Tastkopfmasse am Schutzleiter liegt und ein Kurzschluss entstehen kann.","Weil 50 Hz zu langsam für das Oszilloskop sind."],r:1,e:"Nur mit Differenztastkopf oder Trenntransformator messen."},
@@ -527,24 +530,24 @@ const QUIZ = {
   {typ:"mc",k:"IA2",f:"Auf dem Schirm sind 15 Perioden dicht gedrängt. Was stellst du ein?",o:["s/Div kleiner stellen","s/Div größer stellen","V/Div größer stellen"],r:0,e:"Weniger Zeit pro Kästchen → die Kurve wird auseinandergezogen."}
  ],
  s4:[
-  {typ:"mc",k:"IA2",f:"Was entspricht im Zeigerdiagramm dem Augenblickswert u?",o:["die Länge des Zeigers","die Höhe der Zeigerspitze über der waagrechten Achse","der Winkel des Zeigers"],r:1,e:"u = û · sin α ist die senkrechte Projektion der Zeigerspitze."},
+  {typ:"mc",k:"IA2",f:"Was entspricht im Zeigerdiagramm dem Augenblickswert u?",o:["die Länge des Zeigers","die Höhe der Zeigerspitze über der waagrechten Achse","der Winkel des Zeigers"],r:1,e:"u = u<sub>s</sub> · sin α ist die senkrechte Projektion der Zeigerspitze."},
   {typ:"mc",k:"IA1",f:"In welche Richtung dreht sich der Zeiger?",o:["im Uhrzeigersinn","gegen den Uhrzeigersinn","abwechselnd hin und her"],r:1,e:"Mathematisch positiv, also gegen den Uhrzeigersinn."},
   {typ:"mc",k:"IA2",f:"Eine volle Umdrehung des Zeigers entspricht …",o:["einer halben Periode","einer Periodendauer T","der Frequenz f"],r:1,e:"360° = eine vollständige Schwingung = T."},
-  {typ:"zahl",k:"IA3",f:"Ein Zeiger mit û = 20 V steht bei α = 30°. Wie groß ist der Augenblickswert?",l:10,tol:1,einheit:"V",e:"u = 20 V · sin 30° = 20 V · 0,5 = 10 V"},
+  {typ:"zahl",k:"IA3",f:"Ein Zeiger mit u<sub>s</sub> = 20 V steht bei α = 30°. Wie groß ist der Augenblickswert?",l:10,tol:1,einheit:"V",e:"u = 20 V · sin 30° = 20 V · 0,5 = 10 V"},
   {typ:"zahl",k:"IA3",f:"Die Kurve u₂ läuft der Kurve u₁ um Δt = 1,5 ms hinterher. Die Periodendauer ist T = 12 ms. Berechne φ.",l:45,tol:1,einheit:"°",e:"φ = Δt / T · 360° = 1,5 ms / 12 ms · 360° = 45°"},
   {typ:"mc",k:"IA2",f:"Der Zeiger u₂ liegt in Drehrichtung 60° vor dem Zeiger u₁. Welche Aussage stimmt?",o:["u₂ eilt u₁ um 60° vor.","u₂ eilt u₁ um 60° nach.","u₁ und u₂ sind in Phase."],r:0,e:"Wer in Drehrichtung vorne liegt, eilt vor."},
   {typ:"mc",k:"IA2",f:"Welche Aussage passt zum Liniendiagramm?",bild:()=>linienSVG(-90),o:["u₂ eilt u₁ um 90° vor.","u₂ eilt u₁ um 90° nach.","u₂ eilt u₁ um 180° nach."],r:1,e:"u₂ erreicht seinen Nulldurchgang 90° später (weiter rechts) → u₂ eilt nach."},
   {typ:"mc",k:"IA2",f:"Welche Aussage passt zum Liniendiagramm?",bild:()=>linienSVG(45),o:["u₂ eilt u₁ um 45° vor.","u₂ eilt u₁ um 45° nach.","u₂ eilt u₁ um 135° vor."],r:0,e:"u₂ ist 45° nach links verschoben – es erreicht alles früher → u₂ eilt vor."},
-  {typ:"mc",k:"IA1",f:"Bei welchem Winkel erreicht u = û · sin α den negativen Spitzenwert?",o:["180°","270°","360°"],r:1,e:"sin 270° = −1 → u = −û."}
+  {typ:"mc",k:"IA1",f:"Bei welchem Winkel erreicht u = u<sub>s</sub> · sin α den negativen Spitzenwert?",o:["180°","270°","360°"],r:1,e:"sin 270° = −1 → u = −u<sub>s</sub>."}
  ],
  s5:[
   {typ:"mc",k:"IA1",f:"Was versteht man unter dem Augenblickswert?",o:["den größten Wert der Spannung","den Wert der Spannung zu einem bestimmten Zeitpunkt","den Wert mit gleicher Wärmewirkung"],r:1,e:"Augenblickswert = Momentanwert = Wert in einem Moment."},
-  {typ:"zahl",k:"IA3",f:"û = 20 V. Berechne den Augenblickswert bei α = 45°.",l:14.142,tol:1,einheit:"V",e:"u = 20 V · sin 45° = 20 V · 0,7071 = 14,14 V"},
+  {typ:"zahl",k:"IA3",f:"u<sub>s</sub> = 20 V. Berechne den Augenblickswert bei α = 45°.",l:14.142,tol:1,einheit:"V",e:"u = 20 V · sin 45° = 20 V · 0,7071 = 14,14 V"},
   {typ:"zahl",k:"IA3",f:"f = 1 kHz. Welchen Winkel α in Grad hat der Zeiger nach t = 0,125 ms?",l:45,tol:0.5,einheit:"°",e:"T = 1 / 1000 Hz = 1 ms · α = 0,125 ms / 1 ms · 360° = 45°"},
-  {typ:"zahl",k:"IA3",f:"û = 325 V, f = 50 Hz. Berechne den Augenblickswert nach t = 3 ms.",l:262.93,tol:1,einheit:"V",e:"T = 20 ms · α = 3 ms / 20 ms · 360° = 54° · u = 325 V · sin 54° = 262,9 V"},
-  {typ:"zahl",k:"IA3",f:"û = 12 V. Berechne den Augenblickswert bei α = 210°.",l:-6,tol:1,einheit:"V",e:"u = 12 V · sin 210° = 12 V · (−0,5) = −6 V – das Minus gehört dazu!"},
-  {typ:"zahl",k:"IA3",f:"û = 10 V, f = 500 Hz. Berechne den Augenblickswert nach t = 1,5 ms.",l:-10,tol:1,einheit:"V",e:"T = 2 ms · α = 1,5 ms / 2 ms · 360° = 270° · u = 10 V · sin 270° = −10 V"},
-  {typ:"mc",k:"IA2",f:"Wie groß ist der Augenblickswert nach einer Viertelperiode (t = T/4)?",o:["0 V","û","−û"],r:1,e:"T/4 entspricht 90°, sin 90° = 1 → u = û."},
+  {typ:"zahl",k:"IA3",f:"u<sub>s</sub> = 325 V, f = 50 Hz. Berechne den Augenblickswert nach t = 3 ms.",l:262.93,tol:1,einheit:"V",e:"T = 20 ms · α = 3 ms / 20 ms · 360° = 54° · u = 325 V · sin 54° = 262,9 V"},
+  {typ:"zahl",k:"IA3",f:"u<sub>s</sub> = 12 V. Berechne den Augenblickswert bei α = 210°.",l:-6,tol:1,einheit:"V",e:"u = 12 V · sin 210° = 12 V · (−0,5) = −6 V – das Minus gehört dazu!"},
+  {typ:"zahl",k:"IA3",f:"u<sub>s</sub> = 10 V, f = 500 Hz. Berechne den Augenblickswert nach t = 1,5 ms.",l:-10,tol:1,einheit:"V",e:"T = 2 ms · α = 1,5 ms / 2 ms · 360° = 270° · u = 10 V · sin 270° = −10 V"},
+  {typ:"mc",k:"IA2",f:"Wie groß ist der Augenblickswert nach einer Viertelperiode (t = T/4)?",o:["0 V","u<sub>s</sub>","−u<sub>s</sub>"],r:1,e:"T/4 entspricht 90°, sin 90° = 1 → u = u<sub>s</sub>."},
   {typ:"mc",k:"IA2",f:"Zwischen welchen Winkeln ist der Augenblickswert negativ?",o:["0° bis 180°","90° bis 270°","180° bis 360°"],r:2,e:"In der zweiten Halbperiode ist sin α negativ."}
  ],
  s6:[
@@ -562,7 +565,7 @@ const QUIZ = {
   {typ:"zahl",k:"IA3",f:"Berechne die Kreisfrequenz ω für f = 60 Hz.",l:376.99,tol:0.5,einheit:"1/s",e:"ω = 2 · π · 60 Hz = 376,99 1/s"},
   {typ:"zahl",k:"IA3",f:"Ein Signal hat ω = 6283 1/s. Berechne die Frequenz.",l:1000,tol:0.5,einheit:"Hz",e:"f = ω / (2 · π) = 6283 1/s / 6,283 = 1000 Hz"},
   {typ:"mc",k:"IA2",f:"Ein Zeiger macht 2 Umdrehungen pro Sekunde. Wie groß ist ω?",o:["2 1/s","12,57 1/s","720 1/s"],r:1,e:"ω = 2 · π · 2 Hz = 4π = 12,57 1/s (720 wäre der Winkel in Grad pro Sekunde)."},
-  {typ:"zahl",k:"IA3",f:"û = 10 V, f = 50 Hz. Berechne u nach t = 2,5 ms mit u = û · sin(ω · t).",l:7.071,tol:1,einheit:"V",e:"ω · t = 314,16 1/s · 0,0025 s = 0,785 rad · u = 10 V · sin(0,785 rad) = 7,07 V"},
+  {typ:"zahl",k:"IA3",f:"u<sub>s</sub> = 10 V, f = 50 Hz. Berechne u nach t = 2,5 ms mit u = u<sub>s</sub> · sin(ω · t).",l:7.071,tol:1,einheit:"V",e:"ω · t = 314,16 1/s · 0,0025 s = 0,785 rad · u = 10 V · sin(0,785 rad) = 7,07 V"},
   {typ:"mc",k:"IA2",f:"Wie oft erreicht eine 50-Hz-Spannung in einer Sekunde den positiven Spitzenwert?",o:["25-mal","50-mal","100-mal"],r:1,e:"Einmal pro Periode → 50-mal pro Sekunde."}
  ],
  s8:[
@@ -674,7 +677,7 @@ function seiteStation(id,tab="info"){
   <div id="inhalt"></div>
  </div>`;
  stopZeiger();
- if(tab==="info"){ $("#inhalt").innerHTML=INFO[id]()+`<p><button class="btn" onclick="stationTab('${id}','karten')">Weiter zu den Karteikarten →</button></p>`; if(s.zeiger) zeigerLabor("zl"); if(s.init) window[s.init]("viz"); }
+ if(tab==="info"){ $("#inhalt").innerHTML=INFO[id]()+(ALLTAG[id]||"")+`<p><button class="btn" onclick="stationTab('${id}','karten')">Weiter zu den Karteikarten →</button></p>`; if(s.zeiger) zeigerLabor("zl"); if(s.init) window[s.init]("viz"); if($("#lineal")) linealTrick("lineal"); if($("#gen")) generatorAnim("gen"); }
  else if(tab==="karten") karteikarten(id);
  else if(tab==="quiz") quizStart(id,QUIZ[id],"inhalt",id);
  else if(s.oszi) osziTrainer("inhalt");
@@ -687,7 +690,7 @@ function stationTab(id,t){window.scrollTo(0,0);seiteStation(id,t);}
    ZEIGER-LABOR (Animation)
    ========================================================= */
 let ZL=null;
-function stopZeiger(){if(ZL&&ZL.raf){cancelAnimationFrame(ZL.raf);ZL.raf=null;} if(OM&&OM.raf){cancelAnimationFrame(OM.raf);OM.raf=null;OM.lauf=false;} if(WE&&WE.raf){cancelAnimationFrame(WE.raf);WE.raf=null;WE.lauf=false;}}
+function stopZeiger(){ if(typeof LT!=="undefined"&&LT){ if(LT.raf)cancelAnimationFrame(LT.raf); LT.raf=null; LT.lauf=false;} if(typeof GE!=="undefined"&&GE){ if(GE.raf)cancelAnimationFrame(GE.raf); GE.raf=null; GE.lauf=false;}if(ZL&&ZL.raf){cancelAnimationFrame(ZL.raf);ZL.raf=null;} if(OM&&OM.raf){cancelAnimationFrame(OM.raf);OM.raf=null;OM.lauf=false;} if(WE&&WE.raf){cancelAnimationFrame(WE.raf);WE.raf=null;WE.lauf=false;}}
 function zeigerLabor(ziel){
  stopZeiger();
  ZL={alpha:0,lauf:false,tempo:60,zwei:false,phi:-60,a2:70,hilf:true,u1:10,f:50,achse:"grad",punkte:[],raf:null,last:null};
@@ -701,14 +704,14 @@ function zeigerLabor(ziel){
   <label><input type="checkbox" checked onchange="ZL.hilf=this.checked;zlZeichne()"> Hilfslinien alle 30°</label>
  </div>
  <div class="regler">
-  <label>û₁ = <input type="text" inputmode="decimal" value="10" style="width:70px" onchange="ZL.u1=zahl(this.value)||10;zlZeichne()"> V</label>
+  <label><span>u<sub>s1</sub> =</span> <input type="text" inputmode="decimal" value="10" style="width:70px" onchange="ZL.u1=zahl(this.value)||10;zlZeichne()"> V</label>
   <label>f = <input type="text" inputmode="decimal" value="50" style="width:70px" onchange="ZL.f=zahl(this.value)||50;zlZeichne()"> Hz</label>
   <label>x-Achse <select onchange="ZL.achse=this.value;zlZeichne()"><option value="grad">nur Winkel α in °</option><option value="zeit">zusätzlich Zeit t in ms</option></select></label>
  </div>
  <div class="regler" style="background:var(--rot-hell);padding:8px 10px;border-radius:8px">
   <label><input type="checkbox" onchange="ZL.zwei=this.checked;zlZeichne()"> <b>zweiter Zeiger u₂</b></label>
   <label>φ = <input type="range" min="-180" max="180" step="15" value="-60" oninput="ZL.phi=+this.value;this.nextElementSibling.textContent=this.value+'°';zlZeichne()"><span>-60°</span></label>
-  <label>û₂ = <input type="range" min="30" max="100" step="10" value="70" oninput="ZL.a2=+this.value;this.nextElementSibling.textContent=this.value+' % von û₁';zlZeichne()"><span>70 % von û₁</span></label>
+  <label><span>u<sub>s2</sub> =</span> <input type="range" min="30" max="100" step="10" value="70" oninput="ZL.a2=+this.value;this.nextElementSibling.innerHTML=this.value+' % von u<sub>s1</sub>';zlZeichne()"><span>70 % von u<sub>s1</sub></span></label>
  </div>
  <div class="anzeige" id="zanz"></div>`;
  zlZeichne();
@@ -745,8 +748,8 @@ function zlZeichne(){
   if(ZL.achse==="zeit"&&k%90===0) g+=`<text x="${x}" y="${cy+R+28}" font-size="10" text-anchor="middle" fill="#555">${de(k/360*T,2)} ms</text>`;
   g+=`<line x1="${x}" y1="${cy-R}" x2="${x}" y2="${cy+R}" stroke="#eee"/>`;}
  if(ZL.achse==="zeit") g+=`<text x="${x0+W}" y="${cy+R+42}" font-size="10" text-anchor="end" fill="#555">t in ms (T = ${de(T,2)} ms)</text>`;
- g+=`<line x1="${x0-4}" y1="${cy-R}" x2="${x0+W}" y2="${cy-R}" stroke="#cfe0f5" stroke-dasharray="3 3"/><text x="${x0-8}" y="${cy-R+4}" font-size="11" text-anchor="end" fill="#1565c0">û₁</text>`;
- g+=`<line x1="${x0-4}" y1="${cy+R}" x2="${x0+W}" y2="${cy+R}" stroke="#cfe0f5" stroke-dasharray="3 3"/><text x="${x0-8}" y="${cy+R+4}" font-size="11" text-anchor="end" fill="#1565c0">−û₁</text>`;
+ g+=`<line x1="${x0-4}" y1="${cy-R}" x2="${x0+W}" y2="${cy-R}" stroke="#cfe0f5" stroke-dasharray="3 3"/><text x="${x0-8}" y="${cy-R+4}" font-size="11" text-anchor="end" fill="#1565c0">u<tspan font-size="8" dy="3">s1</tspan></text>`;
+ g+=`<line x1="${x0-4}" y1="${cy+R}" x2="${x0+W}" y2="${cy+R}" stroke="#cfe0f5" stroke-dasharray="3 3"/><text x="${x0-8}" y="${cy+R+4}" font-size="11" text-anchor="end" fill="#1565c0">−u<tspan font-size="8" dy="3">s1</tspan></text>`;
  // Hilfslinien 30°-Konstruktion
  if(ZL.hilf){
   for(let k=0;k<=a+1e-6&&k<=360;k+=30){
@@ -785,8 +788,8 @@ function zlZeichne(){
  svg.innerHTML=g;
  const u1=ZL.u1*Math.sin(a*RAD), u2=ZL.u1*ZL.a2/100*Math.sin((a+phi)*RAD);
  $("#zanz").innerHTML=`<div>Winkel α<br><b>${de(a,0)}°</b></div><div>Zeit t<br><b>${de(a/360*T,2)} ms</b></div><div>sin α<br><b>${de(Math.sin(a*RAD),3)}</b></div>
-  <div style="background:var(--blau-hell)">u₁ = û₁ · sin α<br><b>${de(u1,2)} V</b></div>`+
-  (ZL.zwei?`<div style="background:var(--rot-hell)">u₂ = û₂ · sin(α ${phi<0?'−':'+'} ${Math.abs(phi)}°)<br><b>${de(u2,2)} V</b></div><div style="background:var(--gruen-hell)">u₂ eilt u₁ ${phi===0?'– in Phase –':(phi>0?'um '+phi+'° <b>vor</b>':'um '+(-phi)+'° <b>nach</b>')}</div>`:"");
+  <div style="background:var(--blau-hell)">u₁ = u<sub>s1</sub> · sin α<br><b>${de(u1,2)} V</b></div>`+
+  (ZL.zwei?`<div style="background:var(--rot-hell)">u₂ = u<sub>s2</sub> · sin(α ${phi<0?'−':'+'} ${Math.abs(phi)}°)<br><b>${de(u2,2)} V</b></div><div style="background:var(--gruen-hell)">u₂ eilt u₁ ${phi===0?'– in Phase –':(phi>0?'um '+phi+'° <b>vor</b>':'um '+(-phi)+'° <b>nach</b>')}</div>`:"");
 }
 
 function seiteZeiger(){
@@ -794,7 +797,7 @@ function seiteZeiger(){
  <p>Beobachte, wie der drehende Zeiger die Sinuskurve zeichnet. Probiere aus: Was passiert mit der roten Kurve u₂, wenn du φ positiv oder negativ einstellst?</p>
  <div id="zl"></div>
  <h3>Forscherauftrag</h3>
- <ol><li>Stelle û₁ = 20 V ein und schalte auf „+30°“. Lies die Augenblickswerte bei 30°, 60°, 90° und 210° ab und prüfe sie mit u = û · sin α.</li>
+ <ol><li>Stelle u<sub>s1</sub> = 20 V ein und schalte auf „+30°“. Lies die Augenblickswerte bei 30°, 60°, 90° und 210° ab und prüfe sie mit u = u<sub>s</sub> · sin α.</li>
  <li>Schalte die Zeitachse ein und stelle f = 50 Hz ein. Nach wie vielen ms ist der Spitzenwert erreicht?</li>
  <li>Schalte u₂ ein. Stelle φ = −90° ein. Beschreibe in einem Satz, woran du im Liniendiagramm erkennst, dass u₂ nacheilt.</li></ol>
  <p><button class="btn zweit" onclick="zeige('s4')">Zur Station Zeigerdiagramm →</button></p></div>`;
@@ -813,8 +816,8 @@ function augenExplorer(ziel){
  document.getElementById(ziel).innerHTML=`
  <div class="regler"><b>Beispiel:</b>
   <button class="btn zweit klein" onclick="aeSet(325.27,50)">Netzspannung 230 V / 50 Hz</button>
-  <button class="btn zweit klein" onclick="aeSet(5,1000)">Signal û = 5 V / 1 kHz</button>
-  <label>û = <input type="text" id="aeu" inputmode="decimal" value="325,27" style="width:80px" onchange="AE.u=zahl(this.value)||1;aeZeichne()"> V</label>
+  <button class="btn zweit klein" onclick="aeSet(5,1000)">Signal u<sub>s</sub> = 5 V / 1 kHz</button>
+  <label><span>u<sub>s</sub> =</span> <input type="text" id="aeu" inputmode="decimal" value="325,27" style="width:80px" onchange="AE.u=zahl(this.value)||1;aeZeichne()"> V</label>
   <label>f = <input type="text" id="aef" inputmode="decimal" value="50" style="width:80px" onchange="AE.f=zahl(this.value)||1;aeZeichne()"> Hz</label></div>
  <svg id="aesvg" class="szene" viewBox="0 0 780 300" aria-label="Augenblickswert"></svg>
  <div class="regler"><label style="flex:1"><b>Zeitpunkt t</b> <input type="range" id="aet" min="0" max="100" step="0.5" value="10" oninput="AE.p=+this.value;aeZeichne()" style="flex:1;width:auto;min-width:220px"></label>
@@ -1395,6 +1398,147 @@ function ptPruefen(){
  $("#ptfb").innerHTML=`<div class="feedback ${ok?'ok':'nein'}"><b>${ok?'Richtig!':'Noch nicht.'}</b> ${erkl}</div>`;
 }
 
+
+/* =========================================================
+   ALLTAGSBEISPIELE „Kennst du das?“ + Animationen
+   ========================================================= */
+const ALLTAG={
+s1:`<div class="alltag"><b>💡 Kennst du das?</b>
+ <ul><li><b>Fahrradkette und Säge:</b> Bei Gleichstrom bewegen sich die Elektronen wie eine Fahrradkette immer in dieselbe Richtung. Bei Wechselstrom pendeln sie wie das Sägeblatt einer Handsäge nur hin und her – und trotzdem wird Arbeit verrichtet, das Holz wird durchgesägt.</li>
+ <li><b>Handy-Zeitlupe:</b> Filme eine einfache LED-Lampe am Netz mit der Zeitlupe deines Handys. Oft siehst du ein Flackern: Die Lampe wird 100-mal pro Sekunde heller und dunkler – zweimal pro Periode der 50-Hz-Netzspannung.</li></ul></div>`,
+s2:`<div class="alltag"><b>💡 Kennst du das?</b>
+ <ul><li><b>Periodendauer und Frequenz:</b> Eine <b>Schaukel</b> braucht für einmal hin und zurück etwa 3 s (T = 3 s, f ≈ 0,33 Hz). Dein <b>Puls</b> in Ruhe: etwa 60 Schläge pro Minute = 1 Hz. Der <b>Kammerton A</b> beim Stimmen einer Gitarre: 440 Schwingungen pro Sekunde = 440 Hz.</li>
+ <li><b>Effektivwert und Wasserkocher:</b> Ein Wasserkocher wird an der Steckdose (230 V~) genauso heiß wie an einer gedachten Gleichspannung von 230 V. Deshalb steht auf dem Typenschild 230 V – obwohl die Spannung kurz bis 325 V hochgeht.</li>
+ <li><b>Spitzenwert im Alltag:</b> Bei <b>Ebbe und Flut</b> ist der höchste Wasserstand der Spitzenwert, der Unterschied zwischen Hoch- und Niedrigwasser der Spitze-Spitze-Wert (der Tidenhub). Eine Tide dauert etwa 12 Stunden 25 Minuten.</li></ul></div>`,
+s4:`<div class="alltag"><b>💡 Kennst du das? Alles eine Frage der Blickrichtung</b>
+ <p style="margin:6px 0">Halte ein Lineal so, dass es genau auf deinen Nachbarn zeigt. Er sieht nur die schmale Stirnseite – das Lineal scheint keine Länge zu haben. Stellst du das Lineal auf, sieht er die ganze Länge. Genau so entsteht aus dem drehenden Zeiger der Augenblickswert.</p>
+ <div id="lineal"></div>
+ <ul><li><b>Riesenrad:</b> Eine Gondel fährt gleichmäßig im Kreis. Ihre Höhe über dem Boden ändert sich aber sinusförmig – schaust du von weitem auf das Rad, siehst du nur noch ein Auf und Ab.</li>
+ <li><b>Schattenspiel:</b> Klebe einen Stift senkrecht auf einen Plattenspieler oder eine drehende Scheibe und beleuchte ihn von der Seite mit einer Taschenlampe. Der Schatten an der Wand fährt nur hin und her – sinusförmig.</li></ul></div>`,
+s5:`<div class="alltag"><b>💡 Kennst du das?</b>
+ <ul><li><b>Foto statt Video:</b> Die Sinuskurve ist das Video, der Augenblickswert ist ein Foto davon – der Wert genau in diesem einen Moment.</li>
+ <li><b>Tacho:</b> Der Tacho zeigt deine Geschwindigkeit <i>jetzt gerade</i> (Augenblickswert), nicht die Durchschnittsgeschwindigkeit der ganzen Fahrt.</li>
+ <li><b>Pegelstand:</b> „Wie hoch steht das Wasser im Hafen um 14:00 Uhr?“ ist dieselbe Frage wie „Wie groß ist u nach t = 2 ms?“ – du musst nur wissen, welcher Teil der Periode schon vorbei ist.</li></ul></div>`,
+s6:`<div class="alltag"><b>💡 Kennst du das?</b>
+ <ul><li><b>Schnur um die Dose (zum Ausprobieren):</b> Schneide eine Schnur genau so lang wie der Radius einer Dose ab und lege sie immer wieder um den Rand. Sie passt etwas mehr als 6-mal herum – genau 2π ≈ 6,28-mal. Ein Stück Rand von einer Schnurlänge ist 1 rad ≈ 57°.</li>
+ <li><b>Fahrrad:</b> Bei einer Umdrehung rollt das Rad genau seinen Umfang ab: U = 2 · π · r. Ein 28-Zoll-Rad (r ≈ 0,35 m) kommt pro Umdrehung etwa 2,2 m weit.</li>
+ <li><b>Pizza:</b> Der Winkel ist die Spitze des Stücks, das Bogenmaß ist die Länge des Rands – gemessen in „Pizza-Radien“.</li></ul></div>`,
+s7:`<div class="alltag"><b>💡 Kennst du das? Woher kommen die 50 Hz?</b>
+ <p style="margin:6px 0">Im Kraftwerk dreht eine Turbine den <b>Generator</b>. Ein zweipoliger Generator dreht sich mit <b>3000 Umdrehungen pro Minute</b> = 50 Umdrehungen pro Sekunde. Jede Umdrehung erzeugt eine Periode der Wechselspannung – daher f = 50 Hz und ω = 2π · 50 Hz = 314 1/s.</p>
+ <div id="gen"></div>
+ <ul><li><b>Waschmaschine:</b> Schleudern mit 1400 U/min → f = 1400 / 60 s = 23,3 Hz → ω = 2π · 23,3 Hz ≈ 147 1/s.</li>
+ <li><b>Sekundenzeiger:</b> eine Umdrehung pro Minute → f = 1/60 Hz → ω = 2π / 60 s ≈ 0,105 1/s.</li>
+ <li><b>Die Erde</b> dreht sich einmal am Tag: ω = 2π / 86 400 s ≈ 0,000073 1/s – sehr langsam, aber du bewegst dich in Bayern trotzdem mit ca. 1100 km/h um die Erdachse.</li></ul></div>`,
+s8:`<div class="alltag"><b>💡 Kennst du das?</b>
+ <ul><li><b>Stein ins Wasser:</b> Die Ringe laufen nach außen. Der Abstand von einem Wellenberg zum nächsten ist die Wellenlänge λ.</li>
+ <li><b>La-Ola-Welle im Stadion:</b> Jeder Zuschauer steht nur auf und setzt sich wieder hin – er bleibt an seinem Platz. Trotzdem läuft die Welle durchs ganze Stadion. Genau so wandert eine Welle, ohne dass sich etwas „mitbewegt“.</li>
+ <li><b>Gewitter:</b> Den Blitz siehst du sofort (Licht: 300 000 km/s), den Donner hörst du später (Schall: ca. 343 m/s). Zähle die Sekunden und teile durch 3 – das ist ungefähr die Entfernung in km.</li>
+ <li><b>Schall:</b> Der Kammerton A (440 Hz) hat in Luft eine Wellenlänge von λ = 343 m/s / 440 Hz ≈ 78 cm.</li></ul>
+ <details><summary><b>🍫 Freiwilliger Hausversuch: Lichtgeschwindigkeit mit Mikrowelle und Schokolade</b></summary>
+ <ol><li>Drehteller aus der Mikrowelle nehmen und einen umgedrehten Teller hineinstellen, damit sich nichts dreht.</li>
+ <li>Eine Tafel Schokolade (oder Marshmallows) darauflegen und ca. 15–20 s bei niedriger Leistung erwärmen – <b>nicht länger</b>, gut beobachten.</li>
+ <li>Die Schokolade schmilzt nur an einzelnen Stellen. Miss den Abstand zwischen zwei geschmolzenen Stellen: Er beträgt etwa λ/2 ≈ 6 cm.</li>
+ <li>Die Frequenz steht auf dem Typenschild (meist 2450 MHz). Rechne: c = λ · f = 2 · Abstand · f. Mit 6,1 cm: c = 0,122 m · 2 450 000 000 1/s ≈ 300 000 km/s.</li></ol>
+ <p class="klein">Nur mit Erlaubnis der Eltern. Keine Metallteile in die Mikrowelle legen und das Gerät nie leer betreiben.</p></details></div>`
+};
+
+/* ---------- Lineal-Trick ---------- */
+let LT=null;
+function linealTrick(ziel){
+ if(LT&&LT.raf)cancelAnimationFrame(LT.raf);
+ LT={a:0,lauf:false,raf:null,last:null,spur:[],ziel:null,schritt:0};
+ document.getElementById(ziel).innerHTML=`
+ <div class="regler" id="ltschr" style="margin:6px 0"></div>
+ <svg id="ltsvg" class="szene" viewBox="0 0 1040 400" aria-label="Lineal-Trick"></svg>
+ <div class="regler"><button class="btn" id="ltplay" onclick="ltPlay()">▶ Drehen</button><button class="btn zweit" onclick="ltNeu()">↺ Neu</button>
+  <label>Winkel α <input type="range" id="ltsl" min="0" max="360" value="0" oninput="ltSet(+this.value)"></label></div>
+ <div class="hinweis" id="lttxt" style="min-height:42px"></div>`;
+ ltSchritte(); ltZeichne();
+}
+const LT_S=[
+ [0,"1 · Lineal zeigt auf die Klasse","Das Lineal zeigt waagrecht genau auf die Klasse (α = 0°). Die Klasse sieht nur die Stirnseite – die sichtbare Höhe ist 0. Das ist der Augenblickswert u = 0."],
+ [30,"2 · Lineal etwas anheben","Bei α = 30° sieht die Klasse schon ein Stück des Lineals: genau die Hälfte seiner Länge (sin 30° = 0,5)."],
+ [90,"3 · Lineal steht senkrecht","Bei α = 90° steht das Lineal senkrecht. Die Klasse sieht die ganze Länge – das ist der Spitzenwert u<sub>s</sub>."],
+ [210,"4 · Weiter nach unten","Nach 180° zeigt das Lineal wieder auf die Klasse, danach nach unten: Die sichtbare Höhe wird negativ – die zweite Halbwelle."],
+ [null,"5 · Gleichmäßig drehen","Dreht man das Lineal gleichmäßig weiter und schreibt die sichtbare Höhe über der Zeit auf, entsteht die Sinuskurve. Die Seitenansicht zeigt den Zeiger – die Vorderansicht zeigt den Augenblickswert."]];
+function ltSchritte(){$("#ltschr").innerHTML=LT_S.map((s,i)=>`<button class="btn ${i===LT.schritt?'':'zweit'} klein" style="${i===LT.schritt?'color:#fff':''}" onclick="ltGehe(${i})">${s[1]}</button>`).join("");$("#lttxt").innerHTML=LT_S[LT.schritt][2];}
+function ltGehe(i){LT.schritt=i;ltSchritte();if(LT_S[i][0]===null){LT.spur=[];LT.a=0;if(!LT.lauf)ltPlay();}else{ltStop();LT.ziel=LT_S[i][0];if(LT.ziel<LT.a){LT.a=0;LT.spur=[];}LT.last=null;LT.raf=requestAnimationFrame(ltTickZiel);}}
+function ltTickZiel(ts){if(!$("#ltsvg"))return;if(LT.last!==null)LT.a=Math.min(LT.ziel,LT.a+70*(ts-LT.last)/1000);LT.last=ts;ltMerk();ltZeichne();if(LT.a<LT.ziel)LT.raf=requestAnimationFrame(ltTickZiel);else LT.raf=null;}
+function ltStop(){LT.lauf=false;if(LT.raf)cancelAnimationFrame(LT.raf);LT.raf=null;const b=$("#ltplay");if(b)b.textContent="▶ Drehen";}
+function ltPlay(){if(LT.lauf){ltStop();return;}LT.lauf=true;$("#ltplay").textContent="⏸ Pause";LT.last=null;if(LT.a>=360){LT.a=0;LT.spur=[];}LT.raf=requestAnimationFrame(ltTick);}
+function ltTick(ts){if(!LT.lauf||!$("#ltsvg"))return;if(LT.last!==null)LT.a+=45*(ts-LT.last)/1000;LT.last=ts;if(LT.a>=360){LT.a=360;ltMerk();ltZeichne();ltStop();return;}ltMerk();ltZeichne();LT.raf=requestAnimationFrame(ltTick);}
+function ltNeu(){ltStop();LT.a=0;LT.spur=[];ltZeichne();}
+function ltSet(v){ltStop();if(v<LT.a)LT.spur=LT.spur.filter(p=>p[0]<=v);LT.a=v;ltMerk();ltZeichne();}
+function ltMerk(){if(!LT.spur.length)LT.spur.push([0,0]);const st=LT.spur[LT.spur.length-1][0];for(let k=st+1;k<LT.a;k+=1)LT.spur.push([k,Math.sin(k*RAD)]);if(LT.a>LT.spur[LT.spur.length-1][0])LT.spur.push([LT.a,Math.sin(LT.a*RAD)]);}
+function ltLineal(len,b){let g=`<rect x="0" y="${-b/2}" width="${len}" height="${b}" rx="3" fill="#ffe082" stroke="#b28704" stroke-width="2"/>`;for(let k=0;k<=len-6;k+=8){const l=k%40===0?b*0.5:(k%16===0?b*0.32:b*0.2);g+=`<line x1="${k+4}" y1="${-b/2}" x2="${k+4}" y2="${-b/2+l}" stroke="#5d4037" stroke-width="1"/>`;}return g;}
+function ltAuge(x,y){return `<g transform="translate(${x} ${y}) scale(-1 1)"><path d="M-18 0 Q0 -14 18 0 Q0 14 -18 0 Z" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="4" cy="0" r="6" fill="#1565c0"/><circle cx="4" cy="0" r="2.5" fill="#000"/></g>`;}
+function ltZeichne(){
+ const svg=$("#ltsvg");if(!svg)return; $("#ltsl").value=Math.round(LT.a);
+ const a=LT.a,L=150,s=Math.sin(a*RAD),c=Math.cos(a*RAD),cx=150,cy=210;
+ let g=`<defs><marker id="ltp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 z" fill="#2e7d32"/></marker><marker id="ltg" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 z" fill="#555"/></marker></defs>`;
+ g+=`<text x="150" y="30" font-size="16" font-weight="bold" text-anchor="middle">Seitenansicht (Lehrkraft)</text><text x="150" y="50" font-size="13" text-anchor="middle" fill="#555">= Zeigerdiagramm</text>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="${L}" fill="none" stroke="#ddd" stroke-dasharray="4 4"/><line x1="${cx-L-10}" y1="${cy}" x2="${cx+L+40}" y2="${cy}" stroke="#bbb"/>`;
+ g+=`<g transform="translate(${cx} ${cy}) rotate(${-a})">${ltLineal(L,22)}</g><circle cx="${cx}" cy="${cy}" r="7" fill="#795548"/>`;
+ g+=ltAuge(cx+L+70,cy)+`<line x1="${cx+L+48}" y1="${cy+40}" x2="${cx+L+10}" y2="${cy+40}" stroke="#555" stroke-width="2" marker-end="url(#ltg)"/><text x="${cx+L+60}" y="${cy+60}" font-size="12" text-anchor="middle" fill="#555">Blick der Klasse</text>`;
+ g+=`<line x1="${cx+L*c}" y1="${cy-L*s}" x2="${cx+L+28}" y2="${cy-L*s}" stroke="#2e7d32" stroke-dasharray="4 4"/><text x="${cx}" y="${cy+L+30}" font-size="14" text-anchor="middle">α = ${Math.round(a)}°</text>`;
+ const fx=470,fy=cy,h=L*s,w=28;
+ g+=`<line x1="370" y1="20" x2="370" y2="390" stroke="#eee" stroke-width="2"/><text x="${fx}" y="30" font-size="16" font-weight="bold" text-anchor="middle">Was die Klasse sieht</text><text x="${fx}" y="50" font-size="13" text-anchor="middle" fill="#555">Blick von vorne</text>`;
+ g+=`<line x1="${fx-70}" y1="${fy}" x2="${fx+70}" y2="${fy}" stroke="#bbb"/>`;
+ if(Math.abs(h)>1){g+=`<rect x="${fx-w/2}" y="${Math.min(fy,fy-h)}" width="${w}" height="${Math.abs(h)}" fill="#ffe082" stroke="#b28704" stroke-width="2"/>`;
+  for(let k=0;k<=L-6;k+=8){const yy=fy-(k+4)*s,l=k%40===0?w*0.5:(k%16===0?w*0.32:w*0.2);g+=`<line x1="${fx-w/2}" y1="${yy}" x2="${fx-w/2+l}" y2="${yy}" stroke="#5d4037" stroke-width="${Math.max(0.3,Math.abs(s))}"/>`;}}
+ if(c>0.05) g+=`<rect x="${fx-w/2}" y="${fy-h-3}" width="${w}" height="6" fill="#ffca28" stroke="#b28704" stroke-width="2" opacity="${Math.min(1,c+0.2)}"/>`;
+ g+=`<circle cx="${fx}" cy="${fy}" r="5" fill="#795548"/><line x1="${fx+40}" y1="${fy}" x2="${fx+40}" y2="${fy-h}" stroke="#2e7d32" stroke-width="3" ${Math.abs(h)>12?'marker-end="url(#ltp)"':''}/><text x="${fx+50}" y="${fy-h/2+5}" font-size="15" font-weight="bold" fill="#2e7d32">u</text>`;
+ g+=`<text x="${fx}" y="${cy+L+30}" font-size="14" text-anchor="middle">sichtbare Höhe = ${de(Math.abs(s)<0.005?0:s,2)} · Länge</text>`;
+ const x0=640,W=360;
+ g+=`<line x1="590" y1="20" x2="590" y2="390" stroke="#eee" stroke-width="2"/><text x="${x0+W/2}" y="30" font-size="16" font-weight="bold" text-anchor="middle">Höhe über der Zeit</text><text x="${x0+W/2}" y="50" font-size="13" text-anchor="middle" fill="#555">= Liniendiagramm</text>`;
+ g+=`<line x1="${x0}" y1="${cy}" x2="${x0+W+20}" y2="${cy}" stroke="#555" marker-end="url(#ltg)"/><line x1="${x0}" y1="${cy+L+10}" x2="${x0}" y2="${cy-L-14}" stroke="#555" marker-end="url(#ltg)"/>`;
+ [90,180,270,360].forEach(k=>{const x=x0+k/360*W;g+=`<line x1="${x}" y1="${cy-4}" x2="${x}" y2="${cy+4}" stroke="#555"/><text x="${x}" y="${cy+18}" font-size="11" text-anchor="middle">${k}°</text>`;});
+ g+=`<text x="${x0+W+14}" y="${cy-8}" font-size="13">α</text><text x="${x0+8}" y="${cy-L-4}" font-size="13">u</text>`;
+ if(LT.spur.length>1){let p="";LT.spur.forEach((q,i)=>{p+=(i?"L":"M")+(x0+q[0]/360*W).toFixed(1)+" "+(cy-L*q[1]).toFixed(1);});g+=`<path d="${p}" fill="none" stroke="#1565c0" stroke-width="3"/>`;}
+ g+=`<line x1="${fx+40}" y1="${fy-h}" x2="${x0+a/360*W}" y2="${cy-h}" stroke="#2e7d32" stroke-dasharray="3 5" opacity=".6"/><circle cx="${x0+a/360*W}" cy="${cy-h}" r="6" fill="#1565c0"/>`;
+ svg.innerHTML=g;
+}
+
+/* ---------- Generator: 3000 U/min → 50 Hz ---------- */
+let GE=null;
+function generatorAnim(ziel){
+ if(GE&&GE.raf)cancelAnimationFrame(GE.raf);
+ GE={w:0,lauf:false,raf:null,last:null,tempo:0.5};
+ document.getElementById(ziel).innerHTML=`
+ <svg id="gesvg" class="szene" viewBox="0 0 900 300" aria-label="Generator"></svg>
+ <div class="regler"><button class="btn" id="geplay" onclick="gePlay()">▶ Generator starten</button><button class="btn zweit" onclick="geNeu()">↺ Neu</button>
+  <label>Zeitlupe: <input type="range" min="0.25" max="2" step="0.25" value="0.5" oninput="GE.tempo=+this.value;this.nextElementSibling.textContent=de(this.value,2)+' Umdrehungen pro Sekunde'"><span>0,5 Umdrehungen pro Sekunde</span></label></div>
+ <div class="anzeige" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">
+  <div>Drehzahl im Kraftwerk<br><b>n = 3000 1/min</b></div><div>pro Sekunde<br><b>3000 / 60 s = 50 1/s</b></div>
+  <div style="background:var(--blau-hell)">Frequenz (1 Periode je Umdrehung)<br><b>f = 50 Hz</b></div><div style="background:var(--gruen-hell)">Kreisfrequenz<br><b>ω = 2π · 50 Hz = 314 1/s</b></div></div>`;
+ geZeichne();
+}
+function gePlay(){GE.lauf=!GE.lauf;$("#geplay").textContent=GE.lauf?"⏸ Pause":"▶ Weiter";if(GE.lauf){GE.last=null;GE.raf=requestAnimationFrame(geTick);}else{cancelAnimationFrame(GE.raf);GE.raf=null;}}
+function geNeu(){if(GE.raf)cancelAnimationFrame(GE.raf);GE.raf=null;GE.lauf=false;GE.w=0;$("#geplay").textContent="▶ Generator starten";geZeichne();}
+function geTick(ts){if(!GE.lauf||!$("#gesvg"))return;if(GE.last!==null)GE.w+=GE.tempo*360*(ts-GE.last)/1000;GE.last=ts;if(GE.w>=720)GE.w-=720;geZeichne();GE.raf=requestAnimationFrame(geTick);}
+function geZeichne(){
+ const svg=$("#gesvg");if(!svg)return;
+ const cx=150,cy=150,w=GE.w;
+ let g=`<text x="${cx}" y="22" font-size="14" font-weight="bold" text-anchor="middle">Generator (vereinfacht)</text>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="115" fill="#eceff1" stroke="#607d8b" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="88" fill="#fff" stroke="#90a4ae"/>`;
+ // Spule oben und unten (Stator)
+ [[cx-30,cy-118],[cx-30,cy+88]].forEach(([x,y])=>{g+=`<rect x="${x}" y="${y}" width="60" height="30" rx="4" fill="#ffb74d" stroke="#e65100" stroke-width="2"/>`;for(let k=0;k<6;k++)g+=`<line x1="${x+6+k*9}" y1="${y+2}" x2="${x+6+k*9}" y2="${y+28}" stroke="#bf360c" stroke-width="1.5"/>`;});
+ g+=`<text x="${cx+40}" y="${cy-98}" font-size="11" fill="#bf360c">Spule</text>`;
+ // Rotor (Magnet)
+ g+=`<g transform="rotate(${-w} ${cx} ${cy})"><rect x="${cx-72}" y="${cy-16}" width="72" height="32" fill="#1565c0"/><rect x="${cx}" y="${cy-16}" width="72" height="32" fill="#C62828"/><text x="${cx+52}" y="${cy+6}" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">N</text><text x="${cx-52}" y="${cy+6}" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">S</text></g>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#455a64"/><text x="${cx}" y="292" font-size="12" text-anchor="middle" fill="#555">Die Turbine dreht den Magneten (Rotor)</text>`;
+ // Liniendiagramm 2 Perioden
+ const x0=330,W=520,yc=150,A=95;
+ g+=`<text x="${x0+W/2}" y="22" font-size="14" font-weight="bold" text-anchor="middle">Spannung an der Spule</text>`;
+ g+=`<line x1="${x0}" y1="${yc}" x2="${x0+W+15}" y2="${yc}" stroke="#555"/><line x1="${x0}" y1="${yc+A+12}" x2="${x0}" y2="${yc-A-12}" stroke="#555"/>`;
+ g+=`<text x="${x0+6}" y="${yc-A-2}" font-size="12">u</text><text x="${x0+W+10}" y="${yc-6}" font-size="12">t</text>`;
+ [1,2].forEach(k=>{const x=x0+k*W/2;g+=`<line x1="${x}" y1="${yc-A}" x2="${x}" y2="${yc+A}" stroke="#ddd" stroke-dasharray="4 4"/><text x="${x0+(k-0.5)*W/2}" y="${yc+A+26}" font-size="12" text-anchor="middle">${k}. Umdrehung = ${k}. Periode</text>`;});
+ let p="";for(let k=0;k<=w;k+=2)p+=(k?"L":"M")+(x0+k/720*W).toFixed(1)+" "+(yc-A*Math.sin(k*RAD)).toFixed(1);
+ if(w>0)g+=`<path d="${p}" fill="none" stroke="#1565c0" stroke-width="3"/><circle cx="${x0+w/720*W}" cy="${yc-A*Math.sin(w*RAD)}" r="6" fill="#1565c0"/>`;
+ g+=`<text x="${x0+W/2}" y="${yc+A+48}" font-size="12" text-anchor="middle" fill="#555">Zeitlupe – im Kraftwerk passiert das 50-mal pro Sekunde</text>`;
+ svg.innerHTML=g;
+}
+
 /* =========================================================
    OSZI-TRAINER (Zufallsschirmbilder)
    ========================================================= */
@@ -1408,16 +1552,16 @@ function osziNeu(stufe){
   const A2=wahl([1.5,2,2.5]);
   const phi=dt/T*360;
   return {stufe,vd:[vd,vd2],td,ch:[{form:"sin",A,T},{form:"sin",A:A2,T,dx:vor?-dt:dt}],T,dt,vor,phi,
-   felder:[["T","Periodendauer T",T*td,"zeit"],["f","Frequenz f",1/(T*td),"freq"],["u1","Spitzenwert û₁",A*vd,"V"],["u2","Spitzenwert û₂",A2*vd2,"V"],["phi","Phasenverschiebung φ",phi,"°"]],
-   loes:`T = ${T} Div · ${zeit(td)}/Div = ${zeit(T*td)} · f = 1 / T = ${freq(1/(T*td))}<br>û₁ = ${A} Div · ${spg(vd)}/Div = ${spg(A*vd)} · û₂ = ${A2} Div · ${spg(vd2)}/Div = ${spg(A2*vd2)}<br>Δt = ${dt} Div → φ = Δt / T · 360° = ${dt} Div / ${T} Div · 360° = ${de(phi,1)}° · u₂ ist nach ${vor?'links':'rechts'} verschoben → u₂ eilt u₁ ${vor?'<b>vor</b>':'<b>nach</b>'}`};
+   felder:[["T","Periodendauer T",T*td,"zeit"],["f","Frequenz f",1/(T*td),"freq"],["u1","Spitzenwert u<sub>s1</sub>",A*vd,"V"],["u2","Spitzenwert u<sub>s2</sub>",A2*vd2,"V"],["phi","Phasenverschiebung φ",phi,"°"]],
+   loes:`T = ${T} Div · ${zeit(td)}/Div = ${zeit(T*td)} · f = 1 / T = ${freq(1/(T*td))}<br>u<sub>s1</sub> = ${A} Div · ${spg(vd)}/Div = ${spg(A*vd)} · u<sub>s2</sub> = ${A2} Div · ${spg(vd2)}/Div = ${spg(A2*vd2)}<br>Δt = ${dt} Div → φ = Δt / T · 360° = ${dt} Div / ${T} Div · 360° = ${de(phi,1)}° · u₂ ist nach ${vor?'links':'rechts'} verschoben → u₂ eilt u₁ ${vor?'<b>vor</b>':'<b>nach</b>'}`};
  }
  const form = stufe==="basis" ? "sin" : wahl(["sin","sin","rechteck","dreieck"]);
  const A=wahl([1,1.5,2,2.5,3,3.5]), T=wahl(stufe==="basis"?[2,4,5,8,10]:[2,2.5,4,5]), dx=stufe==="basis"?0:wahl([0.5,1,1.5,2]);
  const k={sin:Math.SQRT2,rechteck:1,dreieck:Math.sqrt(3)}[form], kn={sin:"√2 = 1,414",rechteck:"1",dreieck:"√3 = 1,732"}[form];
  const fname={sin:"Sinus",rechteck:"Rechteck",dreieck:"Dreieck"}[form];
  return {stufe,vd,td,ch:[{form,A,T,dx}],form,
-  felder:[["uss","Spitze-Spitze-Wert U<sub>SS</sub>",2*A*vd,"V"],["u","Spitzenwert û",A*vd,"V"],["ueff","Effektivwert U",A*vd/k,"V"],["T","Periodendauer T",T*td,"zeit"],["f","Frequenz f",1/(T*td),"freq"]],
-  loes:`Kurvenform: <b>${fname}</b><br>U<sub>SS</sub> = ${2*A} Div · ${spg(vd)}/Div = ${spg(2*A*vd)} · û = U<sub>SS</sub> / 2 = ${spg(A*vd)}<br>U = û / k = ${spg(A*vd)} / ${kn} = ${spg(A*vd/k)}<br>T = ${T} Div · ${zeit(td)}/Div = ${zeit(T*td)} · f = 1 / T = ${freq(1/(T*td))}`};
+  felder:[["uss","Spitze-Spitze-Wert u<sub>ss</sub>",2*A*vd,"V"],["u","Spitzenwert u<sub>s</sub>",A*vd,"V"],["ueff","Effektivwert U",A*vd/k,"V"],["T","Periodendauer T",T*td,"zeit"],["f","Frequenz f",1/(T*td),"freq"]],
+  loes:`Kurvenform: <b>${fname}</b><br>u<sub>ss</sub> = ${2*A} Div · ${spg(vd)}/Div = ${spg(2*A*vd)} · u<sub>s</sub> = u<sub>ss</sub> / 2 = ${spg(A*vd)}<br>U = u<sub>s</sub> / k = ${spg(A*vd)} / ${kn} = ${spg(A*vd/k)}<br>T = ${T} Div · ${zeit(td)}/Div = ${zeit(T*td)} · f = 1 / T = ${freq(1/(T*td))}`};
 }
 function einheitInfo(typ,wert){
  if(typ==="zeit") return wert<1e-3?["µs",1e6]:["ms",1e3];
@@ -1476,15 +1620,15 @@ const TRAINER = {
   if(typ==="Tf"){const f=wahl([40,60,125,200,400,500,800,1250,2000,4000]);const T=1000/f;
    return {text:`Ein Signal hat die Frequenz f = ${de(f,0)} Hz. Berechne die Periodendauer T in ms.`,l:T,einheit:"ms",loes:`T = 1 / f = 1 / ${de(f,0)} Hz = ${de(T/1000,6)} s = ${de(T,3)} ms`};}
   const form=wahl(["Sinus","Sinus","Rechteck","Dreieck"]),k={Sinus:Math.SQRT2,Rechteck:1,Dreieck:Math.sqrt(3)}[form],kt={Sinus:"1,414",Rechteck:"1",Dreieck:"1,732"}[form];
-  if(typ==="eff"){const u=zufall(3,60,0.5);return {text:`${form}spannung mit û = ${de(u,1)} V. Berechne den Effektivwert U.`,l:u/k,einheit:"V",loes:`U = û / k = ${de(u,1)} V / ${kt} = ${de(u/k,2)} V`};}
-  if(typ==="spitze"){const U=zufall(2,48,0.5);return {text:`Ein True-RMS-Multimeter zeigt an einer ${form}spannung U = ${de(U,1)} V. Berechne den Spitzenwert û.`,l:U*k,einheit:"V",loes:`û = U · k = ${de(U,1)} V · ${kt} = ${de(U*k,2)} V`};}
-  const uss=zufall(4,80,2);return {text:`Sinusspannung mit U<sub>SS</sub> = ${de(uss,0)} V. Berechne den Effektivwert U.`,l:uss/2/Math.SQRT2,einheit:"V",loes:`û = ${de(uss,0)} V / 2 = ${de(uss/2,1)} V · U = ${de(uss/2,1)} V / 1,414 = ${de(uss/2/Math.SQRT2,2)} V`};
+  if(typ==="eff"){const u=zufall(3,60,0.5);return {text:`${form}spannung mit u<sub>s</sub> = ${de(u,1)} V. Berechne den Effektivwert U.`,l:u/k,einheit:"V",loes:`U = u<sub>s</sub> / k = ${de(u,1)} V / ${kt} = ${de(u/k,2)} V`};}
+  if(typ==="spitze"){const U=zufall(2,48,0.5);return {text:`Ein True-RMS-Multimeter zeigt an einer ${form}spannung U = ${de(U,1)} V. Berechne den Spitzenwert u<sub>s</sub>.`,l:U*k,einheit:"V",loes:`u<sub>s</sub> = U · k = ${de(U,1)} V · ${kt} = ${de(U*k,2)} V`};}
+  const uss=zufall(4,80,2);return {text:`Sinusspannung mit u<sub>ss</sub> = ${de(uss,0)} V. Berechne den Effektivwert U.`,l:uss/2/Math.SQRT2,einheit:"V",loes:`u<sub>s</sub> = ${de(uss,0)} V / 2 = ${de(uss/2,1)} V · U = ${de(uss/2,1)} V / 1,414 = ${de(uss/2/Math.SQRT2,2)} V`};
  }},
  augen:{titel:"Augenblickswerte",neu(){
   const typ=wahl(["alpha","zeit","zeit","winkel"]);
   if(typ==="alpha"){const u=zufall(5,40,1),a=wahl([15,30,45,60,75,120,135,150,200,225,240,300,330]);
-   return {text:`û = ${u} V. Berechne den Augenblickswert u bei α = ${a}°.`,l:u*Math.sin(a*RAD),einheit:"V",
-    hilfen:[`Formel: u = û · sin α`,`sin ${a}° = ${de(Math.sin(a*RAD),4)} ${a>180?'(negativ, weil α > 180°)':''}`],
+   return {text:`u<sub>s</sub> = ${u} V. Berechne den Augenblickswert u bei α = ${a}°.`,l:u*Math.sin(a*RAD),einheit:"V",
+    hilfen:[`Formel: u = u<sub>s</sub> · sin α`,`sin ${a}° = ${de(Math.sin(a*RAD),4)} ${a>180?'(negativ, weil α > 180°)':''}`],
     loes:`u = ${u} V · sin ${a}° = ${u} V · ${de(Math.sin(a*RAD),4)} = ${de(u*Math.sin(a*RAD),2)} V`};}
   const f=wahl([50,100,200,250,400,500,1000]),T=1000/f;
   if(typ==="winkel"){const p=wahl([0.1,0.125,0.2,0.25,0.3,0.375,0.4,0.5,0.6,0.625,0.75,0.8,0.9]);const t=p*T;
@@ -1492,8 +1636,8 @@ const TRAINER = {
     hilfen:[`T = 1 / f = 1 / ${f} Hz = ${de(T,3)} ms`,`Anteil der Periode: t / T = ${de(t,4)} ms / ${de(T,3)} ms = ${de(p,3)}`],
     loes:`T = ${de(T,3)} ms · α = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(p,3)} · 360° = ${de(p*360,1)}°`};}
   const t=zufall(0.05,0.95,0.05)*T,u=zufall(5,50,1),a=t/T*360;
-  return {text:`û = ${u} V, f = ${f} Hz. Berechne den Augenblickswert u nach t = ${de(t,4)} ms.`,l:u*Math.sin(a*RAD),einheit:"V",
-   hilfen:[`Schritt 1: T = 1 / f = 1 / ${f} Hz = ${de(T,3)} ms`,`Schritt 2: α = t / T · 360° = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(a,1)}°`,`Schritt 3: u = û · sin α = ${u} V · sin ${de(a,1)}° – Taschenrechner auf DEG`],
+  return {text:`u<sub>s</sub> = ${u} V, f = ${f} Hz. Berechne den Augenblickswert u nach t = ${de(t,4)} ms.`,l:u*Math.sin(a*RAD),einheit:"V",
+   hilfen:[`Schritt 1: T = 1 / f = 1 / ${f} Hz = ${de(T,3)} ms`,`Schritt 2: α = t / T · 360° = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(a,1)}°`,`Schritt 3: u = u<sub>s</sub> · sin α = ${u} V · sin ${de(a,1)}° – Taschenrechner auf DEG`],
    loes:`T = 1 / ${f} Hz = ${de(T,3)} ms · α = ${de(t,4)} ms / ${de(T,3)} ms · 360° = ${de(a,1)}°<br>u = ${u} V · sin ${de(a,1)}° = ${de(u*Math.sin(a*RAD),2)} V`};
  }},
  bogen:{titel:"Grad- und Bogenmaß",neu(){
@@ -1507,7 +1651,7 @@ const TRAINER = {
   if(typ==="fw"){const f=wahl([16.7,25,50,60,100,400,1000,2000]);return {text:`Berechne die Kreisfrequenz ω für f = ${de(f,1)} Hz.`,l:2*Math.PI*f,einheit:"1/s",hilfen:[`Formel: ω = 2 · π · f`],loes:`ω = 2 · π · ${de(f,1)} Hz = ${de(2*Math.PI*f,2)} 1/s`};}
   if(typ==="wf"){const f=wahl([10,40,50,60,100,250,500,1000]),w=Math.round(2*Math.PI*f*100)/100;return {text:`Ein Signal hat ω = ${de(w,2)} 1/s. Berechne die Frequenz f.`,l:w/(2*Math.PI),einheit:"Hz",hilfen:[`Formel umstellen: f = ω / (2 · π)`,`2 · π = 6,2832`],loes:`f = ${de(w,2)} 1/s / 6,2832 = ${de(w/(2*Math.PI),2)} Hz`};}
   const f=wahl([50,100,200,500]),u=zufall(5,30,1),t=zufall(0.05,0.9,0.05)*1000/f,wt=2*Math.PI*f*t/1000;
-  return {text:`û = ${u} V, f = ${f} Hz. Berechne u nach t = ${de(t,4)} ms mit u = û · sin(ω · t).`,l:u*Math.sin(wt),einheit:"V",
+  return {text:`u<sub>s</sub> = ${u} V, f = ${f} Hz. Berechne u nach t = ${de(t,4)} ms mit u = u<sub>s</sub> · sin(ω · t).`,l:u*Math.sin(wt),einheit:"V",
    hilfen:[`ω = 2 · π · ${f} Hz = ${de(2*Math.PI*f,2)} 1/s`,`ω · t = ${de(2*Math.PI*f,2)} 1/s · ${de(t/1000,6)} s = ${de(wt,4)} rad`,`Taschenrechner auf RAD: sin(${de(wt,4)}) = ${de(Math.sin(wt),4)}`],
    loes:`ω = ${de(2*Math.PI*f,2)} 1/s · ω · t = ${de(wt,4)} rad · u = ${u} V · sin(${de(wt,4)} rad) = ${de(u*Math.sin(wt),2)} V`};
  }},
