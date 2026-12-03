@@ -171,6 +171,7 @@ laden();
 (function(){const p=new URLSearchParams(location.search).get("lehrer");
  if(p==="1"){stand.lehrer=true;sichern();} else if(p==="0"){delete stand.lehrer;sichern();}})();
 function frei(id){
+ return true; /* alle Stationen frei: Schueler waehlen nach ihren Schwaechen */
  if(stand.lehrer) return true;
  const i=STATIONEN.findIndex(s=>s.id===id);
  if(i<=0) return true;
@@ -610,7 +611,7 @@ function seiteThema(){
   <h2 style="margin-top:12px">〰️ Thema 1: Wechselspannung</h2>
   <div class="merke"><b>Leitsituation:</b> Du bist Auszubildende/r bei der <i>Elektronik Fichtelgebirge GmbH</i> (fiktiv). Im Servicelabor kommen täglich Geräte an: Netzteile, Signalgeneratoren, Verstärker. Bevor du sie prüfen kannst, musst du Wechselspannungen beschreiben, am Oszilloskop ablesen und im Zeigerdiagramm darstellen können. Dein Meister Herr Wagner gibt dich für Messungen erst frei, wenn du den Abschlusstest bestanden hast.</div>
   <h3>Dein Lernpfad</h3>
-  <p class="klein">Arbeite die Stationen von oben nach unten durch. Die nächste Station wird frei, sobald du das Quiz der aktuellen Station mit mindestens 80 % bestanden hast. Du kannst jedes Quiz beliebig oft wiederholen.</p>
+  <p class="klein">Alle Stationen sind offen. Die Reihenfolge von oben nach unten ist empfohlen. Weißt du schon, wo deine Schwächen liegen (Punktmatrix unten, Quizergebnisse), dann starte direkt dort. Eine Station gilt ab 80 % im Quiz als geschafft ✓.</p>
   <div class="pfad">${STATIONEN.map((s,i)=>{
    const q=stand.quiz[s.id];
    const kp=KARTEN[s.id]?kartenFortschritt(s.id):null;
@@ -1213,9 +1214,9 @@ function quizEnde(){
   ${koordTabelle()}
   ${falsch.length?`<div class="merke"><b>Das wiederholst du noch einmal:</b><ul>${falsch.map(x=>`<li>${x.f}</li>`).join("")}</ul></div>`:''}
   ${(()=>{const n=naechste(Q.speicherId);
-    if(pz>=80&&n) return `<div class="feedback ok">🔓 <b>Freigeschaltet:</b> ${n.titel}</div><p><button class="btn gruen" onclick="zeige('${n.id}')">Weiter zu: ${n.titel} →</button></p>`;
+    if(pz>=80&&n) return `<p><button class="btn gruen" onclick="zeige('${n.id}')">Weiter zu: ${n.titel} →</button></p>`;
     if(pz>=80&&Q.speicherId==="test") return `<div class="feedback ok">🎉 <b>Thema Wechselspannung abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft.</div>`;
-    if(pz<80&&n) return `<div class="hinweis">Für die nächste Station brauchst du mindestens 80 %. Wiederhole die Karteikarten zu den falschen Fragen und versuch es noch einmal.</div>`;
+    if(pz<80&&n) return `<div class="hinweis">Unter 80 %: Wiederhole die Erklärung und die Karteikarten zu den falschen Fragen und versuch das Quiz noch einmal.</div>`;
     return "";})()}
   <button class="btn ${pz>=80?'zweit':''}" onclick="quizStart(Q.name,Q.fragen,Q.ziel,Q.speicherId)">Quiz wiederholen</button>
   <button class="btn zweit" onclick="zeige('ws')">Zum Lernpfad</button>`;
@@ -1244,7 +1245,7 @@ function seiteTest(){
 function seiteInfo(){
  $("#app").innerHTML=`<div class="karte"><h2>So lernst du mit Lernfit SG</h2>
   <ol>
-   <li><b>Lernpfad:</b> Die Stationen werden nacheinander frei. Bestehe das Quiz einer Station mit mindestens 80 %, dann öffnet sich die nächste. Oszi-Trainer und Zeiger-Labor kannst du jederzeit oben in der Leiste öffnen.</li>
+   <li><b>Lernpfad:</b> Alle Stationen sind offen. Arbeite zuerst dort, wo du dich unsicher fühlst. Eine Station ist geschafft, wenn du ihr Quiz mit mindestens 80 % bestehst. Oszi-Trainer und Zeiger-Labor kannst du jederzeit oben in der Leiste öffnen.</li>
    <li><b>Erklärung:</b> Lies die Station mit dem Musterbeispiel. Rechne das Beispiel selbst nach.</li>
    <li><b>Karteikarten:</b> Frage lesen, Antwort laut sagen, Karte umdrehen. „Gewusst“ schiebt die Karte ein Fach weiter, „Nochmal“ legt sie zurück in Fach 1.</li>
    <li><b>Quiz:</b> Auswahl-, Rechen- und Zuordnungsaufgaben in zufälliger Reihenfolge. Am Ende siehst du, ob du beim Nennen (IA1), Erklären (IA2), Berechnen (IA3) oder Auswerten (IB2) noch Lücken hast.</li>
